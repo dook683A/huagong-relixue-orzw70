@@ -1733,8 +1733,45 @@ body.cb-on .fblk:not(.fgwrap):not(.revealed) { background-color: transparent; bo
 
 </style>
 
+<style>
+/* Multi-step clean line spacing for thermodynamics solutions */
+.step-item { line-height: 1.78; overflow-wrap: break-word; }
+.step-item .step-title { line-height: 1.55; }
+.fold-body, .sol-expl, .essence-box, .callout { overflow-wrap: break-word; }
+.quote-orig .tagline { display: block; margin-bottom: 6px; }
+.tl-step-sep { display: block; height: 6px; }
+@media (max-width: 640px) {
+  .step-item { padding: 11px 12px 11px 44px; margin: 9px 0; font-size: 14.5px; line-height: 1.78; }
+  .step-num { left: 11px; top: 11px; }
+}
+</style>
 </head>
 <body>
+
+<script>
+/* Split long multi-clause solution text into clean paragraphs before rich() formats math/tables */
+window.__stepSplitText = function (text) {
+  if (text === null || text === undefined) return '';
+  var src = String(text);
+  if (src.indexOf('\uFF1B') === -1 && src.indexOf('\u3002') === -1) return src;
+  var parts = src.split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+\$)/g);
+  for (var i = 0; i < parts.length; i += 2) {
+    var seg = parts[i];
+    if (!seg) continue;
+    var lines = seg.split('\n');
+    for (var k = 0; k < lines.length; k++) {
+      if (/^\s*\|.*\|\s*$/.test(lines[k])) continue;
+      lines[k] = lines[k]
+        .replace(/\uFF1A(?=\u2460)/g, '\uFF1A\n\n')
+        .replace(/\uFF1B+/g, '\n\n')
+        .replace(/\u3002(?=\S)/g, '\u3002\n\n');
+    }
+    parts[i] = lines.join('\n');
+  }
+  return parts.join('').replace(/\n{3,}/g, '\n\n');
+};
+</script>
+
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#/home" aria-label="返回总控台">
@@ -23271,7 +23308,7 @@ $$\\varepsilon_C = \\frac{T_1}{T_2 - T_1} = \\frac{${F(t_ev + 273.15, 3)}}{${t_c
           ${ess && ess.essence ? `<div class="essence-box"><span class="b tc-accent">⚡ 一句话本质：</span>${rich(ess.essence)}</div>` : ''}
           <div class="callout callout-eq">
             <div class="b tc-eq" style="margin-bottom:4px">标准参考答案（优先背熟加粗核心词）</div>
-            <div>${rich(q.ans)}</div>
+            <div>${rich(window.__stepSplitText(q.ans))}</div>
             ${((ess && ess.points && ess.points.length) || (q.kw && q.kw.length)) ? `<div style="margin-top:8px" class="row"><span class="tiny b">采分点：</span>${((ess && ess.points && ess.points.length) ? ess.points : q.kw).map(k => `<span class="badge badge-warn">${Core.esc(k)}</span>`).join('')}</div>` : ''}
           </div>
           <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
@@ -23354,8 +23391,8 @@ $$\\varepsilon_C = \\frac{T_1}{T_2 - T_1} = \\frac{${F(t_ev + 273.15, 3)}}{${t_c
   function renderSolInner(q) {
     return `<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border)">
       ${q.type === 'single' ? `<div class="b tc-eq">正确答案：<span style="font-size:17px">${Core.esc(q.ans)}</span></div>` : ''}
-      ${q.expl ? `<div style="margin-top:6px" class="sol-expl">${rich(q.expl)}</div>` : ''}
-      ${q.tip ? `<div class="callout callout-warn" style="margin-top:8px"><span class="b">💡 提醒：</span>${rich(q.tip)}</div>` : ''}
+      ${q.expl ? `<div style="margin-top:6px" class="sol-expl">${rich(window.__stepSplitText(q.expl))}</div>` : ''}
+      ${q.tip ? `<div class="callout callout-warn" style="margin-top:8px"><span class="b">💡 提醒：</span>${rich(window.__stepSplitText(q.tip))}</div>` : ''}
       ${q.type === 'single' ? `<div class="row" style="margin-top:8px;gap:8px">
         <button type="button" class="btn btn-sm btn-ghost" data-act="clearWrongQ" data-qid="${q.id}">从错题本移除</button>
       </div>` : ''}
@@ -24155,7 +24192,7 @@ $$\\varepsilon_C = \\frac{T_1}{T_2 - T_1} = \\frac{${F(t_ev + 273.15, 3)}}{${t_c
           <div id="shortzone-${q.id}" style="display:${openNow ? 'block' : 'none'};margin-top:10px">
             ${essenceTxt ? `<div class="essence-box"><span class="b tc-accent">⚡ 一句话本质：</span>${rich(essenceTxt)}</div>` : ''}
             ${points.length ? `<div class="row" style="margin:6px 0;gap:6px;flex-wrap:wrap"><span class="tiny b">🎯 采分点：</span>${points.map(k => `<span class="badge badge-warn">${Core.esc(k)}</span>`).join('')}</div>` : ''}
-            <details class="fold" style="margin-top:6px"><summary style="font-size:12.5px">展开完整标准答案</summary><div class="fold-body small">${rich(q.ans)}</div></details>
+            <details class="fold" style="margin-top:6px"><summary style="font-size:12.5px">展开完整标准答案</summary><div class="fold-body small">${rich(window.__stepSplitText(q.ans))}</div></details>
             <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
               <button type="button" class="btn btn-sm btn-eq" data-act="shortSelf" data-v="1" data-qid="${q.id}">✓ 本质与采分点已背熟</button>
               <button type="button" class="btn btn-sm btn-heat" data-act="shortSelf" data-v="0" data-qid="${q.id}">✗ 易漏点 → 入错题本</button>
@@ -24259,9 +24296,9 @@ $$\\varepsilon_C = \\frac{T_1}{T_2 - T_1} = \\frac{${F(t_ev + 273.15, 3)}}{${t_c
       <div class="step-num">${i + 1}</div>
       <div style="flex:1;min-width:0">
         <div class="step-title">${rich(s.t || s.title || '')}</div>
-        <div class="small" style="margin-top:4px">${rich(s.b || s.body || '')}</div>
+        <div class="small" style="margin-top:4px">${rich(window.__stepSplitText(s.b || s.body || ''))}</div>
       </div></div>`).join('');
-    const origHtml = m.orig ? `<div class="quote-orig"><div class="tagline">📜 官方参考答案原话 / 课本原解要点</div>${rich(m.orig)}</div>` : '';
+    const origHtml = m.orig ? `<div class="quote-orig"><div class="tagline">📜 官方参考答案原话 / 课本原解要点</div>${rich(window.__stepSplitText(m.orig))}</div>` : '';
     const vk = (m.variant && VARIANTS()[m.variant]) ? m.variant : '';
     const starTag = m.star ? '<span class="badge badge-red" title="课本星标重点例题或大纲核心母题">★ 课本星标重点</span>' : '';
     const groupTag = m.group === 'hw' ? '<span class="badge badge-blue">正式书面作业</span>' : '<span class="badge badge-purple">课本 / 正课核心例题</span>';
@@ -24753,7 +24790,7 @@ $$\\varepsilon_C = \\frac{T_1}{T_2 - T_1} = \\frac{${F(t_ev + 273.15, 3)}}{${t_c
         <div class="step-num">${i + 1}</div>
         <div style="flex:1;min-width:0">
           <div class="step-title">${rich(s.t)}</div>
-          <details class="fold" style="margin:4px 0"><summary class="tiny" style="cursor:pointer;color:var(--accent)">💡 查看此步推导提示思路</summary><div class="fold-body small muted">${rich(s.tip)}</div></details>
+          <details class="fold" style="margin:4px 0"><summary class="tiny" style="cursor:pointer;color:var(--accent)">💡 查看此步推导提示思路</summary><div class="fold-body small muted">${rich(window.__stepSplitText(s.tip))}</div></details>
           <div class="row" style="margin:6px 0;gap:8px">
             <button type="button" class="btn btn-sm" data-act="dvStepSol" data-target="dvsol-${dv.id}-${i}">👁 核对此步标准推导</button>
           </div>
@@ -26614,7 +26651,7 @@ $$\\varepsilon_C = \\frac{T_1}{T_2 - T_1} = \\frac{${F(t_ev + 273.15, 3)}}{${t_c
       const q = it.q;
       inner = `<div class="stem-box">${rich(q.stem)}</div>
         <div class="tiny muted" style="margin:6px 0">先在草稿纸上写出要点，再展开参考答案按采分点自评（交卷前与交卷后均可随时打分并实时核算）。</div>` +
-        renderSelfScoreBlock(idx, it.maxScore, `<div class="b tc-eq">标准参考答案：</div><div>${rich(q.ans)}</div>${q.kw && q.kw.length ? `<div class="row" style="margin-top:4px;flex-wrap:wrap">${q.kw.map(k => `<span class="badge badge-warn">${esc(k)}</span>`).join('')}</div>` : ''}`, es.submitted);
+        renderSelfScoreBlock(idx, it.maxScore, `<div class="b tc-eq">标准参考答案：</div><div>${rich(window.__stepSplitText(q.ans))}</div>${q.kw && q.kw.length ? `<div class="row" style="margin-top:4px;flex-wrap:wrap">${q.kw.map(k => `<span class="badge badge-warn">${esc(k)}</span>`).join('')}</div>` : ''}`, es.submitted);
       if (es.submitted && q.expl) inner += renderExamSol(q.expl, '补充解析');
     } else if (it.kind === 'draw') {
       const d = it.draw;
@@ -26683,7 +26720,7 @@ $$\\varepsilon_C = \\frac{T_1}{T_2 - T_1} = \\frac{${F(t_ev + 273.15, 3)}}{${t_c
       </div>`;
   }
   function renderExamSol(tex, title) {
-    return `<details class="fold" style="margin-top:8px"><summary class="b tc-accent" style="cursor:pointer;font-size:13px">📖 展开 ${esc(title)}</summary><div class="fold-body">${rich(tex || '暂无补充文字解析，可核对上方各空参考值。')}</div></details>`;
+    return `<details class="fold" style="margin-top:8px"><summary class="b tc-accent" style="cursor:pointer;font-size:13px">📖 展开 ${esc(title)}</summary><div class="fold-body">${rich(window.__stepSplitText(tex || '暂无补充文字解析，可核对上方各空参考值。'))}</div></details>`;
   }
 
   function renderExamResultBar() {
