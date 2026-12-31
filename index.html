@@ -59,6 +59,43 @@
 .topic-banner-title{font-size:14px;color:var(--ink,#0f172a)}
 </style>
 
+
+<style id="v10-thermo-fold-style">
+.ch-sec-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 10px;padding:9px 14px;border-radius:10px;background:color-mix(in srgb,var(--accent,#0e5a8a) 9%,var(--surface,#fff));border-left:4px solid var(--accent,#0e5a8a)}
+.ch-sec-hdr:first-child{margin-top:4px}
+.ch-sec-title{font-size:15px;font-weight:800;color:var(--ink,#0f1c2a);display:flex;align-items:center;gap:8px}
+.ch-sec-meta{font-size:12px;color:var(--muted,#64748b);font-weight:600}
+.mother-group{margin-bottom:14px}
+.mother-group > .q-card{margin-bottom:0!important}
+.mother-group.has-dups > .q-card{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-style:dashed}
+.dup-fold{border:1px solid var(--border,#dbe3ec);border-top:none;border-radius:0 0 12px 12px;background:color-mix(in srgb,var(--accent,#0e5a8a) 4%,var(--surface-subtle,#f6f8fb));overflow:hidden}
+.dup-fold[open]{background:color-mix(in srgb,var(--accent,#0e5a8a) 6%,var(--surface-subtle,#f6f8fb))}
+.dup-fold-sum{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 14px;font-size:12.5px;color:var(--ink,#0f1c2a);user-select:none;transition:background .14s}
+.dup-fold-sum::-webkit-details-marker{display:none}
+.dup-fold-sum:hover{background:color-mix(in srgb,var(--accent,#0e5a8a) 10%,transparent)}
+.dup-fold-left{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+.dup-fold-cnt{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:800;background:var(--accent,#0e5a8a);color:#fff}
+.dup-fold-title{font-weight:700;color:var(--ink,#0f1c2a)}
+.dup-fold-meta{font-size:11.5px;color:var(--muted,#64748b)}
+.dup-fold-cta{font-size:12px;font-weight:700;color:var(--accent,#0e5a8a);white-space:nowrap}
+.dup-fold[open] > .dup-fold-sum .dup-fold-cta{font-size:0}
+.dup-fold[open] > .dup-fold-sum .dup-fold-cta::after{content:"收起 ▴";font-size:12px}
+.dup-fold:not([open]) > .dup-fold-sum .dup-fold-cta::after{content:" ▾"}
+.dup-fold-body{padding:10px 12px 12px 16px;border-top:1px dashed var(--border,#dbe3ec);border-left:3px solid var(--accent,#0e5a8a);margin:0 10px 10px;border-radius:0 0 8px 8px;background:var(--surface,#fff)}
+.dup-fold-body .q-card{margin-bottom:10px;box-shadow:none;border-color:var(--border,#dbe3ec)}
+.dup-fold-body .q-card:last-child{margin-bottom:0}
+.prio-pill{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.35}
+.prio-pill.p3{background:rgba(220,38,38,.12);color:#b91c1c;border:1px solid rgba(220,38,38,.30)}
+.prio-pill.p2{background:rgba(217,119,6,.12);color:#b45309;border:1px solid rgba(217,119,6,.28)}
+[data-theme="dark"] .prio-pill.p3{background:rgba(248,113,113,.16);color:#fca5a5;border-color:rgba(248,113,113,.35)}
+[data-theme="dark"] .prio-pill.p2{background:rgba(251,191,36,.16);color:#fcd34d;border-color:rgba(251,191,36,.35)}
+.fold-bar-tip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;margin-bottom:12px;border-radius:10px;font-size:12.5px;background:var(--surface-subtle,#f6f8fb);border:1px solid var(--border,#dbe3ec);color:var(--ink2,#334155)}
+@media (max-width:640px){
+  .dup-fold-body{padding:8px 8px 10px 10px;margin:0 6px 8px}
+  .ch-sec-hdr{padding:8px 10px}
+}
+</style>
+
 </head>
 <body>
 
@@ -10463,7 +10500,7 @@ return `<div class="card qcard" id="qcard-${q.id}" data-qid="${q.id}" style="mar
           <span class="badge ${TYPE_BADGE[q.type] || 'badge-gray'}">${TYPE_LABEL[q.type] || q.type}</span>
           <span class="badge badge-gray">${Core.esc(q.chGroup)} · ${Core.esc(humanQId(q.id))}</span>
           ${q.setName ? `<span class="tiny muted">${Core.esc(q.setName)}</span>` : ''}
-          ${redBadge}
+          ${thermoPrioBadgeHtml(q)}${redBadge}
           ${q.redNote && q.red !== 2 ? `<span class="tiny tc-warn">${Core.esc(cleanDisplayText(q.redNote))}</span>` : ''}
           <span data-donebadge="${q.id}">${done ? '<span class="badge badge-green">✓ 已掌握</span>' : ''}</span>
           ${wrong ? `<span data-wrongbadge="${q.id}"><span class="badge badge-red">错题本 ×${st.wrong[q.id].count}</span></span>` : `<span data-wrongbadge="${q.id}"></span>`}
@@ -10957,7 +10994,7 @@ if (card) card.innerHTML = renderHomePlaybookInner();
 };
 window.VA.toggleCbAct = function () { Core.toggleCbMode(); syncCbUi(); };
 window.VA.quickStart = function () { location.hash = '#/mothers'; };
-const xxtFilter = { mode: 'all', ch: 'all', type: 'all', red: 'all', flag: 'all', set: 'all', kw: '', limit: 40, shortRedOnly: false, shortRevealAll: false, topic: null };
+const xxtFilter = { mode: 'all', ch: 'all', type: 'all', red: 'all', flag: 'all', set: 'all', kw: '', limit: 40, shortRedOnly: false, shortRevealAll: false, topic: null , fold: true, prioSort: true };
 function resolveXxtTopic(params) {
 if (!params) return null;
 if (params.oid) {
@@ -11022,6 +11059,8 @@ subFilterHtml = `
           </select>
           <input class="input" id="xxtKwInp" placeholder="搜题干 / 关键词 / 题号如 66…" value="${escAttr(xxtFilter.kw)}" style="max-width:280px;flex:1;min-width:180px">
           <button type="button" class="btn btn-sm btn-primary" data-act="xxtApplyKw">筛选</button>
+          <button type="button" class="chip ${xxtFilter.fold ? 'active' : ''}" data-act="xxtToggleFold">${xxtFilter.fold ? '📦 已按母题折叠' : '📄 已展开全部'}</button>
+          <button type="button" class="chip ${xxtFilter.prioSort ? 'active' : ''}" data-act="xxtTogglePrio">${xxtFilter.prioSort ? '🔥 重点已置顶' : '🔢 原题序'}</button>
           <button type="button" class="btn btn-sm" data-act="xxtResetFilter">重置筛选</button>
           <span class="small muted" id="xxtCountTxt"></span>
         </div>`;
@@ -11121,6 +11160,69 @@ if (location.hash !== '#/xxt') location.hash = '#/xxt';
 else Routes.xxt({});
 };
 window.VA.xxtMore = function () { xxtFilter.limit += 40; renderXxtList(); };
+
+const THERMO_FOLD_MAP = {"ykt_001":{"gid":"th0_task","title":"化工热力学根本任务、定义与研究方法","order":0},"ykt_011":{"gid":"th0_task","title":"化工热力学根本任务、定义与研究方法","order":0},"ykt_009":{"gid":"th0_task","title":"化工热力学根本任务、定义与研究方法","order":0},"ykt_010":{"gid":"th0_task","title":"化工热力学根本任务、定义与研究方法","order":0},"ykt_015":{"gid":"th0_task","title":"化工热力学根本任务、定义与研究方法","order":0},"ykt_002":{"gid":"th0_energy","title":"节能减排与制冷/共沸/LPG/超临界/精馏工程案例","order":1},"ykt_004":{"gid":"th0_energy","title":"节能减排与制冷/共沸/LPG/超临界/精馏工程案例","order":1},"ykt_005":{"gid":"th0_energy","title":"节能减排与制冷/共沸/LPG/超临界/精馏工程案例","order":1},"ykt_006":{"gid":"th0_energy","title":"节能减排与制冷/共沸/LPG/超临界/精馏工程案例","order":1},"ykt_008":{"gid":"th0_energy","title":"节能减排与制冷/共沸/LPG/超临界/精馏工程案例","order":1},"ykt_012":{"gid":"th0_energy","title":"节能减排与制冷/共沸/LPG/超临界/精馏工程案例","order":1},"ykt_003":{"gid":"th0_phase","title":"相平衡分配、氮麻醉与热力学可行性判据","order":2},"ykt_013":{"gid":"th0_phase","title":"相平衡分配、氮麻醉与热力学可行性判据","order":2},"ykt_007":{"gid":"th0_phase","title":"相平衡分配、氮麻醉与热力学可行性判据","order":2},"ykt_014":{"gid":"th0_phase","title":"相平衡分配、氮麻醉与热力学可行性判据","order":2},"ykt_047":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"ykt_036":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"ykt_045":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"ykt_016":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"ykt_017":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"ykt_031":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"ykt_033":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"ykt_035":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"ykt_046":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"ykt_039":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"ykt_040":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"ykt_020":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"ykt_021":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"ykt_022":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"ykt_023":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"ykt_034":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"ykt_041":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"ykt_042":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"ykt_043":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"ykt_024":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"ykt_025":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"ykt_026":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"ykt_027":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"ykt_030":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"ykt_032":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"ykt_044":{"gid":"th2_mix","title":"真实气体混合物 p-V-T 与混合规则","order":6},"ykt_028":{"gid":"th2_mix","title":"真实气体混合物 p-V-T 与混合规则","order":6},"ykt_029":{"gid":"th2_mix","title":"真实气体混合物 p-V-T 与混合规则","order":6},"ykt_037":{"gid":"th2_liq","title":"临界温度液化条件与超临界 CO₂ 萃取","order":7},"ykt_038":{"gid":"th2_liq","title":"临界温度液化条件与超临界 CO₂ 萃取","order":7},"ykt_018":{"gid":"th2_liq","title":"临界温度液化条件与超临界 CO₂ 萃取","order":7},"ykt_019":{"gid":"th2_liq","title":"临界温度液化条件与超临界 CO₂ 萃取","order":7},"ykt_092":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"ykt_083":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"ykt_084":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"ykt_063":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"ykt_064":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"ykt_065":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"ykt_066":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"ykt_067":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"ykt_091":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_087":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_070":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_071":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_072":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_073":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_074":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_075":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_076":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_077":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_089":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_079":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_080":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_081":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_051":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_052":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_053":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_054":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_055":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_056":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_057":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_090":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_082":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_085":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_086":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_058":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_059":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_060":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_061":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_062":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_068":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_069":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_088":{"gid":"th3_state","title":"状态函数全微分、循环关系与液态恒容升压","order":12},"ykt_078":{"gid":"th3_state","title":"状态函数全微分、循环关系与液态恒容升压","order":12},"ykt_048":{"gid":"th3_state","title":"状态函数全微分、循环关系与液态恒容升压","order":12},"ykt_049":{"gid":"th3_state","title":"状态函数全微分、循环关系与液态恒容升压","order":12},"ykt_050":{"gid":"th3_state","title":"状态函数全微分、循环关系与液态恒容升压","order":12},"ykt_124":{"gid":"th4_gd","title":"Gibbs-Duhem 方程与偏摩尔性质积分应用","order":13},"ykt_117":{"gid":"th4_gd","title":"Gibbs-Duhem 方程与偏摩尔性质积分应用","order":13},"ykt_098":{"gid":"th4_gd","title":"Gibbs-Duhem 方程与偏摩尔性质积分应用","order":13},"ykt_123":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"ykt_115":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"ykt_118":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"ykt_096":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"ykt_097":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"ykt_100":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"ykt_101":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"ykt_127":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"ykt_121":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"ykt_122":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"ykt_109":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"ykt_110":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"ykt_111":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"ykt_112":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"ykt_125":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"ykt_126":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"ykt_119":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"ykt_102":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"ykt_103":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"ykt_104":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"ykt_105":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"ykt_120":{"gid":"th4_ideal","title":"理想溶液特征与 Lewis-Randall 规则","order":17},"ykt_106":{"gid":"th4_ideal","title":"理想溶液特征与 Lewis-Randall 规则","order":17},"ykt_107":{"gid":"th4_ideal","title":"理想溶液特征与 Lewis-Randall 规则","order":17},"ykt_108":{"gid":"th4_ideal","title":"理想溶液特征与 Lewis-Randall 规则","order":17},"ykt_114":{"gid":"th4_chem","title":"广度/强度性质与化学位定义","order":18},"ykt_116":{"gid":"th4_chem","title":"广度/强度性质与化学位定义","order":18},"ykt_113":{"gid":"th4_chem","title":"广度/强度性质与化学位定义","order":18},"ykt_093":{"gid":"th4_chem","title":"广度/强度性质与化学位定义","order":18},"ykt_094":{"gid":"th4_chem","title":"广度/强度性质与化学位定义","order":18},"ykt_095":{"gid":"th4_chem","title":"广度/强度性质与化学位定义","order":18},"ykt_099":{"gid":"th4_chem","title":"广度/强度性质与化学位定义","order":18},"ykt_158":{"gid":"th5_phase","title":"相律 F = C − Φ + 2 与自由度计算（简答与计算完全同源）","order":19},"ykt_149":{"gid":"th5_phase","title":"相律 F = C − Φ + 2 与自由度计算（简答与计算完全同源）","order":19},"ykt_129":{"gid":"th5_phase","title":"相律 F = C − Φ + 2 与自由度计算（简答与计算完全同源）","order":19},"ykt_130":{"gid":"th5_phase","title":"相律 F = C − Φ + 2 与自由度计算（简答与计算完全同源）","order":19},"ykt_159":{"gid":"th5_raoult","title":"泡点/露点/恒沸点与理想 Raoult 定律计算","order":20},"ykt_152":{"gid":"th5_raoult","title":"泡点/露点/恒沸点与理想 Raoult 定律计算","order":20},"ykt_132":{"gid":"th5_raoult","title":"泡点/露点/恒沸点与理想 Raoult 定律计算","order":20},"ykt_133":{"gid":"th5_raoult","title":"泡点/露点/恒沸点与理想 Raoult 定律计算","order":20},"ykt_134":{"gid":"th5_raoult","title":"泡点/露点/恒沸点与理想 Raoult 定律计算","order":20},"ykt_160":{"gid":"th5_flash","title":"烃类 K 值法、进料状态判据与三元闪蒸计算","order":21},"ykt_153":{"gid":"th5_flash","title":"烃类 K 值法、进料状态判据与三元闪蒸计算","order":21},"ykt_138":{"gid":"th5_flash","title":"烃类 K 值法、进料状态判据与三元闪蒸计算","order":21},"ykt_139":{"gid":"th5_flash","title":"烃类 K 值法、进料状态判据与三元闪蒸计算","order":21},"ykt_140":{"gid":"th5_flash","title":"烃类 K 值法、进料状态判据与三元闪蒸计算","order":21},"ykt_161":{"gid":"th5_cons","title":"汽液平衡热力学一致性检验（GD 面积/点检验）","order":22},"ykt_154":{"gid":"th5_cons","title":"汽液平衡热力学一致性检验（GD 面积/点检验）","order":22},"ykt_141":{"gid":"th5_cons","title":"汽液平衡热力学一致性检验（GD 面积/点检验）","order":22},"ykt_142":{"gid":"th5_cons","title":"汽液平衡热力学一致性检验（GD 面积/点检验）","order":22},"ykt_143":{"gid":"th5_cons","title":"汽液平衡热力学一致性检验（GD 面积/点检验）","order":22},"ykt_148":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"ykt_150":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"ykt_128":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"ykt_131":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"ykt_135":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"ykt_136":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"ykt_162":{"gid":"th5_lle","title":"液液平衡（LLE）分层判据与对称 Margules 计算","order":24},"ykt_156":{"gid":"th5_lle","title":"液液平衡（LLE）分层判据与对称 Margules 计算","order":24},"ykt_144":{"gid":"th5_lle","title":"液液平衡（LLE）分层判据与对称 Margules 计算","order":24},"ykt_145":{"gid":"th5_lle","title":"液液平衡（LLE）分层判据与对称 Margules 计算","order":24},"ykt_151":{"gid":"th5_ext","title":"高压逆向凝聚、Aspen 物性方法与固液平衡 SLE","order":25},"ykt_137":{"gid":"th5_ext","title":"高压逆向凝聚、Aspen 物性方法与固液平衡 SLE","order":25},"ykt_155":{"gid":"th5_ext","title":"高压逆向凝聚、Aspen 物性方法与固液平衡 SLE","order":25},"ykt_146":{"gid":"th5_ext","title":"高压逆向凝聚、Aspen 物性方法与固液平衡 SLE","order":25},"ykt_147":{"gid":"th5_ext","title":"高压逆向凝聚、Aspen 物性方法与固液平衡 SLE","order":25},"ykt_157":{"gid":"th5_ext","title":"高压逆向凝聚、Aspen 物性方法与固液平衡 SLE","order":25},"ykt_194":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_197":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_187":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_188":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_189":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_171":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_172":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_173":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_174":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_175":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_176":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_196":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"ykt_185":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"ykt_186":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"ykt_168":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"ykt_169":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"ykt_170":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"ykt_177":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"ykt_193":{"gid":"th6_first","title":"稳流热力学第一定律、功热符号与设备简化","order":28},"ykt_184":{"gid":"th6_first","title":"稳流热力学第一定律、功热符号与设备简化","order":28},"ykt_164":{"gid":"th6_first","title":"稳流热力学第一定律、功热符号与设备简化","order":28},"ykt_165":{"gid":"th6_first","title":"稳流热力学第一定律、功热符号与设备简化","order":28},"ykt_166":{"gid":"th6_first","title":"稳流热力学第一定律、功热符号与设备简化","order":28},"ykt_167":{"gid":"th6_first","title":"稳流热力学第一定律、功热符号与设备简化","order":28},"ykt_195":{"gid":"th6_exergy","title":"有效能（Exergy）、基准态与余热能级评估","order":29},"ykt_190":{"gid":"th6_exergy","title":"有效能（Exergy）、基准态与余热能级评估","order":29},"ykt_191":{"gid":"th6_exergy","title":"有效能（Exergy）、基准态与余热能级评估","order":29},"ykt_178":{"gid":"th6_exergy","title":"有效能（Exergy）、基准态与余热能级评估","order":29},"ykt_179":{"gid":"th6_exergy","title":"有效能（Exergy）、基准态与余热能级评估","order":29},"ykt_180":{"gid":"th6_exergy","title":"有效能（Exergy）、基准态与余热能级评估","order":29},"ykt_183":{"gid":"th6_prin","title":"能量品位、三种能量分析法对比与合理用能总原则","order":30},"ykt_192":{"gid":"th6_prin","title":"能量品位、三种能量分析法对比与合理用能总原则","order":30},"ykt_163":{"gid":"th6_prin","title":"能量品位、三种能量分析法对比与合理用能总原则","order":30},"ykt_181":{"gid":"th6_prin","title":"能量品位、三种能量分析法对比与合理用能总原则","order":30},"ykt_182":{"gid":"th6_prin","title":"能量品位、三种能量分析法对比与合理用能总原则","order":30},"ykt_230":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"ykt_223":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"ykt_224":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"ykt_206":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"ykt_207":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"ykt_208":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"ykt_209":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"ykt_210":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"ykt_229":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"ykt_220":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"ykt_221":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"ykt_222":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"ykt_202":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"ykt_203":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"ykt_204":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"ykt_205":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"ykt_216":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"ykt_228":{"gid":"th7_comp","title":"气体等温/绝热/多变压缩功耗与终温比较","order":33},"ykt_219":{"gid":"th7_comp","title":"气体等温/绝热/多变压缩功耗与终温比较","order":33},"ykt_199":{"gid":"th7_comp","title":"气体等温/绝热/多变压缩功耗与终温比较","order":33},"ykt_200":{"gid":"th7_comp","title":"气体等温/绝热/多变压缩功耗与终温比较","order":33},"ykt_201":{"gid":"th7_comp","title":"气体等温/绝热/多变压缩功耗与终温比较","order":33},"ykt_232":{"gid":"th7_ref","title":"蒸汽压缩制冷循环、逆卡诺 εC 与制冷剂选择","order":34},"ykt_226":{"gid":"th7_ref","title":"蒸汽压缩制冷循环、逆卡诺 εC 与制冷剂选择","order":34},"ykt_225":{"gid":"th7_ref","title":"蒸汽压缩制冷循环、逆卡诺 εC 与制冷剂选择","order":34},"ykt_211":{"gid":"th7_ref","title":"蒸汽压缩制冷循环、逆卡诺 εC 与制冷剂选择","order":34},"ykt_212":{"gid":"th7_ref","title":"蒸汽压缩制冷循环、逆卡诺 εC 与制冷剂选择","order":34},"ykt_213":{"gid":"th7_ref","title":"蒸汽压缩制冷循环、逆卡诺 εC 与制冷剂选择","order":34},"ykt_214":{"gid":"th7_ref","title":"蒸汽压缩制冷循环、逆卡诺 εC 与制冷剂选择","order":34},"ykt_231":{"gid":"th7_hp","title":"热泵供热系数、热管与循环本质","order":35},"ykt_227":{"gid":"th7_hp","title":"热泵供热系数、热管与循环本质","order":35},"ykt_215":{"gid":"th7_hp","title":"热泵供热系数、热管与循环本质","order":35},"ykt_217":{"gid":"th7_hp","title":"热泵供热系数、热管与循环本质","order":35},"ykt_218":{"gid":"th7_hp","title":"热泵供热系数、热管与循环本质","order":35},"ykt_198":{"gid":"th7_hp","title":"热泵供热系数、热管与循环本质","order":35}};
+const THERMO_OPEN_FOLDS = {};
+const THERMO_CH_ORDER = { '绪论': 0, '第二章': 2, '第三章': 3, '第四章': 4, '第五章': 5, '第六章': 6, '第七章': 7 };
+function thermoPrioInfo(q) {
+  var relMs = mothersLinking(q.id);
+  var hasStarM = relMs.some(function (m) { return !!m.star || m.group === 'hw'; });
+  var note = q.redNote || '';
+  var isOutlineCore = q.red === 2 && (/大纲红字|核心|例\s*\d|作业|作图/.test(note));
+  var score = 0;
+  var tier = 1;
+  if (q.type === 'calc' || q.type === 'draw') { score += 50; tier = 3; }
+  else if (q.type === 'short') { score += (q.red === 2 ? 32 : (q.red === 1 ? 16 : 4)); }
+  else { score += (q.red === 2 ? 22 : (q.red === 1 ? 10 : 2)); }
+  if (q.red === 2) score += 20;
+  else if (q.red === 1) score += 8;
+  if (isOutlineCore) { score += 18; tier = 3; }
+  if (hasStarM) { score += 16; tier = 3; }
+  if (q.variantKey) { score += 10; tier = 3; }
+  if (tier < 3 && (q.red === 2 || relMs.length > 0)) tier = 2;
+  return { tier: tier, score: score };
+}
+function thermoPrioBadgeHtml(q) {
+  var p = thermoPrioInfo(q);
+  if (p.tier === 3) return '<span class="prio-pill p3">🔥 本章必考</span>';
+  if (p.tier === 2) return '<span class="prio-pill p2">⭐ 重点</span>';
+  return '';
+}
+function thermoSortList(arr) {
+  var idxMap = {};
+  arr.forEach(function (q, i) { idxMap[q.id] = i; });
+  return arr.slice().sort(function (a, b) {
+    var ca = THERMO_CH_ORDER[a.chGroup] !== undefined ? THERMO_CH_ORDER[a.chGroup] : 99;
+    var cb = THERMO_CH_ORDER[b.chGroup] !== undefined ? THERMO_CH_ORDER[b.chGroup] : 99;
+    if (ca !== cb) return ca - cb;
+    if (xxtFilter.prioSort) {
+      var pa = thermoPrioInfo(a).score;
+      var pb = thermoPrioInfo(b).score;
+      if (pa !== pb) return pb - pa;
+    }
+    return idxMap[a.id] - idxMap[b.id];
+  });
+}
+function thermoFoldTypeSummary(dups) {
+  var c = { single: 0, short: 0, calc: 0, draw: 0 };
+  dups.forEach(function (q) { c[q.type] = (c[q.type] || 0) + 1; });
+  var parts = [];
+  if (c.calc) parts.push('计算 ' + c.calc);
+  if (c.draw) parts.push('作图 ' + c.draw);
+  if (c.short) parts.push('简答 ' + c.short);
+  if (c.single) parts.push('单选 ' + c.single);
+  return parts.join(' · ');
+}
+window.VA.xxtToggleFold = function () {
+  xxtFilter.fold = !xxtFilter.fold;
+  xxtFilter.limit = xxtFilter.fold ? 80 : 40;
+  Routes.xxt({});
+};
+window.VA.xxtTogglePrio = function () {
+  xxtFilter.prioSort = !xxtFilter.prioSort;
+  Routes.xxt({});
+};
+
 function filterXXT() {
 const topicSet = xxtFilter.topic ? new Set(xxtFilter.topic.qids || []) : null;
 return XXT().filter(q => {
@@ -11146,12 +11248,98 @@ return true;
 function renderXxtList() {
 const host = document.getElementById('xxtListHost');
 if (!host) return;
-const list = filterXXT();
+const rawList = filterXXT();
+const list = thermoSortList(rawList);
 const cnt = document.getElementById('xxtCountTxt');
-if (cnt) cnt.textContent = `共匹配 ${list.length} / ${XXT().length} 题（当前显示 ${Math.min(list.length, xxtFilter.limit)} 题）`;
-const shown = list.slice(0, xxtFilter.limit);
-host.innerHTML = (shown.length ? shown.map(q => renderQCard(q)).join('') : `<div class="card" style="text-align:center;padding:40px"><div class="muted">当前筛选条件下没有题目，可放宽筛选条件或点击“重置筛选”。</div></div>`) +
-(list.length > xxtFilter.limit ? `<div style="text-align:center;margin:16px 0"><button type="button" class="btn btn-lg btn-primary" data-act="xxtMore">加载更多（还有 ${list.length - xxtFilter.limit} 题）</button></div>` : '');
+if (!list.length) {
+  if (cnt) cnt.textContent = '共匹配 0 / ' + XXT().length + ' 题';
+  host.innerHTML = '<div class="card" style="text-align:center;padding:40px"><div class="muted">当前筛选条件下没有题目，可放宽筛选条件或点击“重置筛选”。</div></div>';
+  return;
+}
+const showChHdr = (xxtFilter.ch === 'all' && !xxtFilter.kw.trim());
+if (!xxtFilter.fold) {
+  if (cnt) cnt.textContent = '共匹配 ' + list.length + ' / ' + XXT().length + ' 题（当前显示 ' + Math.min(list.length, xxtFilter.limit) + ' 题）';
+  const shown = list.slice(0, xxtFilter.limit);
+  let lastCh = '';
+  const chunks = [];
+  shown.forEach(function (q) {
+    if (showChHdr && q.chGroup !== lastCh) {
+      lastCh = q.chGroup;
+      const chTotal = list.filter(function (x) { return x.chGroup === lastCh; }).length;
+      chunks.push('<div class="ch-sec-hdr"><span class="ch-sec-title">📘 ' + Core.esc(lastCh) + '</span><span class="ch-sec-meta">共 ' + chTotal + ' 题' + (xxtFilter.prioSort ? ' · 重点已排前' : '') + '</span></div>');
+    }
+    chunks.push(renderQCard(q));
+  });
+  host.innerHTML = chunks.join('') + (list.length > xxtFilter.limit ? '<div style="text-align:center;margin:16px 0"><button type="button" class="btn btn-lg btn-primary" data-act="xxtMore">加载更多（还有 ' + (list.length - xxtFilter.limit) + ' 题）</button></div>' : '');
+  return;
+}
+// Group same-pattern questions under highest-priority mother
+const gMap = {};
+const groups = [];
+list.forEach(function (q) {
+  const meta = THERMO_FOLD_MAP[q.id];
+  const gid = meta ? meta.gid : ('solo_' + q.id);
+  if (!gMap[gid]) {
+    gMap[gid] = { gid: gid, ch: q.chGroup, title: meta ? meta.title : '', items: [] };
+    groups.push(gMap[gid]);
+  }
+  gMap[gid].items.push(q);
+});
+// Sort groups by chapter order, then by best item's priority score descending!
+groups.sort(function (a, b) {
+  const ca = THERMO_CH_ORDER[a.ch] !== undefined ? THERMO_CH_ORDER[a.ch] : 99;
+  const cb = THERMO_CH_ORDER[b.ch] !== undefined ? THERMO_CH_ORDER[b.ch] : 99;
+  if (ca !== cb) return ca - cb;
+  if (xxtFilter.prioSort) {
+    const pa = thermoPrioInfo(a.items[0]).score;
+    const pb = thermoPrioInfo(b.items[0]).score;
+    if (pa !== pb) return pb - pa;
+    if (b.items.length !== a.items.length) return b.items.length - a.items.length;
+  }
+  return 0;
+});
+const foldedCount = list.length - groups.length;
+if (cnt) cnt.textContent = '共 ' + list.length + ' 题 → 精简折叠为 ' + groups.length + ' 组母题（已折叠 ' + foldedCount + ' 道同考法题）';
+const shownGroups = groups.slice(0, Math.max(xxtFilter.limit, 60));
+let lastCh = '';
+const out = [];
+if (foldedCount > 0) {
+  out.push('<div class="fold-bar-tip"><span>📦 <b>母题精简模式已开启</b>：同一考法重复题已折叠到核心母题下方（' + list.length + ' 题 → <b>' + groups.length + ' 组母题</b>），每章大纲红字/计算大题已排最前。</span><button type="button" class="btn btn-sm" data-act="xxtToggleFold">展开全部 ' + list.length + ' 题</button></div>');
+}
+const autoOpen = !!xxtFilter.kw.trim();
+shownGroups.forEach(function (g) {
+  if (showChHdr && g.ch !== lastCh) {
+    lastCh = g.ch;
+    const chGs = groups.filter(function (x) { return x.ch === lastCh; });
+    const chQs = chGs.reduce(function (s, x) { return s + x.items.length; }, 0);
+    out.push('<div class="ch-sec-hdr"><span class="ch-sec-title">📘 ' + Core.esc(lastCh) + '</span><span class="ch-sec-meta">' + chGs.length + ' 组母题（原 ' + chQs + ' 题）' + (xxtFilter.prioSort ? ' · 重点必考排最前' : '') + '</span></div>');
+  }
+  const lead = g.items[0];
+  const dups = g.items.slice(1);
+  if (!dups.length) {
+    out.push('<div class="mother-group">' + renderQCard(lead) + '</div>');
+  } else {
+    const doneDup = dups.filter(function (x) { return Core.isDone(x.id); }).length;
+    const isOpen = autoOpen || !!THERMO_OPEN_FOLDS[g.gid];
+    out.push('<div class="mother-group has-dups">' + renderQCard(lead) +
+      '<details class="dup-fold" data-fold-gid="' + escAttr(g.gid) + '"' + (isOpen ? ' open' : '') + '>' +
+      '<summary class="dup-fold-sum"><span class="dup-fold-left"><span class="dup-fold-cnt">同考法 +' + dups.length + ' 题</span>' +
+      '<span class="dup-fold-title">' + Core.esc(g.title) + '</span>' +
+      '<span class="dup-fold-meta">（含 ' + Core.esc(thermoFoldTypeSummary(dups)) + ' · 已练 ' + doneDup + '/' + dups.length + '）</span></span>' +
+      '<span class="dup-fold-cta">展开同考法题</span></summary>' +
+      '<div class="dup-fold-body">' + dups.map(function (dq) { return renderQCard(dq); }).join('') + '</div>' +
+      '</details></div>');
+  }
+});
+if (groups.length > shownGroups.length) {
+  out.push('<div style="text-align:center;margin:16px 0"><button type="button" class="btn btn-lg btn-primary" data-act="xxtMore">加载更多母题（还有 ' + (groups.length - shownGroups.length) + ' 组）</button></div>');
+}
+host.innerHTML = out.join('');
+host.querySelectorAll('details.dup-fold').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    THERMO_OPEN_FOLDS[d.getAttribute('data-fold-gid')] = d.open;
+  });
+});
 }
 function getMotherFamiliesData() {
 const raw = PB().MOTHER_FAMILIES;
