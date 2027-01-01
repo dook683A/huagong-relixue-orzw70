@@ -96,6 +96,123 @@
 }
 </style>
 
+
+<style id="v11-thermo-fullguide-style">
+.fg-open-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid #1f6fd0;background:linear-gradient(135deg,#1a55b0 0%,#2a7fdc 100%);color:#fff;cursor:pointer;line-height:1.35;box-shadow:0 2px 6px rgba(26,85,176,.22);transition:transform .12s,filter .12s;white-space:nowrap}
+.fg-open-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+body.fg-lock{overflow:hidden!important}
+.fg-overlay{position:fixed;inset:0;z-index:320;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#eef2f7;color:#17212e;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.fg-overlay.open{display:block}
+.fg-topbar{position:sticky;top:0;z-index:330;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #d9e3ee}
+.fg-top-title{font-size:13.5px;font-weight:800;color:#1a55b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fg-tbtn{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:700;border:1px solid #cbd9ea;background:#f3f8fe;color:#1a55b0;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background .12s}
+.fg-tbtn:hover{background:#e1effc}
+.fg-tbtn.ghost{background:#fff;color:#334155}
+.fg-tbtn.icon{width:32px;height:32px;padding:0;justify-content:center;font-size:15px}
+@media (max-width:480px){.fg-topbar{padding:7px 10px;gap:6px}.fg-tbtn{padding:5px 9px;font-size:12px}.fg-top-title{font-size:12.5px}}
+.fg-wrap{max-width:620px;margin:0 auto;padding:0 12px 48px}
+.fg-hero{background:linear-gradient(135deg,#1a55b0 0%,#2a7fdc 55%,#3aa6d8 100%);color:#fff;padding:20px 18px 18px;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(26,85,176,.22);margin-bottom:12px}
+.fg-kicker{font-size:12px;font-weight:700;opacity:.92;letter-spacing:.02em;margin-bottom:6px}
+.fg-hero h1{margin:0;font-size:20px;line-height:1.38;font-weight:800;color:#fff}
+.fg-sub{margin:7px 0 0;font-size:12.5px;line-height:1.55;opacity:.92;color:#f0f8ff}
+.fg-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.fg-chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.20);border:1px solid rgba(255,255,255,.32);color:#fff;backdrop-filter:blur(4px)}
+.fg-toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:4px 0}
+.fg-toc-btn{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid #d3e3f6;background:#fff;color:#1a55b0;cursor:pointer;transition:all .12s}
+.fg-toc-btn:hover{background:#1a55b0;color:#fff;border-color:#1a55b0}
+.fg-card,.fg-qcard{background:#fff;border:1px solid #e3eaf3;border-radius:16px;padding:15px 15px 14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(23,33,46,.06)}
+.fg-qcard{border-top:4px solid #2f7fd0}
+.fg-card h2,.fg-qcard h2{margin:0 0 10px;font-size:16px;line-height:1.4;font-weight:800;color:#122032;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fg-no{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:#1f6fd0;color:#fff;font-size:12.5px;font-weight:800;flex-shrink:0}
+.fg-no.alt{background:#0e7490}
+.fg-no.warn{background:#d9534f}
+.fg-tt{flex:1;min-width:140px}
+.fg-ans{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#eaf8f0;color:#15803d;border:1px solid #bbf7d0}
+.fg-lead{margin:0 0 10px;font-size:13.5px;line-height:1.7;color:#273649}
+.fg-tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+.fg-tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.55}
+.fg-tbl th{background:#eef4fb;color:#12315a;font-weight:800;text-align:left;padding:7px 9px;border:1px solid #d9e3ee;white-space:nowrap}
+.fg-tbl td{padding:7px 9px;border:1px solid #d9e3ee;color:#1e293b;vertical-align:top}
+.fg-formula{background:#f3f8fe;border-left:4px solid #2f7fd0;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:13.5px;line-height:1.95;color:#12315a;overflow-x:auto}
+.fg-formula.sm{font-size:12.5px;padding:8px 10px;line-height:1.8}
+.fg-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15;font-size:.94em}
+.fg-num{padding:0 4px 2px;border-bottom:1.4px solid currentColor;text-align:center}
+.fg-den{padding:2px 4px 0;text-align:center}
+.fg-ov{text-decoration:overline;font-weight:700}
+.fg-ok{background:#eaf8f0;border-left:4px solid #16a36a;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:13px;line-height:1.68;color:#14532d}
+.fg-tip{background:#fff7e2;border-left:4px solid #e8a91c;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:13px;line-height:1.68;color:#78350f}
+.fg-bad{background:#fdeeec;border-left:4px solid #d9534f;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:13px;line-height:1.68;color:#7f1d1d}
+.fg-note{background:#f1f5f9;border-left:4px solid #94a3b8;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:12.8px;line-height:1.68;color:#334155}
+.fg-optblock{background:#faf8ff;border:1.5px dashed #c9b5f3;border-radius:12px;padding:11px 12px;margin:12px 0}
+.fg-pill-alt{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:#efe9fd;color:#5b32b0}
+.fg-bu-card{padding:0;overflow:hidden}
+.fg-bu-sum{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;font-size:14.5px;color:#122032;user-select:none}
+.fg-bu-sum::-webkit-details-marker{display:none}
+.fg-bu-sum:hover{background:#f6fafe}
+.fg-bu-cta{font-size:12px;font-weight:700;color:#0e7490;white-space:nowrap}
+.fg-bu-fold[open] > .fg-bu-sum .fg-bu-cta{font-size:0}
+.fg-bu-fold[open] > .fg-bu-sum .fg-bu-cta::after{content:"收起补课 ▴";font-size:12px}
+.fg-bu-body{padding:2px 15px 15px;border-top:1px dashed #e2eaf3}
+.fg-bl{margin:8px 0 0;padding-left:18px;font-size:13.2px;line-height:1.72;color:#273649}
+.fg-bl li{margin:5px 0}
+.fg-bl li::marker{color:#1f6fd0}
+.fg-given{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.75;color:#1e293b}
+.fg-given li{position:relative;padding-left:16px;margin:6px 0}
+.fg-given li::before{content:"▸";position:absolute;left:0;top:0;color:#1f6fd0;font-weight:800}
+.fg-stpw{display:flex;flex-direction:column;gap:10px}
+.fg-stpc{border:1px solid #d3e3f6;border-radius:12px;padding:10px 10px 8px;background:#fbfdff}
+.fg-stph{display:flex;align-items:center;gap:7px;font-size:14.5px;color:#122032;margin-bottom:4px}
+.fg-stpn{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:#1a5fb0;color:#fff;font-size:12px;font-weight:800;flex-shrink:0}
+.fg-stpt{margin:0 0 6px;font-size:13px;line-height:1.65;color:#334155}
+.fg-svgbox,.fg-fig{margin:8px 0;text-align:center}
+.fg-svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:10px;border:1px solid #e2eaf3}
+.fg-hl{paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round}
+.fg-cap{font-size:12px;color:#64748b;margin-top:5px}
+.fg-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.fg-step{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.72;color:#1e293b}
+.fg-sn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-top:2px;border-radius:50%;background:#e1effc;color:#1a55b0;font-size:11.5px;font-weight:800;flex-shrink:0}
+.fg-opt-ok{display:inline-block;padding:1px 7px;border-radius:6px;background:#eaf8f0;color:#15803d;font-weight:800;font-size:12px}
+.fg-opt-bad{display:inline-block;padding:1px 7px;border-radius:6px;background:#fdeeec;color:#b91c1c;font-weight:700;font-size:12px}
+.fg-srcbox{border:1px solid #d9e3ee;border-radius:12px;padding:10px 12px;margin:10px 0;background:#fbfdff}
+.fg-srchead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:#122032}
+.fg-fid{display:inline-flex;padding:2px 8px;border-radius:6px;background:#1a55b0;color:#fff;font-size:11.5px;font-weight:800}
+.fg-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fg-th{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;width:82px;border:1px solid #cbd9ea;border-radius:8px;background:#fff;cursor:pointer;transition:transform .12s,border-color .12s}
+.fg-th:hover{transform:translateY(-2px);border-color:#1f6fd0}
+.fg-th img{width:72px;height:94px;object-fit:cover;border-radius:5px;display:block;background:#eef2f7}
+.fg-tc{font-size:11px;font-weight:700;color:#334155;text-align:center;line-height:1.25}
+.fg-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;padding:12px 4px;font-size:12px;color:#64748b;border-top:1px solid #d9e3ee}
+.fg-lb{position:fixed;inset:0;z-index:420;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,14,23,.95);padding:16px;cursor:zoom-out}
+.fg-lb.open{display:flex}
+.fg-lb-top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(8,14,23,.82);color:#e2e8f0;font-size:12.5px}
+.fg-lbx{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:16px;cursor:pointer}
+.fg-lb img{max-width:96vw;max-height:80vh;object-fit:contain;border-radius:8px;box-shadow:0 12px 36px rgba(0,0,0,.55)}
+.fg-lb-cap{margin-top:10px;color:#cbd5e1;font-size:13px;font-weight:700;text-align:center}
+/* Dark mode harmony */
+[data-theme="dark"] .fg-overlay{background:#0b131e;color:#e2e8f0}
+[data-theme="dark"] .fg-topbar{background:rgba(15,23,36,.94);border-bottom-color:#223247}
+[data-theme="dark"] .fg-top-title{color:#7dd3fc}
+[data-theme="dark"] .fg-tbtn{background:#162436;border-color:#2a405c;color:#93c5fd}
+[data-theme="dark"] .fg-tbtn.ghost{background:#111c2b;color:#cbd5e1}
+[data-theme="dark"] .fg-toc-btn{background:#132030;border-color:#253a54;color:#93c5fd}
+[data-theme="dark"] .fg-card,[data-theme="dark"] .fg-qcard{background:#131f2e;border-color:#223247;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+[data-theme="dark"] .fg-card h2,[data-theme="dark"] .fg-qcard h2,[data-theme="dark"] .fg-stph,[data-theme="dark"] .fg-srchead,[data-theme="dark"] .fg-bu-sum{color:#f1f5f9}
+[data-theme="dark"] .fg-lead,[data-theme="dark"] .fg-bl,[data-theme="dark"] .fg-given,[data-theme="dark"] .fg-step,[data-theme="dark"] .fg-stpt{color:#cbd5e1}
+[data-theme="dark"] .fg-tbl th{background:#1b2c42;color:#93c5fd;border-color:#2a405c}
+[data-theme="dark"] .fg-tbl td{border-color:#25374e;color:#e2e8f0}
+[data-theme="dark"] .fg-formula{background:#102238;border-left-color:#38bdf8;color:#dbeafe}
+[data-theme="dark"] .fg-ok{background:#0d291e;border-left-color:#22c55e;color:#bbf7d0}
+[data-theme="dark"] .fg-tip{background:#2d220d;border-left-color:#f59e0b;color:#fde68a}
+[data-theme="dark"] .fg-bad{background:#2d1417;border-left-color:#f87171;color:#fecaca}
+[data-theme="dark"] .fg-note{background:#182433;border-left-color:#64748b;color:#cbd5e1}
+[data-theme="dark"] .fg-optblock{background:#1d1630;border-color:#6d4db8}
+[data-theme="dark"] .fg-pill-alt{background:#31215a;color:#ddd6fe}
+[data-theme="dark"] .fg-stpc,[data-theme="dark"] .fg-srcbox{background:#0f1a28;border-color:#253850}
+[data-theme="dark"] .fg-th{background:#131f2e;border-color:#2a405c}
+[data-theme="dark"] .fg-tc{color:#cbd5e1}
+[data-theme="dark"] .fg-ans{background:#0d291e;color:#86efac;border-color:#166534}
+[data-theme="dark"] .fg-bu-sum:hover{background:#18283b}
+</style>
 </head>
 <body>
 
@@ -10505,7 +10622,7 @@ return `<div class="card qcard" id="qcard-${q.id}" data-qid="${q.id}" style="mar
           <span data-donebadge="${q.id}">${done ? '<span class="badge badge-green">✓ 已掌握</span>' : ''}</span>
           ${wrong ? `<span data-wrongbadge="${q.id}"><span class="badge badge-red">错题本 ×${st.wrong[q.id].count}</span></span>` : `<span data-wrongbadge="${q.id}"></span>`}
         </div>
-        <button type="button" class="btn btn-sm btn-ghost fav-btn" data-act="toggleFavQ" data-qid="${q.id}" title="收藏">${fav ? '⭐ 已收藏' : '☆ 收藏'}</button>
+        <div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="fg-open-btn" data-open-guide="xxt:${q.id}">📖 全面精讲</button><button type="button" class="btn btn-sm btn-ghost fav-btn" data-act="toggleFavQ" data-qid="${q.id}" title="收藏">${fav ? '⭐ 已收藏' : '☆ 收藏'}</button></div>
       </div>
       <div class="stem-box">${rich(q.stem)}</div>
       ${q.extraNote ? `<div class="tiny muted" style="margin-top:4px">${rich(q.extraNote)}</div>` : ''}
@@ -11473,6 +11590,7 @@ return `<div class="card qcard" id="qcard-${q.id}" data-qid="${q.id}" style="mar
             </div>
             <div class="row" style="gap:6px">
               ${lab ? `<button type="button" class="btn btn-sm btn-ghost" data-act="openLabAct" data-ch="${lab.ch}" data-preset="${escAttr(lab.preset || '')}">🔬 实验台</button>` : ''}
+              <button type="button" class="fg-open-btn" data-open-guide="xxt:${q.id}">📖 全面精讲</button>
               <button type="button" class="btn btn-sm" data-act="revealShort" data-qid="${q.id}">${openNow ? '🙈 收起答案' : '👁 核对要点'}</button>
             </div>
           </div>
@@ -11595,6 +11713,7 @@ return `<div class="mother-card" id="mcard-${m.id}" style="margin-bottom:14px">
           <div class="mother-title">${rich(m.title)}</div>
         </div>
         <div class="row" style="gap:6px;flex-shrink:0">
+          <button type="button" class="fg-open-btn" data-open-guide="mother:${m.id}">📖 全面精讲</button>
           ${lab ? `<button type="button" class="btn btn-sm btn-eq" data-act="openLabAct" data-ch="${escAttr(lab.ch)}" data-preset="${escAttr(lab.preset || '')}" title="在机理实验台载入本母题工况">🔬 载入实验台</button>` : ''}
           <span class="tiny muted" style="white-space:nowrap">展开/收起 ▾</span>
         </div>
@@ -13832,7 +13951,7 @@ inner += renderExamSol(v.steps, '完整推导步骤') + (v.tip ? `<div class="ca
 }
 }
 return `<div class="qcard" id="${id}" style="margin-bottom:16px;padding-bottom:12px;border-bottom:1px dashed var(--border)">
-      <div class="row space-between" style="margin-bottom:6px"><div class="b">第 ${num} 题 <span class="tiny muted">（满分 ${it.maxScore} 分）</span></div>${resBadge}</div>
+      <div class="row space-between" style="margin-bottom:6px;flex-wrap:wrap;gap:6px"><div class="b">第 ${num} 题 <span class="tiny muted">（满分 ${it.maxScore} 分）</span></div><div class="row" style="gap:6px;align-items:center">${(it.kind === 'xxt' && it.q) ? `<button type="button" class="fg-open-btn" data-open-guide="xxt:${it.q.id}">📖 全面精讲</button>` : (it.kind === 'draw' ? `<button type="button" class="fg-open-btn" data-open-guide="xxt:ykt_047">📖 全面精讲</button>` : '')}${resBadge}</div></div>
       ${inner}
     </div>`;
 }
@@ -14832,5 +14951,1217 @@ else boot();
 })();
 </script>
 
+
+<script id="v11-thermo-fullguide-js">
+/* ==========================================================================
+   化工热力学 v11 · 全景精讲 SVG 图库（p-V 5过程 / 矩形途径 / 朗肯 / 制冷 / VLE / 透平）
+   严格 ES2018 语法，离线单文件直接内联
+   ========================================================================== */
+var TH_GUIDE_SVGS = (function () {
+  /* ---------- 1. 纯物质 p-V 图 5 过程一格一步渐进 SVG（step 1..5，对应 ykt_047 / hw2_2） ---------- */
+  function pv5StepSVG(step) {
+    var s = step || 5;
+    var out = '<svg class="fg-svg" viewBox="0 0 460 278" role="img" aria-label="纯物质 p-V 图五过程步' + s + '">' +
+      '<defs>' +
+      '<marker id="th-ar-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1a5fb0"/></marker>' +
+      '<marker id="th-ar-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#dc2626"/></marker>' +
+      '<marker id="th-ar-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#15803d"/></marker>' +
+      '<marker id="th-ar-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#7c3aed"/></marker>' +
+      '<marker id="th-ar-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#d97706"/></marker>' +
+      '</defs>' +
+      '<rect x="0" y="0" width="460" height="278" fill="#ffffff"/>' +
+      // Axes
+      '<line x1="48" y1="22" x2="48" y2="246" stroke="#1e293b" stroke-width="1.8"/>' +
+      '<line x1="48" y1="246" x2="438" y2="246" stroke="#1e293b" stroke-width="1.8"/>' +
+      '<text x="36" y="30" font-size="12" font-weight="800" fill="#1e293b">p</text>' +
+      '<text x="432" y="262" font-size="12" font-weight="800" fill="#1e293b">V</text>' +
+      // Saturation dome (peak C at 195, 112)
+      '<path d="M 96 244 C 110 176, 146 112, 195 112 C 254 112, 314 176, 368 244" fill="#eef6ff" fill-opacity="0.55" stroke="#1e293b" stroke-width="2.1"/>' +
+      // Critical isotherm Tc passing through C(195,112) with horizontal inflection!
+      '<path d="M 118 32 C 134 84, 158 112, 195 112 C 234 112, 316 128, 422 162" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 3"/>' +
+      '<circle cx="195" cy="112" r="4.5" fill="#dc2626"/>' +
+      '<text x="195" y="102" text-anchor="middle" font-size="10.8" font-weight="800" fill="#dc2626" class="fg-hl">临界点 C (T_c, p_c)</text>' +
+      '<text x="394" y="148" font-size="10" fill="#475569">T = T_c</text>' +
+      '<text x="78" y="198" font-size="10" fill="#475569">液相区</text>' +
+      '<text x="216" y="218" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a5fb0">汽液两相区 (V+L)</text>' +
+      '<text x="366" y="205" font-size="10" fill="#475569">过热蒸汽区</text>' +
+      '<text x="268" y="54" font-size="10.2" font-weight="700" fill="#7c3aed">超临界流体区 (T&gt;T_c, p&gt;p_c)</text>';
+
+    if (s >= 2) {
+      // Process 1: 过热蒸汽等温冷凝为过冷液体 (right -> flat horizontal left across dome -> steep up in liquid)
+      out += '<path d="M 398 202 C 362 194, 336 184, 314 176 L 122 176 L 104 128" fill="none" stroke="#1a5fb0" stroke-width="2.6" marker-end="url(#th-ar-b)"/>' +
+        '<text x="348" y="172" font-size="10.5" font-weight="800" fill="#1a5fb0" class="fg-hl">① 等温冷凝(←)</text>';
+    }
+    if (s >= 3) {
+      // Process 2: 过冷液体等压加热成过热蒸汽 (flat horizontal right at y=150)
+      out += '<line x1="92" y1="150" x2="394" y2="150" stroke="#dc2626" stroke-width="2.5" marker-end="url(#th-ar-r)"/>' +
+        '<text x="310" y="143" font-size="10.5" font-weight="800" fill="#dc2626" class="fg-hl">② 等压加热(→)</text>';
+    }
+    if (s >= 4) {
+      // Process 3: 饱和蒸汽可逆绝热膨胀 (starts on sat vapor line (276, 150) -> steeper downward right into 2-phase or vapor)
+      out += '<path d="M 276 150 C 296 178, 318 206, 336 232" fill="none" stroke="#15803d" stroke-width="2.5" marker-end="url(#th-ar-g)"/>' +
+        '<text x="328" y="236" font-size="10.2" font-weight="800" fill="#15803d" class="fg-hl">③ 可逆绝热膨胀(更陡↘)</text>' +
+        // Process 4: 饱和液体恒容加热 (vertical upward from sat liquid line (112, 198) into subcooled liquid)
+        '<line x1="112" y1="198" x2="112" y2="122" stroke="#d97706" stroke-width="2.5" marker-end="url(#th-ar-o)"/>' +
+        '<text x="54" y="140" font-size="10" font-weight="800" fill="#b45309" class="fg-hl">④ 恒容加热(↑)</text>';
+    }
+    if (s >= 5) {
+      // Process 5: 临界点恒温膨胀 (from C(195,112) rightward along Tc isotherm!)
+      out += '<path d="M 195 112 C 234 112, 294 122, 368 142" fill="none" stroke="#7c3aed" stroke-width="2.8" marker-end="url(#th-ar-p)"/>' +
+        '<text x="278" y="114" font-size="10.5" font-weight="800" fill="#7c3aed" class="fg-hl">⑤ 临界点恒温膨胀(沿T_c→)</text>';
+    }
+    out += '</svg>';
+    return out;
+  }
+
+  /* ---------- 2. 真实气体 ΔH, ΔS 矩形假想途径一格一步 SVG（step 1..4，对应 hw_self2 / ykt_092） ---------- */
+  function rectPathStepSVG(step) {
+    var s = step || 4;
+    var out = '<svg class="fg-svg" viewBox="0 0 470 228" role="img" aria-label="真实气体性质变化矩形假想途径步' + s + '">' +
+      '<defs>' +
+      '<marker id="th-rp-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1a5fb0"/></marker>' +
+      '<marker id="th-rp-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#15803d"/></marker>' +
+      '<marker id="th-rp-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#dc2626"/></marker>' +
+      '</defs>' +
+      '<rect x="0" y="0" width="470" height="228" fill="#ffffff"/>' +
+      // Top real gas states
+      '<rect x="28" y="24" width="136" height="46" rx="9" fill="#eef6ff" stroke="#1a5fb0" stroke-width="2"/>' +
+      '<text x="96" y="44" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1a5fb0">真实始态 1</text>' +
+      '<text x="96" y="61" text-anchor="middle" font-size="10.2" fill="#334155">(T₁, p₁)  真实气体</text>' +
+      '<rect x="306" y="24" width="136" height="46" rx="9" fill="#ecfdf5" stroke="#15803d" stroke-width="2"/>' +
+      '<text x="374" y="44" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">真实终态 2</text>' +
+      '<text x="374" y="61" text-anchor="middle" font-size="10.2" fill="#334155">(T₂, p₂)  真实气体</text>' +
+      '<line x1="164" y1="47" x2="300" y2="47" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#th-rp-b)"/>' +
+      '<text x="235" y="39" text-anchor="middle" font-size="10.5" font-weight="800" fill="#475569">所求 ΔH, ΔS（状态函数与途径无关！）</text>';
+
+    if (s >= 2) {
+      out += '<rect x="28" y="152" width="136" height="44" rx="9" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>' +
+        '<text x="96" y="171" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">理想气体态 1*</text>' +
+        '<text x="96" y="187" text-anchor="middle" font-size="10" fill="#64748b">(T₁, p→0 理想气)</text>' +
+        '<line x1="96" y1="70" x2="96" y2="148" stroke="#dc2626" stroke-width="2.4" marker-end="url(#th-rp-r)"/>' +
+        '<text x="104" y="106" font-size="10.5" font-weight="800" fill="#dc2626">步① 等温减压至理想气</text>' +
+        '<text x="104" y="122" font-size="10.2" fill="#991b1b">贡献：−H₁ᴿ，−S₁ᴿ</text>';
+    }
+    if (s >= 3) {
+      out += '<rect x="306" y="152" width="136" height="44" rx="9" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>' +
+        '<text x="374" y="171" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">理想气体态 2*</text>' +
+        '<text x="374" y="187" text-anchor="middle" font-size="10" fill="#64748b">(T₂, p₂ 理想气)</text>' +
+        '<line x1="164" y1="174" x2="300" y2="174" stroke="#1a5fb0" stroke-width="2.4" marker-end="url(#th-rp-b)"/>' +
+        '<text x="235" y="166" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1a5fb0">步② 理想气变温变压</text>' +
+        '<text x="235" y="212" text-anchor="middle" font-size="10" fill="#1e293b">ΔHⁱᵍ = ∫C_pⁱᵍ dT ｜ ΔSⁱᵍ = ∫(C_pⁱᵍ/T)dT − R ln(p₂/p₁)</text>';
+    }
+    if (s >= 4) {
+      out += '<line x1="374" y1="152" x2="374" y2="74" stroke="#15803d" stroke-width="2.4" marker-end="url(#th-rp-g)"/>' +
+        '<text x="366" y="106" text-anchor="end" font-size="10.5" font-weight="800" fill="#15803d">步③ 等温加压回真实态</text>' +
+        '<text x="366" y="122" text-anchor="end" font-size="10.2" fill="#166534">贡献：+H₂ᴿ，+S₂ᴿ</text>';
+    }
+    out += '</svg>';
+    return out;
+  }
+
+  /* ---------- 3. 朗肯循环 T-S 图（理想 vs 实际 η_s<1）一格一步 SVG（step 1..4） ---------- */
+  function rankineStepSVG(step) {
+    var s = step || 4;
+    var out = '<svg class="fg-svg" viewBox="0 0 460 256" role="img" aria-label="朗肯循环 T-S 图步' + s + '">' +
+      '<defs>' +
+      '<marker id="th-rk-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1a5fb0"/></marker>' +
+      '<marker id="th-rk-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#dc2626"/></marker>' +
+      '</defs>' +
+      '<rect x="0" y="0" width="460" height="256" fill="#ffffff"/>' +
+      '<line x1="46" y1="18" x2="46" y2="232" stroke="#1e293b" stroke-width="1.8"/>' +
+      '<line x1="46" y1="232" x2="436" y2="232" stroke="#1e293b" stroke-width="1.8"/>' +
+      '<text x="34" y="28" font-size="12" font-weight="800" fill="#1e293b">T</text>' +
+      '<text x="430" y="248" font-size="12" font-weight="800" fill="#1e293b">s</text>' +
+      // Saturation dome (peak at 220, 74)
+      '<path d="M 96 230 C 122 146, 166 74, 220 74 C 276 74, 326 146, 366 230" fill="#f0f9ff" fill-opacity="0.65" stroke="#334155" stroke-width="1.8"/>' +
+      // Isobar p1 (high) & p2 (low condenser at y=194)
+      '<path d="M 116 184 L 154 114 L 286 114 L 352 42" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+      '<text x="358" y="44" font-size="10" fill="#64748b">p₁ (高压锅炉)</text>' +
+      '<line x1="112" y1="194" x2="394" y2="194" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+      '<text x="396" y="198" font-size="10" fill="#64748b">p₂</text>';
+
+    // State 1 (superheated steam at 336, 58)
+    out += '<circle cx="336" cy="58" r="4.5" fill="#dc2626"/>' +
+      '<text x="344" y="56" font-size="10.8" font-weight="800" fill="#dc2626">1 (过热新蒸汽 h₁,s₁)</text>';
+
+    if (s >= 2) {
+      // Ideal 1->2s (vertical down to 336, 194) & Actual 1->2' (tilted right to 362, 194)
+      out += '<line x1="336" y1="62" x2="336" y2="190" stroke="#1a5fb0" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#th-rk-b)"/>' +
+        '<circle cx="336" cy="194" r="4" fill="#1a5fb0"/>' +
+        '<text x="308" y="213" text-anchor="middle" font-size="10" font-weight="800" fill="#1a5fb0" class="fg-hl">2s (等熵)</text>' +
+        '<line x1="336" y1="62" x2="364" y2="190" stroke="#dc2626" stroke-width="2.6" marker-end="url(#th-rk-r)"/>' +
+        '<circle cx="365" cy="194" r="4.5" fill="#dc2626"/>' +
+        '<text x="394" y="213" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626" class="fg-hl">2\' (实际 η_s&lt;1)</text>' +
+        '<text x="358" y="128" font-size="9.8" font-weight="700" fill="#b91c1c" class="fg-hl">s₂\' &gt; s₁</text>';
+    }
+    if (s >= 3) {
+      // 2'->3 condenser horizontal left to sat liquid (114, 194); 3->4 pump slight vertical up to (114, 180)
+      out += '<line x1="362" y1="194" x2="119" y2="194" stroke="#0284c7" stroke-width="2.4" marker-end="url(#th-rk-b)"/>' +
+        '<circle cx="114" cy="194" r="4.5" fill="#0284c7"/>' +
+        '<text x="90" y="206" font-size="10.2" font-weight="800" fill="#0369a1">3 (饱和水)</text>' +
+        '<line x1="114" y1="192" x2="114" y2="178" stroke="#15803d" stroke-width="2.4"/>' +
+        '<circle cx="114" cy="176" r="4" fill="#15803d"/>' +
+        '<text x="64" y="176" font-size="10" font-weight="800" fill="#15803d">4 (泵出口)</text>' +
+        '<text x="228" y="186" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0369a1" class="fg-hl">冷凝器定压放热 q_C = h₂\' − h₃</text>';
+    }
+    if (s >= 4) {
+      // 4->1 boiler heating along p1
+      out += '<path d="M 116 174 L 154 114 L 286 114 L 333 61" fill="none" stroke="#ea580c" stroke-width="2.5" marker-end="url(#th-rk-r)"/>' +
+        '<text x="218" y="106" text-anchor="middle" font-size="10.5" font-weight="800" fill="#c2410c" class="fg-hl">锅炉定压吸热 q_H = h₁ − h₄</text>' +
+        '<rect x="54" y="22" width="184" height="44" rx="8" fill="#eaf8f0" stroke="#16a36a" stroke-width="1.4"/>' +
+        '<text x="62" y="39" font-size="10.2" font-weight="800" fill="#14532d">η_t = (w_t − w_p) / q_H</text>' +
+        '<text x="62" y="56" font-size="9.8" fill="#166534">w_t = η_s(h₁−h₂s)，w_p ≈ v₃(p₁−p₂)</text>';
+    }
+    out += '</svg>';
+    return out;
+  }
+
+  /* ---------- 4. 单级蒸汽压缩制冷循环 T-S 图一格一步 SVG（step 1..4，对应 ykt_232） ---------- */
+  function refrigStepSVG(step) {
+    var s = step || 4;
+    var out = '<svg class="fg-svg" viewBox="0 0 460 250" role="img" aria-label="蒸汽压缩制冷循环 T-S 图步' + s + '">' +
+      '<defs>' +
+      '<marker id="th-rf-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1a5fb0"/></marker>' +
+      '<marker id="th-rf-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#dc2626"/></marker>' +
+      '<marker id="th-rf-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#15803d"/></marker>' +
+      '</defs>' +
+      '<rect x="0" y="0" width="460" height="250" fill="#ffffff"/>' +
+      '<line x1="46" y1="18" x2="46" y2="226" stroke="#1e293b" stroke-width="1.8"/>' +
+      '<line x1="46" y1="226" x2="436" y2="226" stroke="#1e293b" stroke-width="1.8"/>' +
+      '<text x="34" y="28" font-size="12" font-weight="800" fill="#1e293b">T</text>' +
+      '<text x="430" y="242" font-size="12" font-weight="800" fill="#1e293b">s</text>' +
+      '<path d="M 98 224 C 122 146, 166 76, 220 76 C 276 76, 326 146, 366 224" fill="#f0f9ff" fill-opacity="0.65" stroke="#334155" stroke-width="1.8"/>' +
+      '<line x1="50" y1="108" x2="416" y2="108" stroke="#fca5a5" stroke-dasharray="4 3"/>' +
+      '<text x="54" y="102" font-size="10" font-weight="700" fill="#b91c1c">T_k (冷凝温度)</text>' +
+      '<line x1="50" y1="186" x2="416" y2="186" stroke="#93c5fd" stroke-dasharray="4 3"/>' +
+      '<text x="54" y="180" font-size="10" font-weight="700" fill="#1d4ed8">T₀ (蒸发温度)</text>';
+
+    // State 1: saturated vapor at T0 (340, 186)
+    out += '<circle cx="340" cy="186" r="4.5" fill="#1a5fb0"/>' +
+      '<text x="348" y="198" font-size="10.2" font-weight="800" fill="#1a5fb0">1 (干饱和蒸汽 h₁)</text>';
+
+    if (s >= 2) {
+      // 1->2 isentropic compression vertical up to superheated (340, 56)
+      out += '<line x1="340" y1="182" x2="340" y2="62" stroke="#dc2626" stroke-width="2.6" marker-end="url(#th-rf-r)"/>' +
+        '<circle cx="340" cy="56" r="4.5" fill="#dc2626"/>' +
+        '<text x="348" y="56" font-size="10.2" font-weight="800" fill="#dc2626">2 (过热蒸气 h₂)</text>' +
+        '<text x="348" y="124" font-size="9.8" font-weight="700" fill="#b91c1c">等熵压缩 w_s=h₂−h₁</text>';
+    }
+    if (s >= 3) {
+      // 2->3 condenser cooling to sat liquid (148, 108)
+      out += '<path d="M 338 58 L 282 108 L 154 108" fill="none" stroke="#ea580c" stroke-width="2.4" marker-end="url(#th-rf-r)"/>' +
+        '<circle cx="148" cy="108" r="4.5" fill="#ea580c"/>' +
+        '<text x="114" y="96" font-size="10.2" font-weight="800" fill="#c2410c">3 (饱和液 h₃)</text>' +
+        '<text x="234" y="98" text-anchor="middle" font-size="9.8" fill="#c2410c">冷凝放热 q_k = h₂ − h₃</text>';
+    }
+    if (s >= 4) {
+      // 3->4 throttling (isenthalpic dashed curve sloping right to (182, 186)) + 4->1 evaporator
+      out += '<path d="M 148 112 C 158 142, 170 166, 180 182" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="4 2" marker-end="url(#th-rf-b)"/>' +
+        '<circle cx="182" cy="186" r="4.5" fill="#7c3aed"/>' +
+        '<text x="166" y="204" text-anchor="middle" font-size="10" font-weight="800" fill="#7c3aed">4 (h₄=h₃ 节流湿汽)</text>' +
+        '<line x1="187" y1="186" x2="334" y2="186" stroke="#15803d" stroke-width="2.8" marker-end="url(#th-rf-g)"/>' +
+        '<text x="260" y="178" text-anchor="middle" font-size="10.4" font-weight="800" fill="#15803d" class="fg-hl">蒸发制冷 q₀ = h₁ − h₄</text>' +
+        '<text x="260" y="216" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">COP = (h₁−h₄)/(h₂−h₁) ｜ 逆卡诺 COP_c = T₀/(T_k−T₀)</text>';
+    }
+    out += '</svg>';
+    return out;
+  }
+
+  /* ---------- 5. 工艺与热力学控制体框图（VLE / 透平 / 混合换热 / 压缩功） ---------- */
+  function processSVG(kind) {
+    if (kind === 'vle_pxy') {
+      return '<svg class="fg-svg" viewBox="0 0 460 226" role="img" aria-label="理想 Raoult 与 Margules 非理想 p-x-y 相图对比">' +
+        '<rect x="0" y="0" width="460" height="226" fill="#ffffff"/>' +
+        // Left: Ideal Raoult
+        '<line x1="36" y1="26" x2="36" y2="196" stroke="#1e293b" stroke-width="1.6"/>' +
+        '<line x1="36" y1="196" x2="210" y2="196" stroke="#1e293b" stroke-width="1.6"/>' +
+        '<line x1="210" y1="26" x2="210" y2="196" stroke="#cbd5e1" stroke-dasharray="3 2"/>' +
+        '<line x1="36" y1="154" x2="210" y2="56" stroke="#1a5fb0" stroke-width="2.4"/>' +
+        '<path d="M 36 154 Q 140 132, 210 56" fill="none" stroke="#dc2626" stroke-width="2.2"/>' +
+        '<text x="123" y="20" text-anchor="middle" font-size="11" font-weight="800" fill="#1a5fb0">理想溶液 (Raoult γ=1)</text>' +
+        '<text x="108" y="88" font-size="10" font-weight="700" fill="#1a5fb0">泡点直线 p=x₁p₁ˢ+x₂p₂ˢ</text>' +
+        '<text x="118" y="156" font-size="10" font-weight="700" fill="#dc2626">露点曲线</text>' +
+        '<text x="36" y="212" text-anchor="middle" font-size="10" fill="#475569">0</text>' +
+        '<text x="210" y="212" text-anchor="middle" font-size="10" fill="#475569">x₁, y₁ = 1</text>' +
+        // Right: Non-ideal Margules positive deviation
+        '<line x1="262" y1="26" x2="262" y2="196" stroke="#1e293b" stroke-width="1.6"/>' +
+        '<line x1="262" y1="196" x2="436" y2="196" stroke="#1e293b" stroke-width="1.6"/>' +
+        '<line x1="436" y1="26" x2="436" y2="196" stroke="#cbd5e1" stroke-dasharray="3 2"/>' +
+        '<line x1="262" y1="154" x2="436" y2="62" stroke="#94a3b8" stroke-dasharray="4 3"/>' +
+        '<path d="M 262 154 C 310 74, 384 36, 436 62" fill="none" stroke="#1a5fb0" stroke-width="2.4"/>' +
+        '<path d="M 262 154 C 334 114, 372 48, 436 62" fill="none" stroke="#dc2626" stroke-width="2.2"/>' +
+        '<circle cx="380" cy="48" r="4" fill="#15803d"/>' +
+        '<text x="349" y="20" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">非理想正偏差 (γᵢ&gt;1, Gᴱ&gt;0)</text>' +
+        '<text x="378" y="38" text-anchor="middle" font-size="9.8" font-weight="800" fill="#15803d">正偏差拱起(可现最高压共沸)</text>' +
+        '<text x="348" y="182" text-anchor="middle" font-size="9.8" fill="#334155">yᵢp = xᵢγᵢpᵢˢ (修正 Raoult)</text>' +
+        '<text x="262" y="212" text-anchor="middle" font-size="10" fill="#475569">0</text>' +
+        '<text x="436" y="212" text-anchor="middle" font-size="10" fill="#475569">x₁, y₁ = 1</text>' +
+        '</svg>';
+    }
+    if (kind === 'turbine_ex') {
+      return '<svg class="fg-svg" viewBox="0 0 480 184" role="img" aria-label="透平稳流控制体与不可逆损耗分析">' +
+        '<defs><marker id="th-tb-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1a5fb0"/></marker></defs>' +
+        '<rect x="0" y="0" width="480" height="184" fill="#ffffff"/>' +
+        '<polygon points="86,44 176,22 176,124 86,102" fill="#eef6ff" stroke="#1a5fb0" stroke-width="2"/>' +
+        '<text x="132" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1a5fb0">蒸汽透平</text>' +
+        '<line x1="16" y1="73" x2="84" y2="73" stroke="#1e293b" stroke-width="2.2" marker-end="url(#th-tb-a)"/>' +
+        '<text x="16" y="64" font-size="10" font-weight="800" fill="#1e293b">进 h₁, s₁</text>' +
+        '<line x1="176" y1="73" x2="236" y2="73" stroke="#1e293b" stroke-width="2.2" marker-end="url(#th-tb-a)"/>' +
+        '<text x="186" y="64" font-size="10" font-weight="800" fill="#1e293b">出 h₂, s₂</text>' +
+        '<line x1="132" y1="114" x2="132" y2="154" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#th-tb-a)"/>' +
+        '<text x="132" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">散热 Q &lt; 0（注意负号！）</text>' +
+        '<rect x="246" y="16" width="222" height="152" rx="10" fill="#f8fafc" stroke="#1a5fb0" stroke-width="1.5"/>' +
+        '<text x="256" y="38" font-size="11" font-weight="800" fill="#1a5fb0">第 6 章透平核心 4 公式（统一符号！）</text>' +
+        '<text x="256" y="62" font-size="10.2" fill="#1e293b">① 实际轴功：W_s = ΔH − Q（输出为负）</text>' +
+        '<text x="256" y="84" font-size="10.2" fill="#1e293b">② 理想功：W_id = ΔH − T₀ΔS</text>' +
+        '<text x="256" y="106" font-size="10.2" fill="#1e293b">③ 损耗功：W_L = T₀ΔS_总 = W_s − W_id ≥ 0</text>' +
+        '<text x="256" y="128" font-size="10.2" fill="#15803d" font-weight="700">④ 做功设备效率：η_t = W_s / W_id（|W_s|/|W_id|）</text>' +
+        '<text x="256" y="152" font-size="9.6" fill="#b91c1c">⚠️ 耗功设备（压缩机/泵）刚好倒过来：η = W_id / W_s！</text>' +
+        '</svg>';
+    }
+    if (kind === 'compress_pv') {
+      return '<svg class="fg-svg" viewBox="0 0 460 198" role="img" aria-label="气体等温、多变、绝热压缩 p-V 功对比">' +
+        '<rect x="0" y="0" width="460" height="198" fill="#ffffff"/>' +
+        '<line x1="46" y1="18" x2="46" y2="170" stroke="#1e293b" stroke-width="1.8"/>' +
+        '<line x1="46" y1="170" x2="270" y2="170" stroke="#1e293b" stroke-width="1.8"/>' +
+        '<text x="34" y="28" font-size="11.5" font-weight="800" fill="#1e293b">p</text>' +
+        '<text x="266" y="185" font-size="11.5" font-weight="800" fill="#1e293b">V</text>' +
+        '<line x1="46" y1="42" x2="242" y2="42" stroke="#cbd5e1" stroke-dasharray="4 3"/>' +
+        '<text x="30" y="46" font-size="10" fill="#475569">p₂</text>' +
+        '<line x1="46" y1="146" x2="242" y2="146" stroke="#cbd5e1" stroke-dasharray="4 3"/>' +
+        '<text x="30" y="150" font-size="10" fill="#475569">p₁</text>' +
+        // Start point (224, 146)
+        '<circle cx="224" cy="146" r="4.5" fill="#1e293b"/>' +
+        '<path d="M 224 146 Q 158 110, 108 42" fill="none" stroke="#15803d" stroke-width="2.4"/>' +
+        '<path d="M 224 146 Q 178 106, 144 42" fill="none" stroke="#1a5fb0" stroke-width="2.4"/>' +
+        '<path d="M 224 146 Q 196 102, 174 42" fill="none" stroke="#dc2626" stroke-width="2.4"/>' +
+        '<text x="98" y="34" font-size="10" font-weight="800" fill="#15803d">等温(n=1)</text>' +
+        '<text x="148" y="34" font-size="10" font-weight="800" fill="#1a5fb0">多变</text>' +
+        '<text x="184" y="34" font-size="10" font-weight="800" fill="#dc2626">绝热(k)</text>' +
+        '<rect x="278" y="22" width="170" height="148" rx="10" fill="#f8fafc" stroke="#1a5fb0" stroke-width="1.4"/>' +
+        '<text x="288" y="44" font-size="10.8" font-weight="800" fill="#1a5fb0">压缩耗功 W = ∫V dp</text>' +
+        '<text x="288" y="66" font-size="10" fill="#334155">曲线与纵轴(p轴)围成面积！</text>' +
+        '<text x="288" y="92" font-size="10.5" font-weight="800" fill="#15803d">W_等温 &lt; W_多变 &lt; W_绝热</text>' +
+        '<text x="288" y="116" font-size="9.8" fill="#1e293b">多级压缩+级间冷却逼近等温</text>' +
+        '<text x="288" y="136" font-size="9.8" fill="#1e293b">等压比最省功：r = (p₂/p₁)^(1/N)</text>' +
+        '<text x="288" y="156" font-size="9.8" fill="#b91c1c">理想气等温：W = RT ln(p₂/p₁)</text>' +
+        '</svg>';
+    }
+    // mix_hx: 绝热混合 / 逆流换热器熵产生框图
+    return '<svg class="fg-svg" viewBox="0 0 470 174" role="img" aria-label="绝热混合与逆流换热熵产生框图">' +
+      '<rect x="0" y="0" width="470" height="174" fill="#ffffff"/>' +
+      '<rect x="18" y="22" width="166" height="130" rx="10" fill="#eef6ff" stroke="#1a5fb0" stroke-width="1.8"/>' +
+      '<text x="101" y="44" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1a5fb0">绝热稳流控制体</text>' +
+      '<text x="30" y="70" font-size="10" fill="#1e293b">热流体 m₁(T₁) → 终温 T_out</text>' +
+      '<text x="30" y="92" font-size="10" fill="#1e293b">冷流体 m₂(T₂) → 终温 T_out</text>' +
+      '<text x="30" y="116" font-size="10" font-weight="700" fill="#15803d">能量守恒：Σm_in h_in = Σm_out h_out</text>' +
+      '<text x="30" y="138" font-size="10" font-weight="700" fill="#dc2626">绝热：Q = 0 ⇒ ΔS_环 = 0！</text>' +
+      '<rect x="200" y="22" width="252" height="130" rx="10" fill="#f8fafc" stroke="#15803d" stroke-width="1.6"/>' +
+      '<text x="212" y="44" font-size="11.2" font-weight="800" fill="#15803d">熵产生与损耗功 3 步通解</text>' +
+      '<text x="212" y="68" font-size="10.2" fill="#1e293b">① 先用热平衡求出未知出口温度 T_out</text>' +
+      '<text x="212" y="92" font-size="10.2" fill="#1e293b">② 算各股熵变：ΔSᵢ = mᵢ C_p ln(T_out/T_in) − mᵢR ln(p_out/p_in)</text>' +
+      '<text x="212" y="116" font-size="10.2" fill="#1e293b">③ 总熵产：S_G = ΔS_总 = ΔS₁ + ΔS₂ (+ ΔS_环) &gt; 0</text>' +
+      '<text x="212" y="138" font-size="10.5" font-weight="800" fill="#b91c1c">④ 损耗功：W_L = T₀ · ΔS_总（T₀ 必须用 K！）</text>' +
+      '</svg>';
+  }
+
+  return {
+    pv5StepSVG: pv5StepSVG,
+    rectPathStepSVG: rectPathStepSVG,
+    rankineStepSVG: rankineStepSVG,
+    refrigStepSVG: refrigStepSVG,
+    processSVG: processSVG
+  };
+})();
+
+/* ==========================================================================
+   化工热力学 v11 · 零基础补课 + 避坑表 + Tier A 旗舰手写深度精讲数据
+   覆盖绪论 + 第 2~7 章，全套必考母题与作图/计算旗舰大题
+   ========================================================================== */
+var TH_CH_BASICS = {
+  1: {
+    title: '零基础补课：化工热力学到底研究什么？',
+    bullets: [
+      '<b>根本任务</b>：用热力学第一、第二定律确定化工过程能量有效利用极限（最小功/最大功/效率），并预测相平衡与化学平衡的<b>方向与限度</b>。',
+      '<b>能回答 vs 不能回答</b>：能回答过程「能不能发生、最多进行到什么程度」；<b>不能</b>回答反应快慢（那是动力学）和设备尺寸。',
+      '<b>状态函数性质</b>：U、H、S、A、G、V 只与始末态有关，<b>与过程途径无关</b>，循环一周净变化为 0；功 W 与热 Q 是途径函数！'
+    ]
+  },
+  2: {
+    title: '零基础补课：p-V-T 图 1 点 2 线 4 区 + 三参数对应态原理',
+    bullets: [
+      '<b>纯物质 p-V 图 1 点 2 线 4 区</b>：1 点 = 临界点 C；2 线 = 饱和液线（左）与饱和汽线（右）；4 区 = 过冷液区、汽液两相区、过热蒸汽区、超临界流体区（<b>同时满足 T > T_c 且 p > p_c</b>）。',
+      '<b>压缩因子 Z = pV / (RT)</b>：Z=1 为理想气体；Z<1 分子间引力占主导；Z>1 分子体积斥力占主导。',
+      '<b>Pitzer 偏心因子 ω</b>：衡量分子形状和极性偏离简单球形分子（Ar, Kr, Xe，ω=0）的程度，定义 <b>ω = −lg(p_r^s)_{T_r=0.7} − 1.000</b>。',
+      '<b>普维公式（中低压必考！）</b>：Z = Z⁰ + ω Z¹ = 1 + (B⁰ + ω B¹) p_r / T_r，其中 B⁰ = 0.083 − 0.422/T_r^1.6，B¹ = 0.139 − 0.172/T_r^4.2。'
+    ],
+    svg: function () { return TH_GUIDE_SVGS.pv5StepSVG(5); },
+    cap: '纯物质 p-V 图 1 点 2 线 4 区与经典 5 过程一览'
+  },
+  3: {
+    title: '零基础补课：热力学基本方程、剩余性质与蒸汽表干度',
+    bullets: [
+      '<b>四大基本微分式 + Maxwell 关系</b>：由 dU = TdS − pdV、dH = TdS + Vdp、dA = −SdT − pdV、dG = −SdT + Vdp 推导一切偏导数（如内压方程 (∂U/∂V)_T = T(∂p/∂T)_V − p）。',
+      '<b>剩余性质 Mᴿ = M(T,p) − Mⁱᵍ(T,p)</b>：同一 T、p 下真实流体与同态理想气体的差值！<b>重要辨析</b>：剩余性质不是过程性质变化 ΔM，而是求真实 ΔM 的桥梁：<b>ΔM = M₂ᴿ − M₁ᴿ + ΔMⁱᵍ</b>！',
+      '<b>参比态为什么不能交叉用表？</b> H 和 S 无绝对零点，不同蒸汽表选的参考基准态（H=0, S=0 的点）不同，交叉相减基准抵消不掉！',
+      '<b>湿蒸汽干度计算（杠杆规则）</b>：M = (1−x)M_f + x M_g = M_f + x(M_g − M_f)，适用于 v、h、s、u，绝不能直接代公式算理想气体！'
+    ],
+    svg: function () { return TH_GUIDE_SVGS.rectPathStepSVG(4); },
+    cap: '真实气体性质变化 ΔH、ΔS 计算的矩形假想途径'
+  },
+  4: {
+    title: '零基础补课：偏摩尔性质、逸度与超额性质 Gᴱ',
+    bullets: [
+      '<b>偏摩尔性质 M̄ᵢ = (∂(nM)/∂nᵢ)_{T,p,n_j}</b>：满足加和公式 <b>M = Σ xᵢ M̄ᵢ</b> 与 Gibbs-Duhem 方程 <b>Σ xᵢ dM̄ᵢ = 0</b>（恒 T,p）。',
+      '<b>逸度 f 与活度系数 γ</b>：逸度是「有效压力」，φᵢ = fᵢ / (yᵢ p)；液相逸度 fᵢ = xᵢ γᵢ fᵢ⁰。<b>LR 标准态</b>取纯物质（xᵢ→1 时 γᵢ→1）；<b>HL 标准态</b>取无限稀释（xᵢ→0 时 γᵢ*→1，fᵢ⁰ = Hᵢ）。',
+      '<b>超额性质 Mᴱ = M − Mⁱᵈ</b>：真实溶液与同 T,p,x 理想溶液之差！核心关系：<b>Gᴱ/(RT) = Σ xᵢ ln γᵢ</b>；且 <b>ΔG = Gᴱ + ΔGⁱᵈ = Gᴱ + RT Σ xᵢ ln xᵢ</b>（别把 Gᴱ 和 ΔG 混为一谈！）。',
+      '<b>正负偏差规律</b>：γᵢ > 1 ⇔ Gᴱ > 0（正偏差，异类分子引力弱于同类）；γᵢ < 1 ⇔ Gᴱ < 0（负偏差）。'
+    ]
+  },
+  5: {
+    title: '零基础补课：相律 + 汽液平衡 Raoult / Margules 与热力学一致性',
+    bullets: [
+      '<b>Gibbs 相律</b>：F = C − π + 2（无化学反应），有独立化学反应 R 与特殊限制 S 时 F = C − R − S − π + 2。',
+      '<b>中低压汽液相平衡核心式</b>：<b>yᵢ p = xᵢ γᵢ pᵢˢ</b>（理想溶液 γᵢ = 1 退化为 Raoult 定律 yᵢ p = xᵢ pᵢˢ）。',
+      '<b>对称 Margules 方程</b>：Gᴱ/(RT) = A x₁ x₂ ⇒ <b>ln γ₁ = A x₂²，ln γ₂ = A x₁²</b>（注意下标交叉：γ₁ 对应 x₂²！）。',
+      '<b>面积检验法（热力学一致性）</b>：恒温下由 Gibbs-Duhem 推得 ∫₀¹ ln(γ₁/γ₂) dx₁ = 0，正负面积之差接近 0 说明实验数据热力学一致！'
+    ],
+    svg: function () { return TH_GUIDE_SVGS.processSVG('vle_pxy'); },
+    cap: '理想 Raoult 直线与 Margules 正偏差 p-x-y 相图对比'
+  },
+  6: {
+    title: '零基础补课：稳流能量方程、理想功 W_id、损耗功 W_L 与热力学效率',
+    bullets: [
+      '<b>稳流开系第一定律</b>：ΔH + Δu²/2 + gΔz = Q + W_s（注意符号规定：体系吸热 Q>0、散热 Q<0；外界对体系做功 W_s>0、体系对外做功 W_s<0！）。',
+      '<b>理想功（最大输出功 / 最小耗功）</b>：<b>W_id = ΔH − T₀ ΔS</b>（T₀ 必须用环境绝对温度 K！）。',
+      '<b>损耗功（不可逆功损）</b>：<b>W_L = T₀ ΔS_总 = W_s − W_id ≥ 0</b>，其中 ΔS_总 = ΔS_体系 + ΔS_环境（散热给环境时 ΔS_环 = −Q/T₀，别漏负号！）。',
+      '<b>热力学效率铁律（永远 ≤ 100%）</b>：做功过程（透平）<b>η = W_s / W_id</b>；耗功过程（压缩机/泵）<b>η = W_id / W_s</b>（绝对值小的放分子！）。'
+    ],
+    svg: function () { return TH_GUIDE_SVGS.processSVG('turbine_ex'); },
+    cap: '蒸汽透平控制体、散热符号与 W_s / W_id / W_L / η 四式速查'
+  },
+  7: {
+    title: '零基础补课：气体压缩 + 朗肯动力循环 + 蒸汽压缩制冷循环',
+    bullets: [
+      '<b>气体压缩省功排序</b>：同等压比下 <b>W_等温 < W_多变 < W_绝热</b>；多级压缩加级间冷却逼近等温，最佳每级压比相等 r = (p₂/p₁)^(1/N)。',
+      '<b>朗肯循环 4 设备</b>：锅炉定压吸热(q_H = h₁−h₄) → 透平绝热膨胀(实际 w_t = η_s(h₁−h₂s)) → 冷凝器定压放热 → 水泵压缩(w_p ≈ v₃(p₁−p₂))；热效率 <b>η_t = (w_t − w_p) / q_H</b>。',
+      '<b>蒸汽压缩制冷循环 4 设备</b>：蒸发器吸热制冷(q₀ = h₁−h₄) → 压缩机等熵压缩(w_s = h₂−h₁) → 冷凝器放热(q_k = h₂−h₃) → <b>节流阀等焓膨胀(h₄ = h₃，不可逆熵增！)</b>。',
+      '<b>制冷系数 COP vs 热泵供热系数 COP_hp</b>：制冷 <b>COP = q₀/w_s</b>（逆卡诺 T₀/(T_k−T₀)）；热泵 <b>COP_hp = Q_H/W = COP + 1</b>（逆卡诺 T_H/(T_H−T_C)），温度全用 K！'
+    ],
+    svg: function () { return TH_GUIDE_SVGS.rankineStepSVG(4); },
+    cap: '蒸汽动力朗肯循环（理想 1-2s vs 实际 1-2\'）T-S 全图'
+  }
+};
+
+var TH_CH_PITFALLS = {
+  1: [
+    ['混淆状态函数与途径函数', '误认为热量 Q、功 W 只与始末态有关', 'U,H,S,A,G,V 是状态函数（与途径无关）；Q 和 W 是途径函数'],
+    ['热力学能预测速率', '多选或判断认为热力学能算反应速率', '热力学只管方向和限度，不管快慢（动力学）与设备大小']
+  ],
+  2: [
+    ['℃ 忘记加 273.15 变成 K', '算 T_r = T/T_c 或 PV=nRT 直接代摄氏度', '热力学所有公式里的 T 必须用开尔文 K！先算 T(K) = t(℃)+273.15 再动笔'],
+    ['超临界条件只写一半', '只写 T > T_c 漏了 p > p_c', '超临界流体区必须同时满足 T > T_c 且 p > p_c（在临界点右上方）'],
+    ['p-V 图过程线斜率画错', '把可逆绝热膨胀画得比等温线平缓，或把等温冷凝在两相区画成斜线', '两相区等温线=水平线；绝热线比等温线更陡；临界等温线在 C 点水平切过'],
+    ['R 与单位不匹配', 'p 用 MPa、V 用 m³/mol 时误用 R=8.314 却忘了换 Pa', 'SI 铁律：p(Pa), V(m³/mol), T(K), R=8.314 J/(mol·K)；或 p(MPa), V(cm³/mol), R=8.314']
+  ],
+  3: [
+    ['把剩余性质 Mᴿ 当成 ΔM', '直接拿 H₂ᴿ 当成过程焓变 ΔH', 'ΔH = H₂ᴿ − H₁ᴿ + ΔHⁱᵍ！剩余性质只是同 T,p 下真实与理想之差'],
+    ['P66 剩余焓/剩余熵正负号写反', '积分里把 V − T(∂V/∂T)_p 写颠倒', '牢记考卷发的 P66 通式：Hᴿ = ∫₀ᵖ[V − T(∂V/∂T)_p]dp，Sᴿ = ∫₀ᵖ[R/p − (∂V/∂T)_p]dp'],
+    ['干度 x 与湿度 (1−x) 看反', '题目问“湿度”(液相分率)却交了干度 x', '干度 x = 蒸汽质量分率；湿度 = 1 − x = 液滴质量分率！看清问的是哪一个！'],
+    ['混用不同来源蒸汽表', '入口查表 A、出口查表 B 直接 h₂−h₁', '各表参考基准态不同，严禁跨表相减！']
+  ],
+  4: [
+    ['Gᴱ 与 ΔG 混为一谈', '题目求 ΔG 却只算了 Gᴱ', 'ΔG = Gᴱ + ΔGⁱᵈ = Gᴱ + RT(x₁ ln x₁ + x₂ ln x₂)！'],
+    ['Margules 下标写错', '把 ln γ₁ 错写成 A x₁²', '交叉记忆：ln γ₁ = A x₂²，ln γ₂ = A x₁²！x₁→1 时 x₂→0 才能保证 γ₁→1'],
+    ['网传 4-33 错解把 y₁ 抄成 0.762', '不核对原始题目表数据直接照抄', '永远按题干给的真实 y₁、x₁、p、p₁ˢ、p₂ˢ 代 γᵢ = yᵢ p / (xᵢ pᵢˢ) 亲手算一遍！']
+  ],
+  5: [
+    ['相律自由度漏减约束/反应', '水-水蒸气-惰性气体误把 C 当 1 或把共沸点漏减 1 个限制条件', '独立组分数 C = 物种数 − 独立反应数 − 浓度限制；共沸点有 x=y 多 1 个限制条件'],
+    ['泡点/露点 p-x-y 算反', '已知 x₁ 用露点式或已知 y₁ 用泡点式', '已知 x₁ 求总压：p = x₁γ₁p₁ˢ + x₂γ₂p₂ˢ，再算 y₁ = x₁γ₁p₁ˢ / p']
+  ],
+  6: [
+    ['散热 Q 与轴功 W_s 漏负号', '透平散热 100 kJ/kg 代入 Q = +100', '体系放热 Q < 0，体系对外做功 W_s < 0！算 ΔS_环境 = −Q/T₀ 为正值！'],
+    ['热力学效率分子分母颠倒', '透平效率算成大于 100%（>1）', '效率永远在 0~100% 之间！做功设备 η = W_s/W_id，耗功设备 η = W_id/W_s'],
+    ['W_L = T₀ ΔS_总 里的 T₀ 用错温度', '把环境温度 20℃ 直接代 20 而非 293.15 K', 'T₀ 必须是环境绝对温度(K)，如 25℃=298.15 K、20℃=293.15 K！']
+  ],
+  7: [
+    ['朗肯循环忽略等熵效率 η_s', '直接拿等熵终点 h_2s 当实际出口焓算功和湿度', '实际出口焓 h_2\' = h_1 − η_s(h_1 − h_2s)，再由 h_2\' = h_f + x_2\'(h_g−h_f) 求实际干度与湿度 1−x_2\'！'],
+    ['制冷循环热泵与制冷 COP 混用', '热泵供热量用 COP_冷 = T₀/(T_k−T₀) 算少加了 1', '热泵放热给用户 Q_H = Q_0 + W，故 COP_hp = T_H/(T_H − T_C) = COP_冷 + 1！'],
+    ['节流膨胀当成等熵膨胀', '制冷循环 3→4 误用 s₄ = s₃ 求干度', '节流阀是绝热不可逆等焓过程：h₄ = h₃（熵是增加的！），必须用 h₄ = h_f + x₄(h_g−h_f) 求干度！']
+  ]
+};
+
+var TH_DEEP_GUIDES = {
+  /* === 1. 作图 10 分必考母题：ykt_047 / hw2_2 纯物质 p-V 图 5 过程 === */
+  'xxt:ykt_047': {
+    ch: 2,
+    kicker: '化工热力学 · 第 2 章 · 作图 10 分核心大题（课本例 2-1 / 重点练第 47 题）',
+    title: '纯物质 p-V 图 5 大经典过程描绘（一格一步手画指南）',
+    sub: '临界点 C + 饱和液/汽线底图 + 5 条过程线方向/斜率/穿越区域满分评分细则',
+    chips: ['作图 10 分母题', '课本例 2-1', '大纲 P12/P15 红字'],
+    oneLine: '先画对「饱和穹顶 + 临界等温线 T_c（C 点水平拐点）」底图，再牢记 5 条线的几何铁律：等温穿两相是水平线、等压全程水平、绝热比等温更陡、恒容竖直向上、临界恒温沿 T_c 向右！',
+    summaryTable: [
+      ['底图框架', '1 点(C) + 2 线(液/汽) + 4 区', '先画坐标 p-V、饱和穹顶与临界等温线 T_c'],
+      ['① 过热蒸汽等温冷凝→过冷液', '向右→向左：双曲上升→水平左穿→陡峭上升', '两相区等温=等压=水平线，液区几乎不可压缩故极陡'],
+      ['② 过冷液体等压加热→过热汽', '全程水平向右穿过液区→两相区→过热蒸汽区', '等压过程 p=const，加热膨胀 V 增大故箭头向右'],
+      ['③ 饱和蒸汽可逆绝热膨胀', '从饱和汽线向右下方斜穿，比等温线更陡！', 'pV^k=const (k>1) 必比 pV=const 更陡，膨胀 p↓ V↑'],
+      ['④ 饱和液体恒容加热', '从饱和液线竖直向上进入过冷液区', 'V=const 竖直线，加热压力升高故箭头向上'],
+      ['⑤ 临界点恒温膨胀', '从临界点 C 出发，沿 T_c 线水平切出向右下方走', 'C 点满足 (∂p/∂V)_T=0，起始水平切线向右膨胀']
+    ],
+    given: [
+      '<b>原题要求</b>：在纯物质 p-V 图上画出以下 5 个过程并标箭头：① 过热蒸汽等温冷凝为过冷液体；② 过冷液体等压加热成过热蒸汽；③ 饱和蒸汽可逆绝热膨胀；④ 饱和液体恒容加热；⑤ 在临界点进行的恒温膨胀。'
+    ],
+    stepDrawTitle: '照着手画：p-V 图五过程（一格一步 5 步拿满 10 分）',
+    stepDrawLead: '考场用铅笔轻轻先定出饱和穹顶和临界点 C，然后按以下 5 格逐条落笔并标清序号和箭头方向：',
+    stepDraws: [
+      { n: 1, title: '画坐标 p-V、饱和穹顶（液/汽线）与临界等温线 T_c', desc: '饱和液线左侧更陡、饱和汽线右侧更缓；临界点 C 在最高峰，T_c 虚线在 C 点有水平切线拐点。', svg: function () { return TH_GUIDE_SVGS.pv5StepSVG(1); } },
+      { n: 2, title: '画过程 ①：过热蒸汽等温冷凝为过冷液体', desc: '从右侧过热区开始向左上方沿等温线走，碰到饱和汽线立刻水平向左穿两相区，过饱和液线后陡峭向上入过冷液区！', svg: function () { return TH_GUIDE_SVGS.pv5StepSVG(2); } },
+      { n: 3, title: '画过程 ②：过冷液体等压加热成过热蒸汽', desc: '从左侧过冷液区出发，画一条水平直线向右先后穿过饱和液线、两相区、饱和汽线进入过热蒸汽区。', svg: function () { return TH_GUIDE_SVGS.pv5StepSVG(3); } },
+      { n: 4, title: '画过程 ③（可逆绝热膨胀）与过程 ④（恒容加热）', desc: '③ 从饱和汽线向右下膨胀，注意斜率比等温线更陡；④ 从饱和液线竖直向上进入过冷液区（V 不变 p 升高）。', svg: function () { return TH_GUIDE_SVGS.pv5StepSVG(4); } },
+      { n: 5, title: '画过程 ⑤：临界点 C 恒温膨胀', desc: '起点精确落在大顶峰 C 点上，沿着 T = T_c 临界等温线向右下方膨胀（起点切线水平！），标齐 5 个箭头完工！', svg: function () { return TH_GUIDE_SVGS.pv5StepSVG(5); } }
+    ],
+    stepDrawMnemonic: '阅卷扣分自查：坐标轴标了 p、V 吗？临界点 C 标了吗？5 条线都有明确箭头方向吗？两相区等温线画平了吗？',
+    subQs: [
+      {
+        no: 1, title: '顺带秒杀同源简答：超临界萃取条件（母题 2-2）', ans: 'T > T_c 且 p > p_c',
+        steps: [
+          '在 p-V 图上临界点 C 的右上方（同时满足 <b>T > T_c 且 p > p_c</b>）为超临界流体区。',
+          '超临界流体兼具液体的高密度（溶解能力强）和气体的低黏度/高扩散系数（传质快），且在临界点附近微调 T、p 即可大幅改变溶解度实现萃取与分离！'
+        ],
+        ok: '✓ 记住：写超临界条件必须把 T > T_c 和 p > p_c 两个不等式写全！'
+      }
+    ],
+    assets: [{ key: 'hw_ch2.webp', title: '第 2 章正式作业原题（含 2-2）' }, { key: 'outline/p012', title: '大纲 P12 p-V 图要求' }, { key: 'outline/p015', title: '大纲 P15 例 2-1 红字要求' }]
+  },
+
+  /* === 2. 第 3 章 50 分大题核心母题：自编 2 矩形途径求 ΔH, ΔS === */
+  'mother:hw_self2': {
+    ch: 3,
+    kicker: '化工热力学 · 第 3 章 · 50 分计算大题核心母题（作业自编 2）',
+    title: '状态方程代入 P66 通式推 Hᴿ、Sᴿ + 矩形途径求真实气体 ΔH、ΔS',
+    sub: '唯一考卷发放公式实战演练：手把手带推 (∂V/∂T)_p → 积分得 Hᴿ/Sᴿ → 矩形三段汇总',
+    chips: ['50 分大题母题', 'P66 发放公式', '矩形途径'],
+    oneLine: '先把状态方程整理成显式 V = V(T,p)，对 T 求偏导代入考卷发的 P66 通式积分得到 Hᴿ 和 Sᴿ，最后沿「减压成理想气 → 理想气变温变压 → 加压回真实态」三段求和！',
+    summaryTable: [
+      ['考卷发放通式 ①', 'Hᴿ = ∫₀ᵖ [V − T(∂V/∂T)_p] dp', '积分下限 0→p，保持 T 不变'],
+      ['考卷发放通式 ②', 'Sᴿ = ∫₀ᵖ [R/p − (∂V/∂T)_p] dp', '先抵消掉 R/p 奇点再积分！'],
+      ['矩形途径总式', 'ΔH = H₂ᴿ − H₁ᴿ + ΔHⁱᵍ；ΔS = S₂ᴿ − S₁ᴿ + ΔSⁱᵍ', '状态函数与途径无关，绝对别漏掉 −H₁ᴿ、−S₁ᴿ！']
+    ],
+    given: [
+      '<b>核心技能</b>：给任意压力显式状态方程（如截断维里方程 V = RT/p + B(T)，或自编 2 的经验状态方程），完整推出 Hᴿ、Sᴿ 表达式，并结合理想气体 C_pⁱᵍ 计算真实气体从 (T₁,p₁) 到 (T₂,p₂) 的 ΔH 与 ΔS。'
+    ],
+    stepDrawTitle: '照着手画：真实气体 ΔH、ΔS 矩形假想途径（4 步成图）',
+    stepDraws: [
+      { n: 1, title: '标出真实始态 1(T₁,p₁) 与真实终态 2(T₂,p₂)', desc: '实态之间不能直接积分，利用状态函数性质绕道理想气体态！', svg: function () { return TH_GUIDE_SVGS.rectPathStepSVG(1); } },
+      { n: 2, title: '步① 等温减压至理想气体态 1*(T₁, p→0)', desc: '真实态变成理想态，贡献的是剩余性质的负值：ΔH₁ = −H₁ᴿ，ΔS₁ = −S₁ᴿ！', svg: function () { return TH_GUIDE_SVGS.rectPathStepSVG(2); } },
+      { n: 3, title: '步② 理想气体态变温变压 1*→2*', desc: '理想气体 H 只与 T 有关：ΔHⁱᵍ = ∫C_pⁱᵍ dT；S 与 T、p 均有关：ΔSⁱᵍ = ∫(C_pⁱᵍ/T)dT − R ln(p₂/p₁)！', svg: function () { return TH_GUIDE_SVGS.rectPathStepSVG(3); } },
+      { n: 4, title: '步③ 等温加压回真实终态 2(T₂,p₂) 并求和', desc: '理想态变成真实态贡献 +H₂ᴿ、+S₂ᴿ，三段相加即得 ΔH = H₂ᴿ − H₁ᴿ + ΔHⁱᵍ，ΔS = S₂ᴿ − S₁ᴿ + ΔSⁱᵍ！', svg: function () { return TH_GUIDE_SVGS.rectPathStepSVG(4); } }
+    ],
+    subQs: [
+      {
+        no: 1, title: '标准代入示范（以维里截断式 V = RT/p + B(T) 为例）', ans: 'Hᴿ = (B − T dB/dT)p',
+        steps: [
+          '对显式 V(T,p) = RT/p + B(T) 在恒压下对 T 求偏导：(∂V/∂T)_p = R/p + dB/dT。',
+          '代入 P66 剩余焓通式：V − T(∂V/∂T)_p = (RT/p + B) − T(R/p + dB/dT) = B − T(dB/dT)（看！RT/p 完美抵消！）。',
+          '对 p 从 0 积到 p，得 <b>Hᴿ = [B − T(dB/dT)] p</b>。',
+          '代入 P66 剩余熵通式：R/p − (∂V/∂T)_p = −dB/dT（R/p 再次完美抵消！），积分得 <b>Sᴿ = −(dB/dT) p</b>。'
+        ],
+        ok: '✓ 必验自检：代入 P66 后，带有 1/p 的发散项（RT/p 或 R/p）一定会精准抵消！如果没抵消，100% 是偏导求错了，立刻回头查！'
+      }
+    ],
+    assets: [
+      { key: 'ans_04', title: '官方答案第 4 页（自编 2 推导与矩形途径图）' },
+      { key: 'ans_05', title: '官方答案第 5 页（ΔS 展开与结果）' },
+      { key: 'path_rect.webp', title: '矩形途径示意图' }
+    ]
+  },
+
+  /* === 3. 第 7 章旗舰计算大题：ykt_230 / tb7_4 核潜艇朗肯循环 === */
+  'xxt:ykt_230': {
+    ch: 7,
+    kicker: '化工热力学 · 第 7 章 · 朗肯蒸汽动力循环必考旗舰大题（例 7-3/7-4）',
+    title: '核潜艇蒸汽动力循环（实际等熵效率 η_s = 0.75 + 乏汽湿度 + 热效率）',
+    sub: '完整走通朗肯循环 4 状态点查表、η_s 修正出口点 2\'、湿度 1−x₂\' 与实际/理论热效率',
+    chips: ['第 7 章计算母题', 'η_s = 0.75 修正', '朗肯 T-S 图'],
+    oneLine: '先用等熵 s₂s=s₁ 锁定理想出口干度 x₂s 和焓 h₂s，再乘等熵效率 η_s=0.75 得实际出口焓 h₂\' 与实际轴功 w_t，千万记住“湿度 = 1 − 干度 x₂\'”！',
+    summaryTable: [
+      ['理想等熵点 2s', 'x₂s = (6.2801−0.5926)/(8.2287−0.5926) = 0.7448', 'h₂s = 173.88 + 0.7448×2403.12 = 1963.8 kJ/kg'],
+      ['实际出口点 2\'', 'w_t = 0.75×(3045.5−1963.8) = 811.3 kJ/kg', 'h₂\' = 3045.5 − 811.3 = 2234.2 kJ/kg'],
+      ['蒸汽流量 & 湿度', 'm = 15×10⁴ / 811.3 = 184.9 kg/s', 'x₂\' = 0.8574 ⇒ 湿度 = 1 − 0.8574 = 14.26%'],
+      ['热效率 η_t', 'w_p ≈ 7.0 kJ/kg，q_H = 3045.5 − 180.9 = 2864.6', '实际 η_t ≈ 28.1%（理想 37.5%）']
+    ],
+    given: [
+      '<b>状态 1（7 MPa, 360℃ 过热蒸汽）</b>：h₁ = 3045.5 kJ/kg，s₁ = 6.2801 kJ/(kg·K)；透平额定功率 Ẇ_t = 15×10⁴ kW，等熵效率 <b>η_s = 0.75</b>。',
+      '<b>冷凝压力 0.008 MPa 饱和表</b>：h_f = 173.88，h_g = 2577.0 kJ/kg；s_f = 0.5926，s_g = 8.2287 kJ/(kg·K)，v_f ≈ 0.001 m³/kg。'
+    ],
+    stepDrawTitle: '照着看懂：朗肯循环 T-S 图（理想 1-2s vs 实际 1-2\'）一格一步',
+    stepDraws: [
+      { n: 1, title: '标出锅炉高压过热态 1 与冷凝低压线 p₂', desc: '7 MPa、360℃ 位于饱和汽线右侧过热区；冷凝压力 0.008 MPa 是一条低位水平等压线。', svg: function () { return TH_GUIDE_SVGS.rankineStepSVG(1); } },
+      { n: 2, title: '先竖直向下找 2s，再向右偏斜找实际出口 2\'', desc: '等熵膨胀 s₂s = s₁ 得理想焓降 Δh_s；实际不可逆过程熵增 s₂\' > s₁，点 2\' 偏向右方，干度更高、湿度更低！', svg: function () { return TH_GUIDE_SVGS.rankineStepSVG(2); } },
+      { n: 3, title: '2\'→3 冷凝成饱和水 + 3→4 水泵绝热加压', desc: '3 点在饱和液线上(h₃=h_f=173.88)；水泵耗功极小 w_p = v₃(p₁−p₂) ≈ 0.001×(7000−8) ≈ 7.0 kJ/kg，故 h₄ = 180.9 kJ/kg。', svg: function () { return TH_GUIDE_SVGS.rankineStepSVG(3); } },
+      { n: 4, title: '4→1 锅炉定压吸热闭环并算热效率', desc: 'q_H = h₁ − h₄ = 2864.6 kJ/kg，净功 w_net = w_t − w_p = 804.3 kJ/kg，η_t = 804.3/2864.6 = 28.08%！', svg: function () { return TH_GUIDE_SVGS.rankineStepSVG(4); } }
+    ],
+    subQs: [
+      {
+        no: 1, title: '算理想等熵点 2s 与实际透平功 w_t → 质量流量 m', ans: 'm = 184.9 kg/s',
+        steps: [
+          '等熵点 2s 满足 s₂s = s₁ = 6.2801，解干度 x₂s = (6.2801 − 0.5926)/(8.2287 − 0.5926) = <b>0.7448</b>。',
+          '算等熵终点焓 h₂s = 173.88 + 0.7448×(2577.0 − 173.88) = <b>1963.8 kJ/kg</b>，理想等熵功 w_ts = 3045.5 − 1963.8 = 1081.7 kJ/kg。',
+          '乘等熵效率得实际输出功 w_t = 0.75×1081.7 = <b>811.3 kJ/kg</b>，故质量流量 m = 15×10⁴ / 811.3 = <b>184.9 kg/s</b>。'
+        ]
+      },
+      {
+        no: 2, title: '算实际出口乏汽湿度（1 − x₂\'）与热效率', ans: '湿度 14.3%｜η_t = 28.1%',
+        steps: [
+          '实际出口焓 h₂\' = h₁ − w_t = 3045.5 − 811.3 = <b>2234.2 kJ/kg</b>。',
+          '反解实际干度 x₂\' = (2234.2 − 173.88)/(2577.0 − 173.88) = <b>0.8574</b>，故<b>乏汽湿度 = 1 − 0.8574 = 14.26%</b>！',
+          '泵功 w_p = v_f(p₁−p₂) ≈ 0.001×(7000−8) = 7.0 kJ/kg，h₄ = 173.88 + 7.0 = 180.9 kJ/kg，吸热量 q_H = 3045.5 − 180.9 = 2864.6 kJ/kg。',
+          '实际热效率 η_t = (811.3 − 7.0)/2864.6 = <b>28.1%</b>；理论朗肯效率 η_t,id = (1081.7 − 7.0)/2864.6 = <b>37.5%</b>。'
+        ],
+        ok: '✓ 切记核对两处坑：① 问的是“湿度”必须 1 − x₂\'；② 净功要减去水泵功 w_p（约 7 kJ/kg）！'
+      }
+    ],
+    assets: [{ key: 'outline/p175', title: '大纲 P175 核潜艇朗肯循环原题页' }]
+  },
+
+  /* === 4. 第 7 章旗舰计算大题：ykt_232 氨蒸汽压缩制冷循环 === */
+  'xxt:ykt_232': {
+    ch: 7,
+    kicker: '化工热力学 · 第 7 章 · 蒸汽压缩制冷循环 6 问全能母题（例 7-5）',
+    title: '氨蒸汽压缩制冷装置（循环量 / 压缩功率 / 冷凝放热 / 节流干度 / COP / 逆卡诺）',
+    sub: '一题掌握制冷循环全部 6 个考点：等焓节流 h₄=h₃ + 单位换算 kJ/h → kW',
+    chips: ['6 问全能大题', '等焓节流 h₄=h₃', 'COP = 5.11'],
+    oneLine: '制冷循环 4 个点焓值全给你了：核心抓手只有「等焓节流 h₄ = h₃ = 560.53」和「3600 s/h 换算 kW」，6 问顺流而下一气呵成！',
+    summaryTable: [
+      ['① 循环量 & 吸气量', 'm = 90.62 kg/h，V̇₁ = 46.04 m³/h', 'q₀ = h₁−h₄ = 1103.5 kJ/kg，m = Q₀/q₀'],
+      ['② 压缩机功率', 'Ẇ_s = 19,574 kJ/h = 5.44 kW', 'w_s = h₂−h₁ = 216 kJ/kg，除以 3600 得 kW'],
+      ['③ 冷凝器放热', 'Q̇_k = 1.196×10⁵ kJ/h', '能量守恒复核：Q̇_k = Q̇₀ + Ẇ_s！'],
+      ['④ 节流后干度', 'x₄ = (560.53−349.9)/(1664−349.9) = 16.0%', '节流是等焓过程 h₄ = h₃！'],
+      ['⑤⑥ COP 对比', '实际 COP = 5.11 vs 逆卡诺 COP_c = 5.74', 'T₀ = 258.15 K，T_k = 303.15 K，COP < COP_c']
+    ],
+    given: [
+      '<b>制冷能力</b>：Q̇₀ = 10⁵ kJ/h；蒸发温度 T₀ = −15℃ (258.15 K)，冷凝温度 T_k = 30℃ (303.15 K)。',
+      '<b>查表焓值</b>：h₁ = 1664 kJ/kg (v₁=0.508 m³/kg)，h₂ = 1880 kJ/kg，h₃ = h₄ = 560.53 kJ/kg，−15℃ 饱和液 h_f = 349.9 kJ/kg。'
+    ],
+    stepDrawTitle: '照着看懂：氨蒸汽压缩制冷循环 T-S 图（4 步成环）',
+    stepDraws: [
+      { n: 1, title: '标定蒸发线 T₀ = −15℃ 与冷凝线 T_k = 30℃', desc: '点 1 在 T₀ 线的干饱和蒸汽线上（h₁=1664, v₁=0.508）。', svg: function () { return TH_GUIDE_SVGS.refrigStepSVG(1); } },
+      { n: 2, title: '1→2 等熵压缩（竖直向上至过热态 2）', desc: '压缩机耗功 w_s = h₂ − h₁ = 1880 − 1664 = 216 kJ/kg。', svg: function () { return TH_GUIDE_SVGS.refrigStepSVG(2); } },
+      { n: 3, title: '2→3 冷凝器定压放热至 30℃ 饱和液 3', desc: '单位放热量 q_k = h₂ − h₃ = 1880 − 560.53 = 1319.47 kJ/kg。', svg: function () { return TH_GUIDE_SVGS.refrigStepSVG(3); } },
+      { n: 4, title: '3→4 等焓节流(虚线向右下) + 4→1 蒸发吸热制冷', desc: '节流不可逆但绝热无功故 h₄=h₃=560.53，产生 16% 闪蒸汽；单位制冷量 q₀ = h₁−h₄ = 1103.47 kJ/kg！', svg: function () { return TH_GUIDE_SVGS.refrigStepSVG(4); } }
+    ],
+    subQs: [
+      {
+        no: 1, title: '①~③ 循环量、压缩功率与冷凝放热', ans: '90.6 kg/h｜5.44 kW',
+        steps: [
+          '单位制冷量 q₀ = h₁ − h₄ = 1664 − 560.53 = <b>1103.47 kJ/kg</b>；质量循环量 m = 10⁵ / 1103.47 = <b>90.62 kg/h</b>。',
+          '压缩机入口体积流量 V̇₁ = m · v₁ = 90.62 × 0.508 = <b>46.04 m³/h</b>。',
+          '压缩机功率 Ẇ_s = m(h₂ − h₁) = 90.62 × (1880 − 1664) = 19,574 kJ/h = 19574 / 3600 = <b>5.44 kW</b>。',
+          '冷凝器放热 Q̇_k = m(h₂ − h₃) = 90.62 × 1319.47 = <b>1.196 × 10⁵ kJ/h</b>（校验：Q̇₀ + Ẇ_s = 1.000 + 0.196 = 1.196×10⁵，精准闭合！）。'
+        ]
+      },
+      {
+        no: 2, title: '④~⑥ 节流后蒸汽含量与两类 COP 对比', ans: 'x₄=16.0%｜5.11 vs 5.74',
+        steps: [
+          '由等焓 h₄ = h₃ = 560.53 = h_f + x₄(h₁ − h_f)，解得节流后蒸汽质量分率 x₄ = (560.53 − 349.9)/(1664 − 349.9) = <b>0.1603 (16.0%)</b>。',
+          '实际制冷系数 COP = q₀ / w_s = 1103.47 / 216 = <b>5.11</b>。',
+          '同温区逆卡诺制冷系数 COP_c = T₀ / (T_k − T₀) = 258.15 / (303.15 − 258.15) = 258.15 / 45 = <b>5.74</b>（> 5.11，符合物理极限！）。'
+        ],
+        ok: '✓ 必做复核：Q̇_k = Q̇₀ + Ẇ_s 必须严丝合缝；且实际 COP 必略小于同温区逆卡诺 COP_c（因节流损失与过热放热不可逆）！'
+      }
+    ],
+    assets: []
+  },
+
+  /* === 5. 第 6 章课本标星旗舰母题：tb6_10 有散热不可逆透平 === */
+  'mother:tb6_10': {
+    ch: 6,
+    kicker: '化工热力学 · 第 6 章 · 课本 P220–221 标星重点例题 6-10',
+    title: '★ 有散热不可逆蒸汽透平：W_s、W_id、W_L 与热力学效率 η_a',
+    sub: '彻底攻克第 6 章最容易丢分的「散热 Q 负号 + 环境熵变 ΔS_环 = −Q/T₀」大坑',
+    chips: ['课本标星 ★', 'P220–221 原例', '符号防坑模板'],
+    oneLine: '稳流透平散热 Q < 0，对外做功 W_s = ΔH − Q < 0；理想功 W_id = ΔH − T₀ΔS；损耗功既可用 W_s − W_id 算，也可用 T₀(ΔS − Q/T₀) 交叉验证，两者必须一模一样！',
+    summaryTable: [
+      ['实际轴功 W_s', 'W_s = ΔH − Q（散热 Q 为负值！）', '稳流第一定律 ΔH = Q + W_s'],
+      ['理想功 W_id', 'W_id = ΔH − T₀ ΔS', '只取决于始末态与环境温度 T₀(K)'],
+      ['损耗功 W_L', 'W_L = W_s − W_id = T₀(ΔS − Q/T₀) ≥ 0', '两种算法交叉验证必相等！'],
+      ['热力学效率 η_a', 'η_a = W_s / W_id（0 < η_a < 1）', '做功设备实际功绝对值小，放分子']
+    ],
+    given: [
+      '<b>母题核心</b>：本例是课本 P220–221 手写标星重点，并与第 6 章正式作业（hw6_1 绝热透平 Q=0）直接对照——有无散热的区别只在于第一定律里留不留 Q 与环境熵变 ΔS_环 = −Q/T₀！'
+    ],
+    inlineSvg: { fn: function () { return TH_GUIDE_SVGS.processSVG('turbine_ex'); }, cap: '蒸汽透平稳流控制体、散热符号与四公式互验关系' },
+    subQs: [
+      {
+        no: 1, title: '四步稳流能量与熵分析标准解题链（考场直接照套）', ans: '双法验算 W_L',
+        steps: [
+          '<b>步 1 查表算 ΔH、ΔS</b>：ΔH = h₂ − h₁（透平膨胀降焓，ΔH < 0）；ΔS = s₂ − s₁（实际不可逆一般 ΔS > 0）。',
+          '<b>步 2 算实际轴功 W_s</b>：忽略动能势能，W_s = ΔH − Q。<b>注意</b>：若题目说“散热 50 kJ/kg”，则 Q = −50 kJ/kg，带负号代入！',
+          '<b>步 3 算理想功 W_id 与损耗功 W_L</b>：W_id = ΔH − T₀ΔS；再分别用 <b>W_L = W_s − W_id</b> 和 <b>W_L = T₀(ΔS − Q/T₀)</b> 两遍算，数值完全一致即证明符号零失误！',
+          '<b>步 4 算热力学效率</b>：η_a = W_s / W_id（两个负数相除得正百分数，必小于 100%！）。'
+        ],
+        ok: '✓ 万能检查：W_s − W_id = (ΔH − Q) − (ΔH − T₀ΔS) = T₀ΔS − Q = T₀(ΔS − Q/T₀) = T₀ΔS_总，代数恒等，双算必一致！'
+      }
+    ],
+    assets: [
+      { key: 'tb_p220.webp', title: '课本 P220 实拍（例 6-10 题干与前半解）' },
+      { key: 'tb_p221.webp', title: '课本 P221 实拍（例 6-10 续解与星号）' },
+      { key: 'ex610_ts_fig.webp', title: '例 6-10 T-S 过程图' }
+    ]
+  }
+};
+TH_DEEP_GUIDES['mother:hw2_2'] = TH_DEEP_GUIDES['xxt:ykt_047'];
+TH_DEEP_GUIDES['mother:tb7_4'] = TH_DEEP_GUIDES['xxt:ykt_230'];
+
+/* ==========================================================================
+   化工热力学 v11 · 全景精讲渲染引擎（FullGuide Overlay + Lightbox + Hybrid Builder）
+   全面覆盖：232 道 XXT 练习题（含折叠同型题 & 简答背诵 & 母题族）+
+            26 张作业/星标母题卡 + 模拟考卷所有题目
+   ========================================================================== */
+(function () {
+  var FG_STATE = { open: false, key: '', savedScrollY: 0 };
+
+  function escH(s) {
+    if (window.Core && typeof window.Core.esc === 'function') return window.Core.esc(s);
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; });
+  }
+  function richH(s) {
+    if (window.VU && typeof window.VU.rich === 'function') return window.VU.rich(s);
+    return escH(s);
+  }
+  function stepSplit(s) {
+    if (typeof window.__stepSplitText === 'function') return window.__stepSplitText(s);
+    return String(s == null ? '' : s);
+  }
+  function stripRaw(s) {
+    return String(s == null ? '' : s).replace(/<[^>]+>/g, '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function cleanTitleText(s) {
+    return stripRaw(s)
+      .replace(/\$([^$]+)\$/g, function (_, m) {
+        return m.replace(/\\text\{([^}]*)\}/g, '$1').replace(/\\left|\\right/g, '').replace(/\^\{?3\}?/g, '³').replace(/\^\{?2\}?/g, '²').replace(/\^\{?-1\}?/g, '⁻¹').replace(/[{}]/g, '');
+      });
+  }
+  function chapNumOf(c) {
+    if (typeof c === 'number') return c;
+    var s = String(c || '');
+    if (s.indexOf('绪论') >= 0) return 1;
+    var m = s.match(/第([一二三四五六七])章/);
+    if (m) return ({ '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7 })[m[1]] || 2;
+    var d = s.match(/\d+/);
+    return d ? parseInt(d[0], 10) : 2;
+  }
+  function resolveAssetSrc(key) {
+    if (!key) return '';
+    if (window.ASSET_MAP && window.ASSET_MAP[key]) return window.ASSET_MAP[key];
+    var k = String(key);
+    if (k.indexOf('assets/') === 0) return k;
+    if (!/\.(webp|png|jpg|jpeg|svg)$/i.test(k)) k = k + '.webp';
+    return 'assets/' + k;
+  }
+
+  function chooseDiagramSpec(ch, txt) {
+    var t = stripRaw(txt || '');
+    if (ch === 2 && /p-V|p–V|等温冷凝|临界点|五过程|过热蒸汽/.test(t)) return { mode: 'steps', ref: 'xxt:ykt_047' };
+    if (ch === 3 && /剩余|H\^?\{?R|S\^?\{?R|矩形|途径|P66|真实气体/.test(t)) return { mode: 'steps', ref: 'mother:hw_self2' };
+    if (ch === 7 && /朗肯|汽轮机|核潜艇|蒸汽动力|锅炉/.test(t)) return { mode: 'steps', ref: 'xxt:ykt_230' };
+    if (ch === 7 && /制冷|节流|蒸发温度|冷凝温度|氨作制冷|逆卡诺|热泵/.test(t)) return { mode: 'steps', ref: 'xxt:ykt_232' };
+    if (ch === 7 && /压缩|多变|绝热|等温|多级/.test(t)) return { mode: 'svg', fn: function () { return TH_GUIDE_SVGS.processSVG('compress_pv'); }, cap: '气体等温 / 多变 / 绝热压缩 p-V 功面积对比图' };
+    if (ch === 5 && /相平衡|VLE|Raoult|拉乌尔|Margules|泡点|露点|共沸|活度系数|面积检验/.test(t)) return { mode: 'svg', fn: function () { return TH_GUIDE_SVGS.processSVG('vle_pxy'); }, cap: '理想 Raoult 直线与 Margules 非理想正偏差 p-x-y 相图对比' };
+    if (ch === 4 && /Margules|活度系数|超额|G\^?\{?E|逸度/.test(t)) return { mode: 'svg', fn: function () { return TH_GUIDE_SVGS.processSVG('vle_pxy'); }, cap: '活度系数与超额吉布斯自由能 Gᴱ 对汽液相图偏差的影响' };
+    if (ch === 6 && /透平|汽轮机|绝热膨胀|热力学效率|理想功/.test(t)) return { mode: 'svg', fn: function () { return TH_GUIDE_SVGS.processSVG('turbine_ex'); }, cap: '稳流透平控制体、散热负号规定与 W_s / W_id / W_L 互验图' };
+    if (ch === 6 && /混合|换热器|冷却|熵产|熵平衡|余热/.test(t)) return { mode: 'svg', fn: function () { return TH_GUIDE_SVGS.processSVG('mix_hx'); }, cap: '绝热混合器与逆流换热器熵平衡及损耗功 W_L = T₀ΔS_总 框图' };
+    return null;
+  }
+
+  function attachDiagram(spec, diag) {
+    if (!diag) return;
+    if (diag.mode === 'steps' && TH_DEEP_GUIDES[diag.ref]) {
+      var refG = TH_DEEP_GUIDES[diag.ref];
+      spec.stepDrawTitle = refG.stepDrawTitle;
+      spec.stepDrawLead = refG.stepDrawLead;
+      spec.stepDraws = refG.stepDraws;
+      spec.stepDrawMnemonic = refG.stepDrawMnemonic;
+    } else if (diag.mode === 'svg' && diag.fn) {
+      spec.inlineSvg = { fn: diag.fn, cap: diag.cap };
+    }
+  }
+
+  function collectThermoAssets(mList, outlinePages, directAssets) {
+    var out = [], seen = {};
+    function add(src, title) {
+      if (!src || seen[src]) return;
+      seen[src] = true;
+      out.push({ src: src, title: title || '参考原图' });
+    }
+    (directAssets || []).forEach(function (a) {
+      if (a && a.key) add(resolveAssetSrc(a.key), a.title || a.key);
+    });
+    (mList || []).forEach(function (m) {
+      (m.assets || []).forEach(function (a) {
+        if (a && a.key) add(resolveAssetSrc(a.key), a.title || m.title);
+      });
+    });
+    (outlinePages || []).forEach(function (pg) {
+      var pn = Math.max(1, Math.min(187, parseInt(pg, 10) || 1));
+      add(resolveAssetSrc('outline/p' + String(pn).padStart(3, '0') + '.webp'), '复习大纲原图 P' + pn);
+    });
+    return out.slice(0, 8);
+  }
+
+  function splitParagraphs(text) {
+    var raw = String(text || '').trim();
+    if (!raw) return [];
+    var blocks = raw.split(/\n{1,}/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (blocks.length === 1 && /（[1-6]）|\([1-6]\)|[①②③④⑤⑥]/.test(blocks[0])) {
+      var sp = blocks[0].split(/(?=[①②③④⑤⑥]|（[1-6]）|\([1-6]\))/).map(function (x) { return x.trim(); }).filter(Boolean);
+      if (sp.length > 1) return sp;
+    }
+    return blocks;
+  }
+
+  function getMothersForQ(qid) {
+    return (window.MOTHER_ITEMS || []).filter(function (m) { return Array.isArray(m.links) && m.links.indexOf(qid) >= 0; });
+  }
+  function getFormulasForCh(ch, txt) {
+    var all = (window.FORMULA_CARDS || []).filter(function (f) { return Number(f.ch) === Number(ch); });
+    if (!all.length) return [];
+    var low = stripRaw(txt || '').toLowerCase();
+    var scored = all.map(function (f) {
+      var sc = f.given ? 4 : (f.must ? 2 : 0);
+      var kws = (f.title + ' ' + (f.group || '')).replace(/[（）()，。、：:]/g, ' ').split(/\s+/).filter(function (w) { return w.length >= 2; });
+      kws.forEach(function (w) { if (low.indexOf(w.toLowerCase()) >= 0) sc += 3; });
+      return { f: f, sc: sc };
+    }).sort(function (a, b) { return b.sc - a.sc; });
+    return scored.slice(0, 3).map(function (x) { return x.f; });
+  }
+
+  function buildFullGuideSpec(key) {
+    // 1. Direct Tier A flagship hit
+    if (TH_DEEP_GUIDES[key]) {
+      var base = Object.assign({}, TH_DEEP_GUIDES[key]);
+      base.key = key;
+      base.isTierA = true;
+      base.resolvedAssets = collectThermoAssets([], [], base.assets || []);
+      base.formulas = getFormulasForCh(base.ch, base.title + ' ' + base.oneLine);
+      return base;
+    }
+
+    var parts = key.split(':');
+    var kind = parts[0];
+
+    // 2A. MOTHER_ITEMS (mother:<id>) — ALL 26 homework & star textbook mothers!
+    if (kind === 'mother') {
+      var m = (window.MOTHER_ITEMS || []).find(function (x) { return x.id === parts[1]; });
+      if (!m) return null;
+      var ch = chapNumOf(m.chap);
+      var diag = chooseDiagramSpec(ch, (m.title || '') + ' ' + (m.stem || ''));
+      var givenArr = ['<b>完整原题</b>：' + richH(m.stem || '')];
+      if (Array.isArray(m.given)) {
+        m.given.forEach(function (g) {
+          if (typeof g === 'string') givenArr.push(richH(g));
+          else if (g && typeof g === 'object') givenArr.push('<b>' + richH(g.label || g.k || g.name || '') + '</b>：' + richH(String(g.value != null ? g.value : (g.v || ''))) + ' ' + escH(g.unit || ''));
+        });
+      } else if (typeof m.given === 'string' && m.given.trim()) {
+        givenArr.push('<b>必查数据</b>：' + richH(m.given));
+      }
+      var fCards = (m.formulaIds || []).map(function (fid) { return (window.FORMULA_CARDS || []).find(function (x) { return x.id === fid; }); }).filter(Boolean);
+      if (!fCards.length) fCards = getFormulasForCh(ch, (m.title || '') + ' ' + (m.stem || ''));
+      var oPages = (m.outlineIds || []).map(function (oid) {
+        var o = (window.OUTLINE_ITEMS || []).find(function (x) { return x.id === oid; });
+        return o ? o.page : null;
+      }).filter(Boolean);
+
+      var specM = {
+        key: key, ch: ch,
+        kicker: '化工热力学 · 第 ' + ch + ' 章 · ' + (m.code || '核心母题') + (m.score ? (' · ' + m.score) : ''),
+        title: m.title || '作业与星标母题精讲',
+        sub: '保姆级分步推导 · 已知数据卡 + 每步公式代入 + 官方原话 + 原稿拍照大图',
+        chips: [m.star ? '★ 课本星标重点' : (m.group === 'hw' ? '正式书面作业' : '正课核心母题'), '第 ' + ch + ' 章', '共 ' + (m.steps || []).length + ' 步推导'],
+        oneLine: stripRaw((m.steps && m.steps[0] && (m.steps[0].t || m.steps[0].title)) || m.title || '严格按下方编号步骤推进并复核单位与符号。'),
+        summaryTable: (m.steps || []).map(function (st, i) {
+          return ['步 ' + (i + 1), stripRaw(st.t || st.title || ('第 ' + (i + 1) + ' 步')), stripRaw(st.b || st.body || '').slice(0, 70) + (stripRaw(st.b || st.body || '').length > 70 ? '…' : '')];
+        }),
+        given: givenArr,
+        subQs: (m.steps || []).map(function (st, i) {
+          return {
+            no: i + 1,
+            title: stripRaw(st.t || st.title || ('第 ' + (i + 1) + ' 步')),
+            ans: '步 ' + (i + 1),
+            steps: splitParagraphs(st.b || st.body || '').map(function (p) { return richH(stepSplit(p)); })
+          };
+        }),
+        finalOk: m.orig ? richH(stepSplit(m.orig)) : '',
+        extraPitfalls: m.traps ? (Array.isArray(m.traps) ? m.traps : [m.traps]) : [],
+        formulas: fCards,
+        resolvedAssets: collectThermoAssets([m], oPages, [])
+      };
+      attachDiagram(specM, diag);
+      return specM;
+    }
+
+    // 2B. XXT_ITEMS (xxt:<id>) — ALL 232 questions (single, short, calc, draw) incl. folded siblings!
+    if (kind === 'xxt') {
+      var q = (window.XXT_ITEMS || []).find(function (x) { return x.id === parts[1]; });
+      if (!q) return null;
+      var chQ = chapNumOf(q.chGroup);
+      var relM = getMothersForQ(q.id);
+      var fCardsQ = getFormulasForCh(chQ, (q.stem || '') + ' ' + (q.expl || ''));
+      var oPagesQ = [];
+      (window.OUTLINE_ITEMS || []).forEach(function (o) {
+        if (Array.isArray(o.links) && o.links.indexOf(q.id) >= 0 && o.page) oPagesQ.push(o.page);
+      });
+      var diagQ = chooseDiagramSpec(chQ, (q.stem || '') + ' ' + (q.expl || ''));
+      var typeNames = { single: '单选题', short: '简答题', calc: '计算大题', draw: '作图大题' };
+      var tLabel = typeNames[q.type] || q.type;
+      var chips = [q.chGroup || ('第 ' + chQ + ' 章'), tLabel];
+      if (q.red === 2) chips.push('★ 大纲红字必考');
+      else if (q.red === 1) chips.push('高频重点');
+
+      var oneLine = '';
+      var summaryTable = [];
+      var subQs = [];
+
+      if (q.type === 'single') {
+        var ansKey = String(q.ans || '').trim();
+        var optsObj = q.options || {};
+        var rightTxt = optsObj[ansKey] || '';
+        chips.push('正确答案：' + ansKey);
+        oneLine = stripRaw(q.expl || ('锁定核心热力学判据，直接选 ' + ansKey + '：' + stripRaw(rightTxt))).slice(0, 150);
+        summaryTable.push(['正确答案', ansKey + '. ' + stripRaw(rightTxt), '逐项排错分析见下方']);
+        var optLines = Object.keys(optsObj).map(function (k) {
+          var isOk = k === ansKey;
+          return (isOk ? '<span class="fg-opt-ok">✓ 正确项 ' + escH(k) + '</span>：' : '<span class="fg-opt-bad">✗ 干扰项 ' + escH(k) + '</span>：') + richH(optsObj[k]);
+        });
+        subQs.push({
+          no: 1, title: '核心依据与 A / B / C / D 逐项排错', ans: '选 ' + ansKey,
+          steps: optLines,
+          ok: q.expl ? ('✓ 详细解析：' + richH(stepSplit(q.expl))) : ('✓ 正确答案：' + escH(ansKey) + '. ' + richH(rightTxt)),
+          tip: q.tip ? richH(stepSplit(q.tip)) : ''
+        });
+      } else if (q.type === 'short') {
+        var essence = (window.SHORT_ESSENCE && window.SHORT_ESSENCE[q.id]) || '';
+        var kw = Array.isArray(q.kw) ? q.kw : [];
+        var ansLines = splitParagraphs(q.ans || '');
+        oneLine = stripRaw(essence || ansLines[0] || '先亮核心定义/判据，再按采分关键词分点作答。').slice(0, 150);
+        summaryTable = (kw.length ? kw : ansLines.slice(0, 4)).map(function (pt, i) {
+          return ['采分点 ' + (i + 1), stripRaw(pt).slice(0, 32), '考场必写关键词'];
+        });
+        subQs.push({
+          no: 1, title: '标准答案逐条拆解（背熟加粗关键词）', ans: kw.length ? ('共 ' + kw.length + ' 个采分点') : '标准解答',
+          steps: ansLines.length ? ansLines.map(function (l) { return richH(stepSplit(l)); }) : [richH(stepSplit(q.expl || ''))],
+          ok: essence ? ('⚡ 一句话本质速记：' + richH(essence)) : '✓ 答题策略：先写公式或一句话结论，再分 ①②③ 列出采分关键词！',
+          tip: q.expl ? richH(stepSplit(q.expl)) : ''
+        });
+      } else {
+        // calc or draw!
+        var cBlocks = splitParagraphs(q.expl || q.ans || '');
+        chips.push('共 ' + Math.max(1, cBlocks.length) + ' 步精讲');
+        oneLine = stripRaw(cBlocks[0] || '先统一 SI 基本单位（K、Pa、mol），再按公式链逐步代入与守恒复核！').slice(0, 150);
+        if (Array.isArray(q.blanks) && q.blanks.length) {
+          summaryTable = q.blanks.map(function (b, i) {
+            return ['结果 ' + (i + 1), stripRaw(b.label || ''), String(b.ans != null ? b.ans : '') + ' ' + (b.unit || '')];
+          });
+        } else {
+          summaryTable = cBlocks.slice(0, 5).map(function (bl, i) {
+            var clean = stripRaw(bl);
+            var sep = clean.indexOf('：');
+            return ['步 ' + (i + 1), sep > 0 && sep < 24 ? clean.slice(0, sep) : ('关键推导 ' + (i + 1)), sep > 0 && sep < 24 ? clean.slice(sep + 1).slice(0, 68) : clean.slice(0, 68)];
+          });
+        }
+        subQs = cBlocks.map(function (bl, i) {
+          var clean = stripRaw(bl);
+          var sep = clean.indexOf('：');
+          var stTitle = (sep > 0 && sep < 28) ? clean.slice(0, sep) : ('第 ' + (i + 1) + ' 步推导与代入');
+          return { no: i + 1, title: stTitle, ans: '步 ' + (i + 1), steps: [richH(stepSplit(bl))] };
+        });
+        if (q.tip) {
+          subQs.push({ no: subQs.length + 1, title: '易错提醒与自检', ans: '防坑必看', steps: [richH(stepSplit(q.tip))] });
+        }
+      }
+
+      var specQ = {
+        key: key, ch: chQ,
+        kicker: '化工热力学 · ' + (q.chGroup || ('第 ' + chQ + ' 章')) + ' · ' + (q.setName || tLabel),
+        title: stripRaw(q.stem || '').slice(0, 68) + (stripRaw(q.stem || '').length > 68 ? '…' : ''),
+        sub: '零基础全景精讲 · 速览思路 + 可展开补课 + 分步公式推导 + 避坑表 + 大纲/答案原图',
+        chips: chips,
+        oneLine: oneLine,
+        summaryTable: summaryTable,
+        given: ['<b>原题完整题干</b>：' + richH(q.stem || '')].concat(q.extraNote ? ['<b>补充说明</b>：' + richH(q.extraNote)] : []),
+        subQs: subQs,
+        formulas: fCardsQ,
+        resolvedAssets: collectThermoAssets(relM, oPagesQ, [])
+      };
+      attachDiagram(specQ, diagQ);
+      return specQ;
+    }
+
+    return null;
+  }
+
+  function renderFullGuideHTML(spec) {
+    var ch = spec.ch || 2;
+    var basics = TH_CH_BASICS[ch] || TH_CH_BASICS[2];
+    var pitfalls = TH_CH_PITFALLS[ch] || TH_CH_PITFALLS[2];
+
+    var toc = [
+      ['#fg-s-su', '速览答案'],
+      ['#fg-s-bu', '零基础补课'],
+      ['#fg-s-ti', '原题已知']
+    ];
+    if (spec.stepDraws && spec.stepDraws.length) toc.push(['#fg-s-steps', '一格一步画图']);
+    toc.push(['#fg-s-sol', '分步精讲']);
+    toc.push(['#fg-s-keng', '易错避坑']);
+    if ((spec.formulas && spec.formulas.length) || (spec.resolvedAssets && spec.resolvedAssets.length)) toc.push(['#fg-s-src', '公式与原图']);
+
+    var srcBoxesHtml = '';
+    if (spec.formulas && spec.formulas.length) {
+      srcBoxesHtml += spec.formulas.map(function (f) {
+        return '<div class="fg-srcbox">' +
+          '<div class="fg-srchead"><span class="fg-fid">' + escH(f.given ? '考卷发放' : (f.group || '核心公式')) + '</span><b>' + escH(f.title || '') + '</b></div>' +
+          (f.tex ? '<div class="fg-formula sm" style="margin:6px 0">' + richH('$$' + f.tex + '$$') + '</div>' : '') +
+          (f.tip ? '<div style="font-size:12px;color:#475569;line-height:1.55">' + richH(f.tip) + '</div>' : '') +
+          '</div>';
+      }).join('');
+    }
+    if (spec.resolvedAssets && spec.resolvedAssets.length) {
+      srcBoxesHtml += '<div class="fg-srcbox"><div class="fg-srchead"><span class="fg-fid">原图出处</span><b>官方答案原稿 / 课本实拍 / 大纲红框原图（点图放大）</b></div>' +
+        '<div class="fg-thumbs">' + spec.resolvedAssets.map(function (a) {
+          return '<button type="button" class="fg-th" data-fg-lb="' + escH(a.src) + '" data-fg-cap="' + escH(a.title) + '">' +
+            '<img loading="lazy" decoding="async" src="' + escH(a.src) + '" alt="' + escH(a.title) + '">' +
+            '<span class="fg-tc">' + escH(a.title.slice(0, 12)) + '</span></button>';
+        }).join('') + '</div></div>';
+    }
+
+    return '' +
+      '<div class="fg-topbar">' +
+        '<button type="button" class="fg-tbtn" data-fg-close="1">← 返回原题</button>' +
+        '<span class="fg-top-title">化工热力学 · 全景精讲</span>' +
+        '<div style="display:flex;gap:6px;align-items:center">' +
+          '<button type="button" class="fg-tbtn ghost" data-fg-copy="' + escH(spec.key) + '">🔗 复制链接</button>' +
+          '<button type="button" class="fg-tbtn icon" data-fg-close="1" aria-label="关闭">✕</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="fg-wrap">' +
+        '<header class="fg-hero">' +
+          '<div class="fg-kicker">' + escH(spec.kicker) + '</div>' +
+          '<h1>' + escH(cleanTitleText(spec.title)) + '</h1>' +
+          '<p class="fg-sub">' + escH(spec.sub) + '</p>' +
+          '<div class="fg-chips">' + (spec.chips || []).map(function (c) { return '<span class="fg-chip">' + escH(c) + '</span>'; }).join('') + '</div>' +
+        '</header>' +
+        '<nav class="fg-toc" aria-label="精讲导航">' +
+          toc.map(function (it) { return '<button type="button" class="fg-toc-btn" data-fg-scroll="' + it[0] + '">' + escH(it[1]) + '</button>'; }).join('') +
+        '</nav>' +
+        '<section class="fg-card" id="fg-s-su">' +
+          '<h2><span class="fg-no">速</span><span>答案速览 &amp; 一句话思路</span></h2>' +
+          '<p class="fg-lead"><b>一句话思路：</b>' + richH(spec.oneLine || '') + '</p>' +
+          ((spec.summaryTable && spec.summaryTable.length) ? (
+            '<div class="fg-tblwrap"><table class="fg-tbl"><thead><tr><th>项 / 问</th><th>核心结论 / 公式</th><th>一句依据</th></tr></thead><tbody>' +
+            spec.summaryTable.map(function (r) {
+              return '<tr><td><b>' + escH(r[0]) + '</b></td><td>' + richH(r[1]) + '</td><td>' + richH(r[2]) + '</td></tr>';
+            }).join('') +
+            '</tbody></table></div>'
+          ) : '') +
+        '</section>' +
+        '<section class="fg-card fg-bu-card" id="fg-s-bu">' +
+          '<details class="fg-bu-fold">' +
+            '<summary class="fg-bu-sum">' +
+              '<span style="display:flex;align-items:center;gap:9px;min-width:0"><span class="fg-no alt">补</span><b>' + escH(basics.title) + '</b></span>' +
+              '<span class="fg-bu-cta">点击展开补课 ▾</span>' +
+            '</summary>' +
+            '<div class="fg-bu-body">' +
+              '<ul class="fg-bl">' + basics.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul>' +
+              (basics.svg ? '<figure class="fg-fig">' + basics.svg() + '<figcaption class="fg-cap">' + escH(basics.cap || '') + '</figcaption></figure>' : '') +
+            '</div>' +
+          '</details>' +
+        '</section>' +
+        '<section class="fg-card" id="fg-s-ti">' +
+          '<h2><span class="fg-no">题</span><span>原题 · 已知条件拆解</span></h2>' +
+          '<ul class="fg-given">' + (spec.given || []).map(function (g) { return '<li>' + g + '</li>'; }).join('') + '</ul>' +
+          (spec.inlineSvg ? '<figure class="fg-fig">' + spec.inlineSvg.fn() + '<figcaption class="fg-cap">' + escH(spec.inlineSvg.cap || '') + '</figcaption></figure>' : '') +
+        '</section>' +
+        ((spec.stepDraws && spec.stepDraws.length) ? (
+          '<section class="fg-card" id="fg-s-steps">' +
+            '<h2><span class="fg-no">线</span><span>' + escH(spec.stepDrawTitle || '照着手画：一格一步') + '</span></h2>' +
+            (spec.stepDrawLead ? '<p class="fg-lead">' + spec.stepDrawLead + '</p>' : '') +
+            '<div class="fg-stpw">' + spec.stepDraws.map(function (sd) {
+              return '<div class="fg-stpc">' +
+                '<div class="fg-stph"><span class="fg-stpn">' + sd.n + '</span><b>' + escH(sd.title) + '</b></div>' +
+                '<p class="fg-stpt">' + sd.desc + '</p>' +
+                '<div class="fg-svgbox">' + sd.svg() + '</div>' +
+              '</div>';
+            }).join('') + '</div>' +
+            (spec.stepDrawMnemonic ? '<div class="fg-note" style="margin-top:12px"><b>' + escH(spec.stepDrawMnemonic) + '</b></div>' : '') +
+          '</section>'
+        ) : '') +
+        '<div id="fg-s-sol">' + (spec.subQs || []).map(function (sq) {
+          return '<section class="fg-qcard">' +
+            '<h2><span class="fg-no">' + sq.no + '</span><span class="fg-tt">' + escH(sq.title) + '</span>' + (sq.ans ? '<span class="fg-ans">' + escH(sq.ans) + '</span>' : '') + '</h2>' +
+            '<ol class="fg-steps">' + (sq.steps || []).map(function (s, idx) {
+              return '<li class="fg-step"><span class="fg-sn">' + (idx + 1) + '</span><div>' + s + '</div></li>';
+            }).join('') + '</ol>' +
+            (sq.ok ? '<div class="fg-ok">' + sq.ok + '</div>' : '') +
+            (sq.tip ? '<div class="fg-tip"><b>提示 / 自检：</b>' + sq.tip + '</div>' : '') +
+          '</section>';
+        }).join('') +
+        (spec.finalOk ? '<div class="fg-card"><div class="fg-ok" style="margin:0"><b>✓ 官方参考原话与最终结论：</b>' + spec.finalOk + '</div></div>' : '') +
+        '</div>' +
+        '<section class="fg-card" id="fg-s-keng">' +
+          '<h2><span class="fg-no warn">坑</span><span>易错点：考场最容易丢分的地方</span></h2>' +
+          (spec.extraPitfalls && spec.extraPitfalls.length ? '<div class="fg-bad" style="margin-bottom:10px"><b>本题特别提醒：</b>' + spec.extraPitfalls.map(function (p) { return richH(stepSplit(p)); }).join('；') + '</div>' : '') +
+          '<div class="fg-tblwrap"><table class="fg-tbl"><thead><tr><th>#</th><th>易错点</th><th>错在哪</th><th>正确做法</th></tr></thead><tbody>' +
+            pitfalls.map(function (r, idx) {
+              return '<tr><td><b>' + (idx + 1) + '</b></td><td><b>' + escH(r[0]) + '</b></td><td>' + escH(r[1]) + '</td><td>' + escH(r[2]) + '</td></tr>';
+            }).join('') +
+          '</tbody></table></div>' +
+        '</section>' +
+        (srcBoxesHtml ? (
+          '<section class="fg-card" id="fg-s-src">' +
+            '<h2><span class="fg-no">源</span><span>关联公式 → 课本/官方答案/大纲原图（点图放大）</span></h2>' +
+            srcBoxesHtml +
+          '</section>'
+        ) : '') +
+        '<footer class="fg-foot">' +
+          '<span>化工热力学期末复习工作台 · 零基础全景精讲视图</span>' +
+          '<button type="button" class="fg-tbtn" data-fg-close="1">← 返回题库继续刷题</button>' +
+        '</footer>' +
+      '</div>';
+  }
+
+  function ensureOverlayDOM() {
+    var ov = document.getElementById('fgOverlay');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'fgOverlay';
+      ov.className = 'fg-overlay';
+      ov.setAttribute('role', 'dialog');
+      ov.setAttribute('aria-modal', 'true');
+      document.body.appendChild(ov);
+    }
+    var lb = document.getElementById('fgLightbox');
+    if (!lb) {
+      lb = document.createElement('div');
+      lb.id = 'fgLightbox';
+      lb.className = 'fg-lb';
+      lb.innerHTML = '<div class="fg-lb-top"><span>官方原稿 / 大纲红框原图（点图片或空白处关闭）</span><button type="button" class="fg-lbx" data-fg-lb-close="1" aria-label="关闭大图">✕</button></div>' +
+        '<img id="fgLbImg" src="" alt="原图">' +
+        '<div class="fg-lb-cap" id="fgLbCap"></div>';
+      document.body.appendChild(lb);
+    }
+    return { ov: ov, lb: lb };
+  }
+
+  function openFullGuide(key) {
+    var spec = buildFullGuideSpec(key);
+    if (!spec) { if (window.Core && window.Core.toast) window.Core.toast('未找到该题精讲数据'); return; }
+    var dom = ensureOverlayDOM();
+    if (!FG_STATE.open) {
+      FG_STATE.savedScrollY = window.scrollY || 0;
+      document.body.classList.add('fg-lock');
+    }
+    FG_STATE.open = true;
+    FG_STATE.key = key;
+    dom.ov.innerHTML = renderFullGuideHTML(spec);
+    dom.ov.classList.add('open');
+    dom.ov.scrollTop = 0;
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('guide', key);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+
+  function closeFullGuide() {
+    var ov = document.getElementById('fgOverlay');
+    var lb = document.getElementById('fgLightbox');
+    if (lb) lb.classList.remove('open');
+    if (ov) ov.classList.remove('open');
+    document.body.classList.remove('fg-lock');
+    var y = FG_STATE.savedScrollY;
+    FG_STATE.open = false;
+    FG_STATE.key = '';
+    try {
+      var u = new URL(location.href);
+      if (u.searchParams.has('guide')) {
+        u.searchParams.delete('guide');
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      }
+    } catch (e) {}
+    window.scrollTo(0, y);
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var og = t.closest('[data-open-guide]');
+    if (og) {
+      e.preventDefault();
+      e.stopPropagation();
+      openFullGuide(og.getAttribute('data-open-guide'));
+      return;
+    }
+    if (t.closest('[data-fg-close]')) { closeFullGuide(); return; }
+    var sc = t.closest('[data-fg-scroll]');
+    if (sc) {
+      var targetId = sc.getAttribute('data-fg-scroll').replace(/^#/, '');
+      var ov = document.getElementById('fgOverlay');
+      var el = ov && ov.querySelector('#' + targetId);
+      if (el && ov) {
+        if (targetId === 'fg-s-bu') {
+          var det = el.querySelector('details.fg-bu-fold');
+          if (det) det.open = true;
+        }
+        ov.scrollTo({ top: Math.max(0, el.offsetTop - 58), behavior: 'smooth' });
+      }
+      return;
+    }
+    var cp = t.closest('[data-fg-copy]');
+    if (cp) {
+      var gk = cp.getAttribute('data-fg-copy');
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set('guide', gk);
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u.toString());
+        if (window.Core && window.Core.toast) window.Core.toast('已复制本题精讲直达链接');
+      } catch (err) {}
+      return;
+    }
+    var lbt = t.closest('[data-fg-lb]');
+    if (lbt) {
+      var dom = ensureOverlayDOM();
+      var img = document.getElementById('fgLbImg');
+      var cap = document.getElementById('fgLbCap');
+      if (img) img.src = lbt.getAttribute('data-fg-lb');
+      if (cap) cap.textContent = lbt.getAttribute('data-fg-cap') || '参考原图';
+      dom.lb.classList.add('open');
+      return;
+    }
+    var lb = document.getElementById('fgLightbox');
+    if (lb && lb.classList.contains('open') && (t.closest('[data-fg-lb-close]') || t === lb || t.id === 'fgLbImg')) {
+      lb.classList.remove('open');
+      return;
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var lb = document.getElementById('fgLightbox');
+    if (lb && lb.classList.contains('open')) { lb.classList.remove('open'); return; }
+    if (FG_STATE.open) closeFullGuide();
+  });
+
+  window.openFullGuide = openFullGuide;
+  window.closeFullGuide = closeFullGuide;
+
+  setTimeout(function () {
+    try {
+      var g = new URLSearchParams(location.search).get('guide');
+      if (g) openFullGuide(g);
+    } catch (e) {}
+  }, 200);
+})();
+
+</script>
 </body>
 </html>
