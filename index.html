@@ -15900,44 +15900,44 @@ var TH_GUIDE_SVGS = (function () {
       '<text x="32" y="88" text-anchor="middle" font-size="10.2" font-weight="800" fill="#dc2626">p_c</text>' +
       // Triple point O & Critical point C
       '<circle cx="118" cy="192" r="4" fill="#0f172a"/>' +
-      '<text x="88" y="187" font-size="9.8" font-weight="700" fill="#334155">三相点 O</text>' +
+      '<text x="110" y="185" text-anchor="end" font-size="9.8" font-weight="700" fill="#334155">三相点 O</text>' +
       '<circle cx="316" cy="84" r="5" fill="#dc2626"/>' +
-      '<text x="308" y="75" text-anchor="end" font-size="10.4" font-weight="800" fill="#dc2626">临界点 C(T_c, p_c)</text>' +
-      // Region labels
-      '<text x="72" y="114" font-size="10.5" font-weight="700" fill="#475569">固相</text>' +
-      '<text x="150" y="62" font-size="10.5" font-weight="700" fill="#1a5fb0">液相区（过冷液体）</text>' +
-      '<text x="336" y="198" font-size="10.5" font-weight="700" fill="#c2410c">汽相区（过热蒸汽）</text>' +
-      '<text x="242" y="132" font-size="9.6" font-weight="700" fill="#1a5fb0" transform="rotate(-29 242 132)">汽化曲线 p = pˢ(T)</text>';
+      '<text x="308" y="68" text-anchor="end" font-size="10" font-weight="800" fill="#dc2626">临界点 C(T_c, p_c)</text>' +
+      // Region labels (positioned in wide open white space)
+      '<text x="68" y="116" font-size="10.5" font-weight="700" fill="#475569">固相</text>' +
+      '<text x="142" y="42" font-size="10.5" font-weight="700" fill="#1a5fb0">液相区（过冷液体）</text>' +
+      '<text x="382" y="142" text-anchor="middle" font-size="10.2" font-weight="700" fill="#c2410c">汽相区</text>' +
+      '<text x="382" y="156" text-anchor="middle" font-size="9.6" font-weight="700" fill="#c2410c">（过热蒸汽）</text>' +
+      '<text x="254" y="130" font-size="9.3" font-weight="700" fill="#1a5fb0" transform="rotate(-31 254 130)">汽化曲线 p = pˢ(T)</text>';
 
     if (hiLiq) {
       // Show T < Tc can liquefy by compression vs T > Tc cannot liquefy
-      out += '<line x1="224" y1="212" x2="224" y2="96" stroke="#15803d" stroke-width="2.6" marker-end="url(#th-pt-g)"/>' +
-        '<text x="166" y="116" font-size="10" font-weight="800" fill="#15803d">T &lt; T_c 加压</text>' +
-        '<text x="166" y="130" font-size="9.6" font-weight="700" fill="#15803d">穿过 pˢ(T) 可液化 ✓</text>' +
-        '<line x1="376" y1="212" x2="376" y2="76" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="4 3" marker-end="url(#th-pt-r)"/>' +
-        '<text x="382" y="148" font-size="9.8" font-weight="800" fill="#dc2626">T &gt; T_c</text>' +
-        '<text x="382" y="162" font-size="9.4" fill="#b91c1c">再高压也</text>' +
-        '<text x="382" y="175" font-size="9.4" fill="#b91c1c">不能液化 ✗</text>';
+      out += '<line x1="216" y1="212" x2="216" y2="96" stroke="#15803d" stroke-width="2.6" marker-end="url(#th-pt-g)"/>' +
+        '<text x="208" y="114" text-anchor="end" font-size="10" font-weight="800" fill="#15803d">T &lt; T_c 加压</text>' +
+        '<text x="208" y="128" text-anchor="end" font-size="9.5" font-weight="700" fill="#15803d">穿过 pˢ(T) 可液化 ✓</text>' +
+        '<line x1="376" y1="214" x2="376" y2="80" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="4 3" marker-end="url(#th-pt-r)"/>' +
+        '<text x="384" y="176" font-size="9.8" font-weight="800" fill="#dc2626">T &gt; T_c</text>' +
+        '<text x="384" y="190" font-size="9.4" fill="#b91c1c">再高压也</text>' +
+        '<text x="384" y="203" font-size="9.4" fill="#b91c1c">不能液化 ✗</text>';
     } else {
-      // Show constant-T vertical line at x = 224 crossing vaporization curve at y ≈ 154
-      out += '<line x1="224" y1="42" x2="224" y2="230" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4 3"/>' +
-        '<text x="224" y="245" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f766e">定温 T</text>' +
-        '<line x1="48" y1="154" x2="224" y2="154" stroke="#1a5fb0" stroke-width="1.2" stroke-dasharray="3 3"/>' +
-        '<text x="28" y="158" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1a5fb0">pˢ(T)</text>' +
-        // 3 comparison points along constant T
-        // Point D: p > p^s(T) (224, 96)
-        '<circle cx="224" cy="96" r="' + (hiSub ? '6' : '4.2') + '" fill="' + (hiSub ? '#1a5fb0' : '#3b82f6') + '" stroke="#ffffff" stroke-width="1.5"/>' +
-        (hiSub ? '<rect x="134" y="76" width="84" height="32" rx="6" fill="#dbeafe" stroke="#1a5fb0" stroke-width="1.6"/>' : '') +
-        '<text x="214" y="90" text-anchor="end" font-size="9.8" font-weight="800" fill="#1d4ed8">p &gt; pˢ(T)</text>' +
-        '<text x="214" y="103" text-anchor="end" font-size="9.5" font-weight="700" fill="#1e40af">' + (hiSub ? '过冷液体 ✓' : '过冷液体') + '</text>' +
-        // Point S: p = p^s(T) (224, 154)
-        '<circle cx="224" cy="154" r="4.5" fill="#15803d" stroke="#ffffff" stroke-width="1.5"/>' +
-        '<text x="233" y="157" font-size="9.6" font-weight="800" fill="#15803d">p = pˢ(T)：饱和态(汽/液)</text>' +
-        // Point A: p < p^s(T) (224, 198)
-        '<circle cx="224" cy="198" r="' + (hiSup ? '6' : '4.2') + '" fill="' + (hiSup ? '#dc2626' : '#ea580c') + '" stroke="#ffffff" stroke-width="1.5"/>' +
-        (hiSup ? '<rect x="233" y="182" width="132" height="34" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>' : '') +
-        '<text x="240" y="196" font-size="9.8" font-weight="800" fill="#dc2626">p &lt; pˢ(T)' + (hiSup ? '（本题）' : '') + '</text>' +
-        '<text x="240" y="210" font-size="9.6" font-weight="800" fill="#b91c1c">' + (hiSup ? '→ 过热蒸汽 ✓' : '过热蒸汽') + '</text>';
+      // Show constant-T vertical line at x = 216 crossing vaporization curve at y ≈ 158
+      out += '<line x1="216" y1="50" x2="216" y2="230" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+        '<text x="216" y="245" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f766e">定温 T</text>' +
+        '<line x1="48" y1="158" x2="216" y2="158" stroke="#1a5fb0" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+        '<text x="28" y="162" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1a5fb0">pˢ(T)</text>' +
+        // Point D: p > p^s(T) at (216, 112)
+        '<circle cx="216" cy="112" r="' + (hiSub ? '6' : '4.2') + '" fill="' + (hiSub ? '#1a5fb0' : '#3b82f6') + '" stroke="#ffffff" stroke-width="1.5"/>' +
+        (hiSub ? '<rect x="130" y="94" width="78" height="33" rx="6" fill="#dbeafe" stroke="#1a5fb0" stroke-width="1.6"/>' : '') +
+        '<text x="204" y="108" text-anchor="end" font-size="9.6" font-weight="800" fill="#1d4ed8">p &gt; pˢ(T)</text>' +
+        '<text x="204" y="121" text-anchor="end" font-size="9.4" font-weight="700" fill="#1e40af">' + (hiSub ? '过冷液体 ✓' : '过冷液体') + '</text>' +
+        // Point S: p = p^s(T) at (216, 158)
+        '<circle cx="216" cy="158" r="4.5" fill="#15803d" stroke="#ffffff" stroke-width="1.5"/>' +
+        '<text x="225" y="161" font-size="9.5" font-weight="800" fill="#15803d">p = pˢ(T)：饱和态(汽/液)</text>' +
+        // Point A: p < p^s(T) at (216, 198)
+        '<circle cx="216" cy="198" r="' + (hiSup ? '6' : '4.2') + '" fill="' + (hiSup ? '#dc2626' : '#ea580c') + '" stroke="#ffffff" stroke-width="1.5"/>' +
+        (hiSup ? '<rect x="226" y="182" width="128" height="34" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>' : '') +
+        '<text x="234" y="196" font-size="9.6" font-weight="800" fill="#dc2626">p &lt; pˢ(T)' + (hiSup ? '（本题）' : '') + '</text>' +
+        '<text x="234" y="210" font-size="9.5" font-weight="800" fill="#b91c1c">' + (hiSup ? '→ 过热蒸汽 ✓' : '过热蒸汽') + '</text>';
     }
     out += '</svg>';
     return out;
@@ -16988,7 +16988,7 @@ TH_DEEP_GUIDES['mother:tb7_4'] = TH_DEEP_GUIDES['xxt:ykt_230'];
         }).join('') + '</div>';
         var singleSteps = [];
         if (explBlocks.length) {
-          explBlocks.forEach(function (bl) { singleSteps.push(richH(stepSplit(bl))); });
+          explBlocks.forEach(function (bl) { singleSteps.push(richH(stepSplit(bl.replace(/^\s*[-•·]\s+/, '')))); });
         } else {
           singleSteps.push('锁定核心热力学判据，直接核对各选项即可得出正确答案。');
         }
