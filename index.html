@@ -3958,6 +3958,8 @@ examBest: {},
 examHistory: [],
 cbRevealed: {},
 qAnswers: {},
+lastQid: '',
+lastQAt: 0,
 note: ''
 };
 let state = loadState();
@@ -3980,9 +3982,28 @@ function saveQAnswer(qid, patch, opts) {
 if (!qid) return null;
 if (!state.qAnswers || typeof state.qAnswers !== 'object') state.qAnswers = {};
 const prev = state.qAnswers[qid] || {};
-state.qAnswers[qid] = Object.assign({}, prev, patch || {}, { at: Date.now() });
+const now = Date.now();
+state.qAnswers[qid] = Object.assign({}, prev, patch || {}, { at: now });
+state.lastQid = String(qid);
+state.lastQAt = now;
 saveState(opts);
 return state.qAnswers[qid];
+}
+function getLastQid(validSet) {
+if (state.lastQid && (!validSet || validSet.has(state.lastQid))) return state.lastQid;
+let bestId = '', bestAt = -1;
+const consider = (id, t) => {
+if (!id || (validSet && !validSet.has(id))) return;
+const ts = Number(t) || 0;
+if (ts > bestAt || (!bestId && ts === bestAt)) { bestAt = ts; bestId = id; }
+};
+Object.keys(state.qAnswers || {}).forEach(id => consider(id, (state.qAnswers[id] || {}).at));
+Object.keys(state.progress || {}).forEach(id => {
+const v = state.progress[id];
+consider(id, typeof v === 'object' && v ? (v.at || v.ts || 1) : (typeof v === 'number' ? v : 1));
+});
+Object.keys(state.wrong || {}).forEach(id => consider(id, (state.wrong[id] || {}).last || 1));
+return bestId;
 }
 function clearQAnswer(qid) {
 if (!qid || !state.qAnswers) return;
@@ -4667,7 +4688,9 @@ return html;
 }
 function markDone(key, info) {
 const prev = state.progress[key] || {};
-state.progress[key] = Object.assign({}, prev, info || {}, { done: true, ts: Date.now() });
+const nowTs = Date.now();
+state.progress[key] = Object.assign({}, prev, info || {}, { done: true, ts: nowTs });
+if (/^(ykt_|b1_)/i.test(String(key || ''))) { state.lastQid = String(key); state.lastQAt = nowTs; }
 saveState();
 updateNavBadges();
 }
@@ -5340,7 +5363,7 @@ applyCbMode, toggleCbMode, syncCbUi,
 openLab, niceTicks, toast,
 texToHtml, fmt, rich, F, f, esc, revealOne,
 sym, openSymPopover, closeSymPopover, lookupSymbol,
-markDone, isDone, addWrong, clearWrong, toggleFav, updateNavBadges, getQAnswer, saveQAnswer, clearQAnswer,
+markDone, isDone, addWrong, clearWrong, toggleFav, updateNavBadges, getQAnswer, saveQAnswer, clearQAnswer, getLastQid,
 openDrawer, closeDrawer, drawerStep, drawerZoom, drawerSetZoom, drawerToggleBox, drawerJumpTo,
 openAsset, openOutlinePage, openOutlinePages, assetUrl,
 setSearchIndex, openSearch, renderSearchResults, openSymbolModal, SYM_LIST,
@@ -11026,6 +11049,7 @@ b.innerHTML = hasSv ? '<span class="badge badge-saved">💾 已自动保存</spa
 document.querySelectorAll(`.qcard[data-qid="${qid}"] .reset-ans-btn`).forEach(b => {
 b.style.display = hasSv ? '' : 'none';
 });
+updateJumpLastBtn();
 }
 window.refreshQBadges = refreshQBadges;
 window.VA.gotoMother = function (el) {
@@ -11450,6 +11474,12 @@ const filterHtml = `
             <div class="tiny muted" style="margin-top:3px">原 21 套重点练（232 题）＋ 15页习题集补充（149 题，含 70 填空 · 70 选择 · 9 作图分析；相似题已合并入对应母题并标明来源）</div>
           </div>
           <div class="row" style="gap:8px;flex-wrap:wrap">
+            ${(() => {
+              const lq = getLastWorkedQ();
+              const lbl = lq ? ('📍 回到上次做到：' + lq.chGroup + ' ' + humanQId(lq.id)) : '📍 定位到上次做到';
+              return `<button type="button" class="btn btn-sm btn-eq" id="xxtJumpLastBtn" data-act="xxtJumpLast" title="${escAttr(lq ? lq.stem.slice(0, 60) : '自动定位到你最近做过的一道题')}">${Core.esc(lbl)}</button>`;
+            })()}
+            <button type="button" class="btn btn-sm" data-act="xxtJumpNextUndone" title="从上次做到的位置往后，一键跳到下一道未掌握的题">⏭ 下一道未做</button>
             ${cbBtnHtml('btn-sm', '🔒 关闭闭卷模式', '🔓 开启闭卷模式')}
           </div>
         </div>
@@ -11524,6 +11554,102 @@ if (location.hash !== '#/xxt') location.hash = '#/xxt';
 else Routes.xxt({});
 };
 window.VA.xxtMore = function () { xxtFilter.limit += 40; renderXxtList(); };
+function getLastWorkedQ() {
+const all = XXT();
+if (!all.length) return null;
+const idSet = new Set(all.map(q => q.id));
+const qid = Core.getLastQid ? Core.getLastQid(idSet) : '';
+return qid ? (getQ(qid) || null) : null;
+}
+function updateJumpLastBtn() {
+const btn = document.getElementById('xxtJumpLastBtn');
+if (!btn) return;
+const lq = getLastWorkedQ();
+btn.textContent = lq ? ('📍 回到上次做到：' + lq.chGroup + ' ' + humanQId(lq.id)) : '📍 定位到上次做到';
+if (lq) btn.title = lq.stem.slice(0, 60);
+}
+function scrollToQidInXxt(qid, toastMsg) {
+const q = getQ(qid);
+if (!q) return false;
+let needRerender = false;
+if (xxtFilter.mode !== 'all') {
+xxtFilter.mode = 'all';
+needRerender = true;
+}
+// Check if target is hidden by current filters; if so, clear blocking filters cleanly
+const curList = filterXXT();
+let relaxed = false;
+if (!curList.some(x => x.id === qid)) {
+xxtFilter.topic = null;
+xxtFilter.ch = 'all';
+xxtFilter.type = 'all';
+xxtFilter.src = 'all';
+xxtFilter.red = 'all';
+xxtFilter.flag = 'all';
+xxtFilter.set = 'all';
+xxtFilter.kw = '';
+relaxed = true;
+needRerender = true;
+}
+// Ensure target's mother fold is opened and pagination limit covers target
+const meta = THERMO_FOLD_MAP[qid];
+if (meta && meta.gid) THERMO_OPEN_FOLDS[meta.gid] = true;
+const sortedNow = thermoSortList(filterXXT());
+if (xxtFilter.fold) {
+// Make sure limit covers all mother groups up to target's group
+xxtFilter.limit = Math.max(xxtFilter.limit, 120);
+} else {
+const pos = sortedNow.findIndex(x => x.id === qid);
+if (pos >= xxtFilter.limit) xxtFilter.limit = pos + 20;
+}
+if (needRerender) {
+Routes.xxt({});
+} else {
+renderXxtList();
+}
+setTimeout(() => {
+const card = document.getElementById('qcard-' + qid);
+if (!card) return;
+const det = card.closest('details.dup-fold');
+if (det && !det.open) det.open = true;
+card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+const oldShadow = card.style.boxShadow;
+card.style.boxShadow = '0 0 0 3px var(--eq), 0 12px 32px rgba(12,130,99,.28)';
+setTimeout(() => { card.style.boxShadow = oldShadow; }, 2600);
+}, 60);
+if (toastMsg) Core.toast(toastMsg + (relaxed ? '（已自动放宽筛选）' : ''));
+return true;
+}
+window.VA.xxtJumpLast = function () {
+const lq = getLastWorkedQ();
+if (!lq) {
+const first = thermoSortList(filterXXT())[0] || XXT()[0];
+if (first) scrollToQidInXxt(first.id, '还没有做题记录，已定位到第 1 题');
+return;
+}
+scrollToQidInXxt(lq.id, '📍 已定位到上次做到：' + lq.chGroup + ' ' + humanQId(lq.id));
+};
+window.VA.xxtJumpNextUndone = function () {
+const sorted = thermoSortList(filterXXT());
+const pool = sorted.length ? sorted : thermoSortList(XXT());
+if (!pool.length) return;
+const lq = getLastWorkedQ();
+let startIdx = 0;
+if (lq) {
+const idx = pool.findIndex(x => x.id === lq.id);
+if (idx >= 0) startIdx = idx + 1;
+}
+let nextQ = null;
+for (let step = 0; step < pool.length; step++) {
+const cand = pool[(startIdx + step) % pool.length];
+if (!Core.isDone(cand.id)) { nextQ = cand; break; }
+}
+if (!nextQ) {
+Core.toast('🎉 当前列表所有题目都已标记掌握！');
+return;
+}
+scrollToQidInXxt(nextQ.id, '⏭ 已跳到下一道未做：' + nextQ.chGroup + ' ' + humanQId(nextQ.id));
+};
 
 const THERMO_FOLD_MAP = {"ykt_001":{"gid":"th0_task","title":"化工热力学根本任务、定义与研究方法","order":0},"ykt_011":{"gid":"th0_task","title":"化工热力学根本任务、定义与研究方法","order":0},"ykt_009":{"gid":"th0_task","title":"化工热力学根本任务、定义与研究方法","order":0},"ykt_010":{"gid":"th0_task","title":"化工热力学根本任务、定义与研究方法","order":0},"ykt_015":{"gid":"th0_task","title":"化工热力学根本任务、定义与研究方法","order":0},"ykt_002":{"gid":"th0_energy","title":"节能减排与制冷/共沸/LPG/超临界/精馏工程案例","order":1},"ykt_004":{"gid":"th0_energy","title":"节能减排与制冷/共沸/LPG/超临界/精馏工程案例","order":1},"ykt_005":{"gid":"th0_energy","title":"节能减排与制冷/共沸/LPG/超临界/精馏工程案例","order":1},"ykt_006":{"gid":"th0_energy","title":"节能减排与制冷/共沸/LPG/超临界/精馏工程案例","order":1},"ykt_008":{"gid":"th0_energy","title":"节能减排与制冷/共沸/LPG/超临界/精馏工程案例","order":1},"ykt_012":{"gid":"th0_energy","title":"节能减排与制冷/共沸/LPG/超临界/精馏工程案例","order":1},"ykt_003":{"gid":"th0_phase","title":"相平衡分配、氮麻醉与热力学可行性判据","order":2},"ykt_013":{"gid":"th0_phase","title":"相平衡分配、氮麻醉与热力学可行性判据","order":2},"ykt_007":{"gid":"th0_phase","title":"相平衡分配、氮麻醉与热力学可行性判据","order":2},"ykt_014":{"gid":"th0_phase","title":"相平衡分配、氮麻醉与热力学可行性判据","order":2},"ykt_047":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"ykt_036":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"ykt_045":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"ykt_016":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"ykt_017":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"ykt_031":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"ykt_033":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"ykt_035":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"ykt_046":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"ykt_039":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"ykt_040":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"ykt_020":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"ykt_021":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"ykt_022":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"ykt_023":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"ykt_034":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"ykt_041":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"ykt_042":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"ykt_043":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"ykt_024":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"ykt_025":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"ykt_026":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"ykt_027":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"ykt_030":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"ykt_032":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"ykt_044":{"gid":"th2_mix","title":"真实气体混合物 p-V-T 与混合规则","order":6},"ykt_028":{"gid":"th2_mix","title":"真实气体混合物 p-V-T 与混合规则","order":6},"ykt_029":{"gid":"th2_mix","title":"真实气体混合物 p-V-T 与混合规则","order":6},"ykt_037":{"gid":"th2_liq","title":"临界温度液化条件与超临界 CO₂ 萃取","order":7},"ykt_038":{"gid":"th2_liq","title":"临界温度液化条件与超临界 CO₂ 萃取","order":7},"ykt_018":{"gid":"th2_liq","title":"临界温度液化条件与超临界 CO₂ 萃取","order":7},"ykt_019":{"gid":"th2_liq","title":"临界温度液化条件与超临界 CO₂ 萃取","order":7},"ykt_092":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"ykt_083":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"ykt_084":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"ykt_063":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"ykt_064":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"ykt_065":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"ykt_066":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"ykt_067":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"ykt_091":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_087":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_070":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_071":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_072":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_073":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_074":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_075":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_076":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_077":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"ykt_089":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_079":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_080":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_081":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_051":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_052":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_053":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_054":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_055":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_056":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_057":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"ykt_090":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_082":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_085":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_086":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_058":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_059":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_060":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_061":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_062":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_068":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_069":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"ykt_088":{"gid":"th3_state","title":"状态函数全微分、循环关系与液态恒容升压","order":12},"ykt_078":{"gid":"th3_state","title":"状态函数全微分、循环关系与液态恒容升压","order":12},"ykt_048":{"gid":"th3_state","title":"状态函数全微分、循环关系与液态恒容升压","order":12},"ykt_049":{"gid":"th3_state","title":"状态函数全微分、循环关系与液态恒容升压","order":12},"ykt_050":{"gid":"th3_state","title":"状态函数全微分、循环关系与液态恒容升压","order":12},"ykt_124":{"gid":"th4_gd","title":"Gibbs-Duhem 方程与偏摩尔性质积分应用","order":13},"ykt_117":{"gid":"th4_gd","title":"Gibbs-Duhem 方程与偏摩尔性质积分应用","order":13},"ykt_098":{"gid":"th4_gd","title":"Gibbs-Duhem 方程与偏摩尔性质积分应用","order":13},"ykt_123":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"ykt_115":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"ykt_118":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"ykt_096":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"ykt_097":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"ykt_100":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"ykt_101":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"ykt_127":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"ykt_121":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"ykt_122":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"ykt_109":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"ykt_110":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"ykt_111":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"ykt_112":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"ykt_125":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"ykt_126":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"ykt_119":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"ykt_102":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"ykt_103":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"ykt_104":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"ykt_105":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"ykt_120":{"gid":"th4_ideal","title":"理想溶液特征与 Lewis-Randall 规则","order":17},"ykt_106":{"gid":"th4_ideal","title":"理想溶液特征与 Lewis-Randall 规则","order":17},"ykt_107":{"gid":"th4_ideal","title":"理想溶液特征与 Lewis-Randall 规则","order":17},"ykt_108":{"gid":"th4_ideal","title":"理想溶液特征与 Lewis-Randall 规则","order":17},"ykt_114":{"gid":"th4_chem","title":"广度/强度性质与化学位定义","order":18},"ykt_116":{"gid":"th4_chem","title":"广度/强度性质与化学位定义","order":18},"ykt_113":{"gid":"th4_chem","title":"广度/强度性质与化学位定义","order":18},"ykt_093":{"gid":"th4_chem","title":"广度/强度性质与化学位定义","order":18},"ykt_094":{"gid":"th4_chem","title":"广度/强度性质与化学位定义","order":18},"ykt_095":{"gid":"th4_chem","title":"广度/强度性质与化学位定义","order":18},"ykt_099":{"gid":"th4_chem","title":"广度/强度性质与化学位定义","order":18},"ykt_158":{"gid":"th5_phase","title":"相律 F = C − Φ + 2 与自由度计算（简答与计算完全同源）","order":19},"ykt_149":{"gid":"th5_phase","title":"相律 F = C − Φ + 2 与自由度计算（简答与计算完全同源）","order":19},"ykt_129":{"gid":"th5_phase","title":"相律 F = C − Φ + 2 与自由度计算（简答与计算完全同源）","order":19},"ykt_130":{"gid":"th5_phase","title":"相律 F = C − Φ + 2 与自由度计算（简答与计算完全同源）","order":19},"ykt_159":{"gid":"th5_raoult","title":"泡点/露点/恒沸点与理想 Raoult 定律计算","order":20},"ykt_152":{"gid":"th5_raoult","title":"泡点/露点/恒沸点与理想 Raoult 定律计算","order":20},"ykt_132":{"gid":"th5_raoult","title":"泡点/露点/恒沸点与理想 Raoult 定律计算","order":20},"ykt_133":{"gid":"th5_raoult","title":"泡点/露点/恒沸点与理想 Raoult 定律计算","order":20},"ykt_134":{"gid":"th5_raoult","title":"泡点/露点/恒沸点与理想 Raoult 定律计算","order":20},"ykt_160":{"gid":"th5_flash","title":"烃类 K 值法、进料状态判据与三元闪蒸计算","order":21},"ykt_153":{"gid":"th5_flash","title":"烃类 K 值法、进料状态判据与三元闪蒸计算","order":21},"ykt_138":{"gid":"th5_flash","title":"烃类 K 值法、进料状态判据与三元闪蒸计算","order":21},"ykt_139":{"gid":"th5_flash","title":"烃类 K 值法、进料状态判据与三元闪蒸计算","order":21},"ykt_140":{"gid":"th5_flash","title":"烃类 K 值法、进料状态判据与三元闪蒸计算","order":21},"ykt_161":{"gid":"th5_cons","title":"汽液平衡热力学一致性检验（GD 面积/点检验）","order":22},"ykt_154":{"gid":"th5_cons","title":"汽液平衡热力学一致性检验（GD 面积/点检验）","order":22},"ykt_141":{"gid":"th5_cons","title":"汽液平衡热力学一致性检验（GD 面积/点检验）","order":22},"ykt_142":{"gid":"th5_cons","title":"汽液平衡热力学一致性检验（GD 面积/点检验）","order":22},"ykt_143":{"gid":"th5_cons","title":"汽液平衡热力学一致性检验（GD 面积/点检验）","order":22},"ykt_148":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"ykt_150":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"ykt_128":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"ykt_131":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"ykt_135":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"ykt_136":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"ykt_162":{"gid":"th5_lle","title":"液液平衡（LLE）分层判据与对称 Margules 计算","order":24},"ykt_156":{"gid":"th5_lle","title":"液液平衡（LLE）分层判据与对称 Margules 计算","order":24},"ykt_144":{"gid":"th5_lle","title":"液液平衡（LLE）分层判据与对称 Margules 计算","order":24},"ykt_145":{"gid":"th5_lle","title":"液液平衡（LLE）分层判据与对称 Margules 计算","order":24},"ykt_151":{"gid":"th5_ext","title":"高压逆向凝聚、Aspen 物性方法与固液平衡 SLE","order":25},"ykt_137":{"gid":"th5_ext","title":"高压逆向凝聚、Aspen 物性方法与固液平衡 SLE","order":25},"ykt_155":{"gid":"th5_ext","title":"高压逆向凝聚、Aspen 物性方法与固液平衡 SLE","order":25},"ykt_146":{"gid":"th5_ext","title":"高压逆向凝聚、Aspen 物性方法与固液平衡 SLE","order":25},"ykt_147":{"gid":"th5_ext","title":"高压逆向凝聚、Aspen 物性方法与固液平衡 SLE","order":25},"ykt_157":{"gid":"th5_ext","title":"高压逆向凝聚、Aspen 物性方法与固液平衡 SLE","order":25},"ykt_194":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_197":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_187":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_188":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_189":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_171":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_172":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_173":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_174":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_175":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_176":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"ykt_196":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"ykt_185":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"ykt_186":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"ykt_168":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"ykt_169":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"ykt_170":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"ykt_177":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"ykt_193":{"gid":"th6_first","title":"稳流热力学第一定律、功热符号与设备简化","order":28},"ykt_184":{"gid":"th6_first","title":"稳流热力学第一定律、功热符号与设备简化","order":28},"ykt_164":{"gid":"th6_first","title":"稳流热力学第一定律、功热符号与设备简化","order":28},"ykt_165":{"gid":"th6_first","title":"稳流热力学第一定律、功热符号与设备简化","order":28},"ykt_166":{"gid":"th6_first","title":"稳流热力学第一定律、功热符号与设备简化","order":28},"ykt_167":{"gid":"th6_first","title":"稳流热力学第一定律、功热符号与设备简化","order":28},"ykt_195":{"gid":"th6_exergy","title":"有效能（Exergy）、基准态与余热能级评估","order":29},"ykt_190":{"gid":"th6_exergy","title":"有效能（Exergy）、基准态与余热能级评估","order":29},"ykt_191":{"gid":"th6_exergy","title":"有效能（Exergy）、基准态与余热能级评估","order":29},"ykt_178":{"gid":"th6_exergy","title":"有效能（Exergy）、基准态与余热能级评估","order":29},"ykt_179":{"gid":"th6_exergy","title":"有效能（Exergy）、基准态与余热能级评估","order":29},"ykt_180":{"gid":"th6_exergy","title":"有效能（Exergy）、基准态与余热能级评估","order":29},"ykt_183":{"gid":"th6_prin","title":"能量品位、三种能量分析法对比与合理用能总原则","order":30},"ykt_192":{"gid":"th6_prin","title":"能量品位、三种能量分析法对比与合理用能总原则","order":30},"ykt_163":{"gid":"th6_prin","title":"能量品位、三种能量分析法对比与合理用能总原则","order":30},"ykt_181":{"gid":"th6_prin","title":"能量品位、三种能量分析法对比与合理用能总原则","order":30},"ykt_182":{"gid":"th6_prin","title":"能量品位、三种能量分析法对比与合理用能总原则","order":30},"ykt_230":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"ykt_223":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"ykt_224":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"ykt_206":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"ykt_207":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"ykt_208":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"ykt_209":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"ykt_210":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"ykt_229":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"ykt_220":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"ykt_221":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"ykt_222":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"ykt_202":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"ykt_203":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"ykt_204":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"ykt_205":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"ykt_216":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"ykt_228":{"gid":"th7_comp","title":"气体等温/绝热/多变压缩功耗与终温比较","order":33},"ykt_219":{"gid":"th7_comp","title":"气体等温/绝热/多变压缩功耗与终温比较","order":33},"ykt_199":{"gid":"th7_comp","title":"气体等温/绝热/多变压缩功耗与终温比较","order":33},"ykt_200":{"gid":"th7_comp","title":"气体等温/绝热/多变压缩功耗与终温比较","order":33},"ykt_201":{"gid":"th7_comp","title":"气体等温/绝热/多变压缩功耗与终温比较","order":33},"ykt_232":{"gid":"th7_ref","title":"蒸汽压缩制冷循环、逆卡诺 εC 与制冷剂选择","order":34},"ykt_226":{"gid":"th7_ref","title":"蒸汽压缩制冷循环、逆卡诺 εC 与制冷剂选择","order":34},"ykt_225":{"gid":"th7_ref","title":"蒸汽压缩制冷循环、逆卡诺 εC 与制冷剂选择","order":34},"ykt_211":{"gid":"th7_ref","title":"蒸汽压缩制冷循环、逆卡诺 εC 与制冷剂选择","order":34},"ykt_212":{"gid":"th7_ref","title":"蒸汽压缩制冷循环、逆卡诺 εC 与制冷剂选择","order":34},"ykt_213":{"gid":"th7_ref","title":"蒸汽压缩制冷循环、逆卡诺 εC 与制冷剂选择","order":34},"ykt_214":{"gid":"th7_ref","title":"蒸汽压缩制冷循环、逆卡诺 εC 与制冷剂选择","order":34},"ykt_231":{"gid":"th7_hp","title":"热泵供热系数、热管与循环本质","order":35},"ykt_227":{"gid":"th7_hp","title":"热泵供热系数、热管与循环本质","order":35},"ykt_215":{"gid":"th7_hp","title":"热泵供热系数、热管与循环本质","order":35},"ykt_217":{"gid":"th7_hp","title":"热泵供热系数、热管与循环本质","order":35},"ykt_218":{"gid":"th7_hp","title":"热泵供热系数、热管与循环本质","order":35},"ykt_198":{"gid":"th7_hp","title":"热泵供热系数、热管与循环本质","order":35},"b1_f01":{"gid":"th0_task","title":"化工热力学根本任务、定义与研究方法","order":0},"b1_f02":{"gid":"th0_task","title":"化工热力学根本任务、定义与研究方法","order":0},"b1_f03":{"gid":"th0_task","title":"化工热力学根本任务、定义与研究方法","order":0},"b1_f04":{"gid":"th0_task","title":"化工热力学根本任务、定义与研究方法","order":0},"b1_f05":{"gid":"th0_task","title":"化工热力学根本任务、定义与研究方法","order":0},"b1_f06":{"gid":"th0_task","title":"化工热力学根本任务、定义与研究方法","order":0},"b1_f07":{"gid":"th2_liq","title":"临界温度液化条件与超临界 CO₂ 萃取","order":7},"b1_f08":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"b1_f09":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"b1_f10":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"b1_f11":{"gid":"th2_liq","title":"临界温度液化条件与超临界 CO₂ 萃取","order":7},"b1_f12":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"b1_f13":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"b1_f14":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"b1_f15":{"gid":"th2_mix","title":"真实气体混合物 p-V-T 与混合规则","order":6},"b1_f16":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"b1_f17":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"b1_f18":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"b1_f19":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"b1_f21":{"gid":"th5_raoult","title":"泡点/露点/恒沸点与理想 Raoult 定律计算","order":20},"b1_f22":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"b1_f23":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"b1_f24":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"b1_f25":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"b1_f26":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"b1_f28":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"b1_f29":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"b1_f30":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"b1_f31":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"b1_f32":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"b1_f33":{"gid":"th4_ideal","title":"理想溶液特征与 Lewis-Randall 规则","order":17},"b1_f34":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"b1_f35":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"b1_f36":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"b1_f37":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"b1_f38":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"b1_f39":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"b1_f40":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"b1_f41":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"b1_f42":{"gid":"th3_res","title":"剩余性质定义与普维法求 Hᴿ、Sᴿ（核心计算母题）","order":8},"b1_f43":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"b1_f44":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"b1_f46":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"b1_f47":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"b1_f48":{"gid":"th5_cons","title":"汽液平衡热力学一致性检验（GD 面积/点检验）","order":22},"b1_f49":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"b1_f51":{"gid":"th5_cons","title":"汽液平衡热力学一致性检验（GD 面积/点检验）","order":22},"b1_f52":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"b1_f53":{"gid":"th5_raoult","title":"泡点/露点/恒沸点与理想 Raoult 定律计算","order":20},"b1_f54":{"gid":"th5_raoult","title":"泡点/露点/恒沸点与理想 Raoult 定律计算","order":20},"b1_f55":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"b1_f56":{"gid":"th6_first","title":"稳流热力学第一定律、功热符号与设备简化","order":28},"b1_f57":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"b1_f58":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"b1_f59":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"b1_f60":{"gid":"th6_exergy","title":"有效能（Exergy）、基准态与余热能级评估","order":29},"b1_f61":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"b1_f62":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"b1_f63":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"b1_f64":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"b1_f65":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"b1_f66":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"b1_f67":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"b1_f68":{"gid":"th6_exergy","title":"有效能（Exergy）、基准态与余热能级评估","order":29},"b1_f69":{"gid":"th6_first","title":"稳流热力学第一定律、功热符号与设备简化","order":28},"b1_f70":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"b1_f71":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"b1_f72":{"gid":"th6_exergy","title":"有效能（Exergy）、基准态与余热能级评估","order":29},"b1_f73":{"gid":"th6_first","title":"稳流热力学第一定律、功热符号与设备简化","order":28},"b1_f74":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"b1_s01":{"gid":"th0_task","title":"化工热力学根本任务、定义与研究方法","order":0},"b1_s02":{"gid":"th2_liq","title":"临界温度液化条件与超临界 CO₂ 萃取","order":7},"b1_s03":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"b1_s04":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"b1_s05":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"b1_s06":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"b1_s07":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"b1_s08":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"b1_s09":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"b1_s10":{"gid":"th2_liq","title":"临界温度液化条件与超临界 CO₂ 萃取","order":7},"b1_s11":{"gid":"th2_pv","title":"纯物质 p-V / p-T 相图、临界点与刚性容器加热（作图核心）","order":3},"b1_s12":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"b1_s13":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"b1_s14":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"b1_s15":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"b1_s16":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"b1_s17":{"gid":"th2_liq","title":"临界温度液化条件与超临界 CO₂ 萃取","order":7},"b1_s18":{"gid":"th2_eos","title":"立方型状态方程（vdW/RK/SRK/PR）求压与三实根判别","order":4},"b1_s19":{"gid":"th2_csp","title":"三参数对应态原理、普维法/普压法与 Rackett 液相体积","order":5},"b1_s20":{"gid":"th3_maxwell","title":"四大微分方程、Maxwell 关系式与内压方程推导","order":10},"b1_s21":{"gid":"th4_ideal","title":"理想溶液特征与 Lewis-Randall 规则","order":17},"b1_s22":{"gid":"th5_cons","title":"汽液平衡热力学一致性检验（GD 面积/点检验）","order":22},"b1_s23":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"b1_s24":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"b1_s25":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"b1_s26":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"b1_s27":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"b1_s28":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"b1_s29":{"gid":"th4_ideal","title":"理想溶液特征与 Lewis-Randall 规则","order":17},"b1_s30":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"b1_s31":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"b1_s32":{"gid":"th4_fug","title":"逸度、逸度系数（RK 方程 / 混合物逸度 / Poynting 因子）","order":16},"b1_s33":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"b1_s34":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"b1_s35":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"b1_s36":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"b1_s37":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"b1_s38":{"gid":"th4_pm","title":"偏摩尔性质、加和定理与混合体积变化计算","order":14},"b1_s40":{"gid":"th3_hs","title":"真实/理想气体焓熵普遍关系、Cpig 积分与参比态","order":11},"b1_s41":{"gid":"th4_ideal","title":"理想溶液特征与 Lewis-Randall 规则","order":17},"b1_s43":{"gid":"th5_raoult","title":"泡点/露点/恒沸点与理想 Raoult 定律计算","order":20},"b1_s44":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"b1_s45":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"b1_s46":{"gid":"th4_act","title":"活度/活度系数、超额性质、Margules 共沸与 Wilson 模型","order":15},"b1_s47":{"gid":"th5_cons","title":"汽液平衡热力学一致性检验（GD 面积/点检验）","order":22},"b1_s48":{"gid":"th5_vle","title":"相平衡判据与 VLE 两种计算方法（EOS 法 vs γ-φ 法）","order":23},"b1_s49":{"gid":"th5_raoult","title":"泡点/露点/恒沸点与理想 Raoult 定律计算","order":20},"b1_s50":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"b1_s51":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"b1_s52":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"b1_s53":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"b1_s54":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"b1_s56":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"b1_s57":{"gid":"th6_exergy","title":"有效能（Exergy）、基准态与余热能级评估","order":29},"b1_s58":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"b1_s59":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"b1_s60":{"gid":"th6_first","title":"稳流热力学第一定律、功热符号与设备简化","order":28},"b1_s61":{"gid":"th6_wid","title":"理想功 Wid、损失功 WL、热力学效率 ηa（透平/换热器/流动）","order":26},"b1_s62":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"b1_s63":{"gid":"th6_exergy","title":"有效能（Exergy）、基准态与余热能级评估","order":29},"b1_s64":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"b1_s65":{"gid":"th7_ref","title":"蒸汽压缩制冷循环、逆卡诺 εC 与制冷剂选择","order":34},"b1_s66":{"gid":"th7_comp","title":"气体等温/绝热/多变压缩功耗与终温比较","order":33},"b1_s67":{"gid":"th6_first","title":"稳流热力学第一定律、功热符号与设备简化","order":28},"b1_s68":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"b1_s69":{"gid":"th6_sgen","title":"热力学第二定律、熵平衡与绝热混合熵产生","order":27},"b1_s70":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"b1_s71":{"gid":"th7_ref","title":"蒸汽压缩制冷循环、逆卡诺 εC 与制冷剂选择","order":34},"b1_s72":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"b1_s73":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"b1_d01":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31},"b1_d02":{"gid":"th7_comp","title":"气体等温/绝热/多变压缩功耗与终温比较","order":33},"b1_d03":{"gid":"th3_wet","title":"饱和蒸气压、蒸发焓熵与湿蒸汽干度计算","order":9},"b1_d05":{"gid":"th3_tv_water","title":"0.1 MPa 水加热状态变化 T-V 图 5 状态点（15页习题集新增）","order":12.5},"b1_d06":{"gid":"th6_cycle_tbl","title":"封闭系统四步热力学循环 ΔU/Q/W 能量衡算填表（15页习题集新增）","order":30.5},"b1_d07":{"gid":"th7_exp","title":"节流膨胀 vs 绝热作外功膨胀与 Linde/Claude 液化","order":32},"b1_d08":{"gid":"th7_ref","title":"蒸汽压缩制冷循环、逆卡诺 εC 与制冷剂选择","order":34},"b1_d09":{"gid":"th7_ref","title":"蒸汽压缩制冷循环、逆卡诺 εC 与制冷剂选择","order":34},"b1_d10":{"gid":"th7_rankine","title":"蒸汽动力朗肯循环、等熵效率与再热/回热提高效率","order":31}};
 const THERMO_OPEN_FOLDS = {};
