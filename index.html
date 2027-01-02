@@ -16642,8 +16642,8 @@ var TH_DEEP_GUIDES = {
     ]
   }
 };
-TH_DEEP_GUIDES['mother:hw2_2'] = TH_DEEP_GUIDES['xxt:ykt_047'];
-TH_DEEP_GUIDES['mother:tb7_4'] = TH_DEEP_GUIDES['xxt:ykt_230'];
+delete TH_DEEP_GUIDES['mother:hw_self2'];
+delete TH_DEEP_GUIDES['mother:tb6_10'];
 
 /* ==========================================================================
    化工热力学 v11 · 全景精讲渲染引擎（FullGuide Overlay + Lightbox + Hybrid Builder）
@@ -16749,7 +16749,13 @@ TH_DEEP_GUIDES['mother:tb7_4'] = TH_DEEP_GUIDES['xxt:ykt_230'];
       'b1_d02': { fn: function () { return TH_GUIDE_SVGS.processSVG('compress_pv'); }, cap: '等温、多变、绝热三种压缩过程 p-V 对比与耗功排序' },
       'b1_d07': { fn: function () { return TH_GUIDE_SVGS.throttleVsIsenSVG(); }, cap: '节流膨胀（等焓 1→2）与等熵膨胀（1→2\'）在 T-S 图上的对比' },
       'b1_d08': { fn: function () { return TH_GUIDE_SVGS.refrigExpanderSVG(); }, cap: '实际蒸汽压缩制冷循环 T-S 图与膨胀机回收功阴影面积 T₀(s₄−s₄\')' },
-      'b1_d09': { fn: function () { return TH_GUIDE_SVGS.carnotRefrigSVG(); }, cap: '逆向 Carnot 制冷循环 T-S 矩形图（1→2 等熵压缩，2→3 等温冷凝放热）' }
+      'b1_d09': { fn: function () { return TH_GUIDE_SVGS.carnotRefrigSVG(); }, cap: '逆向 Carnot 制冷循环 T-S 矩形图（1→2 等熵压缩，2→3 等温冷凝放热）' },
+      'b1_s71': { fn: function () { return TH_GUIDE_SVGS.refrigStepSVG(4); }, cap: '蒸汽压缩制冷循环 T-S 原理图（蒸发器低温吸热制冷、冷凝器高温放热）' },
+      // Mother cards with exact tailored schematics (keeping their own full MOTHER_ITEMS steps!)
+      'hw2_2': { fn: function () { return TH_GUIDE_SVGS.pvRegionsSVG(); }, cap: '纯物质 p-V 图 1 点（临界点 C）、2 线（饱和液/汽线）与 4 大相区（含超临界区）' },
+      'hw_self2': { fn: function () { return TH_GUIDE_SVGS.rectPathStepSVG(4); }, cap: '真实气体性质变化 ΔH、ΔS 的矩形假想途径（经理想气体态）' },
+      'tb7_4': { fn: function () { return TH_GUIDE_SVGS.rankineStepSVG(4); }, cap: '朗肯蒸汽动力循环 T-S 图（理想等熵 1→2s vs 实际不可逆 1→2\'）' },
+      'tb6_10': { fn: function () { return TH_GUIDE_SVGS.processSVG('turbine_ex'); }, cap: '有散热蒸汽透平稳流控制体、散热负号规定与 W_s / W_id / W_L 互验框图' }
     };
     if (qid && EXACT_MAP[qid]) return { mode: 'svg', fn: EXACT_MAP[qid].fn, cap: EXACT_MAP[qid].cap };
 
@@ -16774,6 +16780,7 @@ TH_DEEP_GUIDES['mother:tb7_4'] = TH_DEEP_GUIDES['xxt:ykt_230'];
       return null;
     }
     if (ch === 5) {
+      if (/液液平衡|LLE/.test(stem)) return null;
       if (/Raoult|拉乌尔|Margules|泡点|露点|共沸|恒沸|p-x-y|正偏差|苯-甲苯|二元理想混合物|乙腈/.test(stem)) {
         return { mode: 'svg', fn: function () { return TH_GUIDE_SVGS.processSVG('vle_pxy'); }, cap: '理想 Raoult 直线与 Margules 非理想正偏差 p-x-y 相图对比' };
       }
@@ -16788,8 +16795,8 @@ TH_DEEP_GUIDES['mother:tb7_4'] = TH_DEEP_GUIDES['xxt:ykt_230'];
       if (/朗肯|Rankine|蒸汽动力/.test(stem)) return { mode: 'svg', fn: function () { return TH_GUIDE_SVGS.rankineGenericSVG(); }, cap: '理想朗肯（Rankine）蒸汽动力循环 T-S 原理图' };
       if (/蒸汽压缩制冷|单级蒸汽压缩/.test(stem)) return { mode: 'svg', fn: function () { return TH_GUIDE_SVGS.refrigStepSVG(4); }, cap: '单级蒸汽压缩制冷循环 T-S 原理图' };
       if (/逆向?卡诺|Carnot|热泵/.test(stem)) return { mode: 'svg', fn: function () { return TH_GUIDE_SVGS.carnotRefrigSVG(); }, cap: '逆向卡诺制冷 / 热泵循环 T-S 矩形图与效能系数对照' };
-      if (/节流膨胀|林德|Linde|克劳德|Claude|焦耳-汤姆逊|绝热作外功膨胀|等熵膨胀/.test(stem)) return { mode: 'svg', fn: function () { return TH_GUIDE_SVGS.throttleVsIsenSVG(); }, cap: '节流膨胀（等焓）与绝热等熵膨胀 T-S 降温对比图' };
-      if (/气体.*压缩|压缩空气|多变压缩|等温压缩|压气机/.test(stem)) return { mode: 'svg', fn: function () { return TH_GUIDE_SVGS.processSVG('compress_pv'); }, cap: '气体等温 / 多变 / 绝热压缩 p-V 耗功面积对比图' };
+      if (/节流膨胀|节流阀|林德|Linde|克劳德|Claude|焦耳-汤姆逊|绝热作外功膨胀|等熵膨胀/.test(stem)) return { mode: 'svg', fn: function () { return TH_GUIDE_SVGS.throttleVsIsenSVG(); }, cap: '节流膨胀（等焓）与绝热等熵膨胀 T-S 降温对比图' };
+      if (/气体.*压缩|压缩空气|多变压缩|等温压缩|压气机|三种压缩|压缩到/.test(stem)) return { mode: 'svg', fn: function () { return TH_GUIDE_SVGS.processSVG('compress_pv'); }, cap: '气体等温 / 多变 / 绝热压缩 p-V 耗功面积对比图' };
       return null;
     }
     return null;
