@@ -213,6 +213,36 @@ body.fg-lock{overflow:hidden!important}
 [data-theme="dark"] .fg-ans{background:#0d291e;color:#86efac;border-color:#166534}
 [data-theme="dark"] .fg-bu-sum:hover{background:#18283b}
 </style>
+<style id="v12-thermo-calm-style">
+/* Calm editorial reading layout — aligned with Fenli suite */
+.calm-home{max-width:1080px;margin:0 auto}
+.calm-bank{max-width:1020px;margin:0 auto}
+.calm-ol{max-width:960px;margin:0 auto}
+.calm-home > .card,.calm-bank > .card,.calm-ol > .card{padding:20px 24px;margin-bottom:18px;border-radius:12px}
+.calm-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px solid var(--border)}
+.calm-toolbar .chip{padding:4px 10px;font-size:12.5px}
+.calm-toolbar .input{padding:5px 10px;font-size:12.5px;min-height:30px}
+.calm-fold{margin-top:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-subtle);overflow:hidden}
+.calm-home > .calm-fold{margin:0 0 16px;background:var(--surface);border-radius:12px;box-shadow:var(--shadow-sm)}
+.calm-fold > summary{cursor:pointer;list-style:none;padding:10px 14px;font-size:13px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.calm-home > .calm-fold > summary{padding:14px 20px;font-size:0.98rem;color:var(--ink)}
+.calm-fold > summary::-webkit-details-marker{display:none}
+.calm-fold > summary:hover{color:var(--ink)}
+.calm-fold-body{padding:10px 14px 14px;border-top:1px solid var(--border)}
+.calm-home > .calm-fold > .calm-fold-body{padding:14px 20px 20px}
+.calm-bank .q-card{padding:20px 24px;margin-bottom:16px;border-radius:12px}
+.calm-ol .outline-card{padding:20px 24px !important;margin-bottom:16px !important;border-radius:12px}
+.calm-ol .outline-card .quote-orig{border:none !important;border-left:3px solid var(--heat) !important;border-radius:0 6px 6px 0 !important;padding:8px 13px !important;background:color-mix(in srgb,var(--heat-soft) 55%,transparent) !important}
+.calm-ol .outline-card .klink-bar{margin-top:10px;padding-top:9px;opacity:.92}
+.calm-ol.is-compact .outline-card{padding:14px 18px !important;margin-bottom:10px !important}
+.calm-ol.is-compact .outline-card .klink-bar,
+.calm-ol.is-compact .outline-card details.fold,
+.calm-ol.is-compact .outline-card .ol-actions-row,
+.calm-ol.is-compact .outline-card .ol-formula-box{display:none !important}
+@media (max-width:720px){
+  .calm-home > .card,.calm-bank > .card,.calm-ol > .card,.calm-ol .outline-card,.calm-bank .q-card{padding:14px 15px !important}
+}
+</style>
 </head>
 <body>
 
@@ -265,7 +295,7 @@ return rawLines.join('\n').replace(/\n{3,}/g, '\n\n');
         <div class="suite-menu" id="suiteMenu" role="menu">
           <div class="suite-head">四科期末工作台一键互切</div>
           <a href="https://dook683a.github.io/huagong-relixue-orzw70/" class="cur"><span>🔥 化工热力学</span><em>当前</em></a>
-          <a href="https://dook683a.github.io/huagong-fenli-2notfv/"><span>⚗️ 化工分离过程</span><em>24+52+24</em></a>
+          <a href="https://dook683a.github.io/huagong-fenli-2notfv/"><span>⚗️ 化工分离过程</span><em>唯一大纲5合1</em></a>
           <a href="https://dook683a.github.io/shiyou-lianzhi-wdlb5e/"><span>🛢️ 石油炼制工程</span><em>蒸馏50分</em></a>
           <a href="https://dook683a.github.io/huagong-yuanli-fpokn2/"><span>🏗️ 化工原理（下）</span><em>塔图式联动</em></a>
         </div>
@@ -11199,45 +11229,50 @@ const shortcuts = [
 ['#/wrong', '❌ 错题本与进度备份', '自动归集错题与收藏夹，支持一键组错题卷及本地 JSON 备份导出/恢复', 'var(--vapor)', '查看错题与备份 →'],
 ['#/tools', '🧰 物性查询与原图资料库', 'IFC-67 水蒸气表、氨饱和表、Pitzer 维里、立方 EOS、Ch6 符号双口径验算与附录原图', 'var(--accent)', '打开物性工具箱 →']
 ];
-const html = `
+const html = `<div class="calm-home">
       <div class="card" style="border-top:3.5px solid var(--accent)">
         <div class="row space-between" style="flex-wrap:wrap;gap:12px;align-items:flex-start">
           <div>
             <h1 style="margin:0 0 4px">化工热力学期末复习总控台</h1>
-            <div class="muted small">黄伟莉老师课程 · 朱自强教材体系 · 闭卷 120 分钟 · ${XXT().length} 题重点池（含 15页习题集补充） ＋ 26 核心母题 ＋ 59 大纲红字 ＋ Ch2–Ch7 交互实验台</div>
+            <div class="muted small">黄伟莉课程 · 闭卷 120 min（仅发大纲 P66 两条剩余焓/熵积分式）· ${XXT().length} 题重点池 ＋ 26 核心母题 ＋ 59 红字大纲</div>
           </div>
           <div class="row" style="gap:8px;flex-wrap:wrap">
-            <a href="#/labs" class="btn btn-primary">🔬 进入机理实验台</a>
-            ${cbBtnHtml('', '🔒 关闭闭卷模式', '🔓 开启闭卷模式（公式全遮）')}
-            <a href="#/mothers" class="btn btn-eq">⭐ 刷核心母题</a>
+            <a href="#/labs" class="btn btn-primary">🔬 进入实验台</a>
+            ${cbBtnHtml('', '🔒 关闭闭卷模式', '🔓 闭卷模式')}
+            <a href="#/outline" class="btn btn-eq">🚩 红字大纲</a>
           </div>
         </div>
 
-        <div class="grid-3" style="margin-top:14px">
-          <div class="callout callout-eq" style="margin:0">
-            <div class="callout-title">📜 闭卷公式政策（唯一给定）</div>
-            <div class="small" style="line-height:1.68">考卷<b>仅发放</b>大纲 P66 两条剩余焓、剩余熵积分通式：
-              <div style="margin:6px 0">${Core.F('H^{R} = \\int_{0}^{p} \\left[ V - T \\left(\\frac{\\partial V}{\\partial T}\\right)_{p} \\right] dp', true)}</div>
-              <div style="margin:6px 0">${Core.F('S^{R} = \\int_{0}^{p} \\left[ \\frac{R}{p} - \\left(\\frac{\\partial V}{\\partial T}\\right)_{p} \\right] dp', true)}</div>
-              <div class="tiny muted">${rich('其余公式（维里化简、四大微分式、Maxwell、偏摩尔加和、Gibbs-Duhem、$W_{\\text{id}}$ 与 $W_L$ 等）均不发放，须独立默写或现场推导。')}</div>
+        <details class="calm-fold">
+          <summary><span>📜 展开：闭卷公式政策（P66 唯一给定两式）、参考题型结构与复习闭环</span><span class="tiny muted">展开 / 收起 ▾</span></summary>
+          <div class="calm-fold-body">
+            <div class="grid-3">
+              <div class="callout callout-eq" style="margin:0">
+                <div class="callout-title">📜 闭卷公式政策（唯一给定）</div>
+                <div class="small" style="line-height:1.68">考卷<b>仅发放</b>大纲 P66 两条剩余焓、剩余熵积分通式：
+                  <div style="margin:6px 0">${Core.F('H^{R} = \\int_{0}^{p} \\left[ V - T \\left(\\frac{\\partial V}{\\partial T}\\right)_{p} \\right] dp', true)}</div>
+                  <div style="margin:6px 0">${Core.F('S^{R} = \\int_{0}^{p} \\left[ \\frac{R}{p} - \\left(\\frac{\\partial V}{\\partial T}\\right)_{p} \\right] dp', true)}</div>
+                  <div class="tiny muted">${rich('其余公式（维里化简、四大微分式、Maxwell、偏摩尔加和、Gibbs-Duhem、$W_{\\text{id}}$ 与 $W_L$ 等）均不发放，须独立默写或现场推导。')}</div>
+                </div>
+              </div>
+              <div class="callout" style="margin:0">
+                <div class="callout-title">📋 参考题型结构</div>
+                <div class="small" style="line-height:1.8">
+                  填空 <b>20</b>（10×2）＋ 单选 <b>20</b>（10×2）＋ 作图 <b>10</b> ＋ 简答 <b>20</b>（4×5）＋ 计算 <b>30</b>（3×10）＝ <b>100 分</b>。
+                  <div class="tiny muted" style="margin-top:6px">说明：参考题型结构源自学生整理资料，未经课堂正式确认；模拟考试默认按此结构组卷并全程标明。</div>
+                </div>
+              </div>
+              <div class="callout callout-warn" style="margin:0">
+                <div class="callout-title">🎯 复习主线闭环</div>
+                <ol class="small" style="margin:4px 0 0;padding-left:18px;line-height:1.78">
+                  <li><b>看图建直觉</b>：用 Ch2–Ch7 机理实验台打通“设备/相图 ↔ 公式 ↔ 数值计算”。</li>
+                  <li><b>抓母题提分</b>：精读 26 张作业与课本星标母题（含例 6-9/6-10、例 5-3、例 7-4），刷通重点题与改数变式。</li>
+                  <li><b>闭卷过红字</b>：逐条自测 59 条大纲红字“掌握”与 43 张非发放公式卡。</li>
+                </ol>
+              </div>
             </div>
           </div>
-          <div class="callout" style="margin:0">
-            <div class="callout-title">📋 参考题型结构</div>
-            <div class="small" style="line-height:1.8">
-              填空 <b>20</b>（10×2）＋ 单选 <b>20</b>（10×2）＋ 作图 <b>10</b> ＋ 简答 <b>20</b>（4×5）＋ 计算 <b>30</b>（3×10）＝ <b>100 分</b>。
-              <div class="tiny muted" style="margin-top:6px">说明：参考题型结构源自学生整理资料，未经课堂正式确认；模拟考试默认按此结构组卷并全程标明。</div>
-            </div>
-          </div>
-          <div class="callout callout-warn" style="margin:0">
-            <div class="callout-title">🎯 复习主线闭环</div>
-            <ol class="small" style="margin:4px 0 0;padding-left:18px;line-height:1.78">
-              <li><b>看图建直觉</b>：用 Ch2–Ch7 机理实验台打通“设备/相图 ↔ 公式 ↔ 数值计算”。</li>
-              <li><b>抓母题提分</b>：精读 26 张作业与课本星标母题（含例 6-9/6-10、例 5-3、例 7-4），刷通 232 重点题与改数变式。</li>
-              <li><b>闭卷过红字</b>：逐条自测 59 条大纲红字“掌握”与 43 张非发放公式卡。</li>
-            </ol>
-          </div>
-        </div>
+        </details>
       </div>
 
       <div class="card">
@@ -11256,22 +11291,7 @@ const html = `
       </div>
 
       <div class="card">
-        <div class="card-h">
-          <div>
-            <h2>🧩 Ch2–Ch7 跨章逻辑同构总表</h2>
-            <div class="small muted">全书核心套路一表贯通（基准态 → 偏离校正 → 图形表征 → 工程计算），点击任意一行直接载入对应章节机理实验台</div>
-          </div>
-          <a href="#/labs" class="btn btn-sm btn-primary">打开全部实验台 →</a>
-        </div>
-        ${isoTableHtml}
-      </div>
-
-      <div class="card" id="homePlaybookCard">
-        ${renderHomePlaybookInner()}
-      </div>
-
-      <div class="card">
-        <div class="card-h"><h2>🧭 九大核心模块快捷入口</h2><span class="small muted">工程蓝图高对比卡片，浅色/深色模式清晰易读</span></div>
+        <div class="card-h"><h2>🧭 九大核心模块快捷入口</h2><span class="small muted">按需直达对应板块</span></div>
         <div class="shortcut-grid" style="grid-template-columns:repeat(auto-fill, minmax(260px, 1fr))">
           ${shortcuts.map(([href, t, d, col, cta]) => `<a href="${href}" class="shortcut-card" style="--card-accent:${col}">
             <div class="sc-title">${t}</div>
@@ -11281,24 +11301,42 @@ const html = `
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-h"><h2>📚 各章复习完成度</h2><span class="small muted">覆盖绪论至第七章，点击右侧直达该章机理实验台</span></div>
-        <div class="tbl-scroll"><table class="tbl striped" style="font-size:12.5px;white-space:nowrap">
-          <thead><tr><th>章节</th><th>重点练习</th><th>母题</th><th>红字掌握</th><th>完成进度</th><th>比例</th><th>实验台</th></tr></thead>
-          <tbody>${chapRows}</tbody>
-        </table></div>
-        <div class="callout callout-warn" style="margin-top:12px">
-          <div class="row space-between" style="gap:8px;flex-wrap:wrap">
-            <div style="flex:1;min-width:260px">
-              <b>⚠️ 第 6 章功热正负号统一约定：</b>${rich('全站第 6 章统一采用**大纲 P138 表 6-1 约定**（耗功为正、吸热为正）：$\\Delta H = Q + W_s$（压缩耗功 $W_s > 0$，透平产功 $W_s < 0$），$W_{\\text{id}} = \\Delta H - T_0 \\Delta S$，$W_L = W_s - W_{\\text{id}} = T_0 \\Delta S_g \\ge 0$。若遇到采用对外做功为正（$\\Delta H = Q - W_s$）的题解，两者轴功与理想功符号互为相反数，而损失功 $W_L$ 始终非负且两口径一致。')}
-            </div>
-            <div class="row" style="gap:6px;flex-shrink:0">
-              <button type="button" class="btn btn-sm btn-primary" data-act="openLabAct" data-ch="6" data-preset="hw6_1">🔬 打开 Ch6 实验台</button>
-              <a href="#/tools" class="btn btn-sm">⚖️ 符号双口径验算</a>
+      <details class="calm-fold">
+        <summary><span>🧩 Ch2–Ch7 跨章逻辑同构总表（基准态 → 偏离校正 → 图形 → 计算）</span><span class="tiny muted">展开对照 ▾</span></summary>
+        <div class="calm-fold-body">
+          <div class="row space-between" style="margin-bottom:10px;gap:8px;flex-wrap:wrap">
+            <span class="small muted">点击任意一行直接载入对应章节机理实验台</span>
+            <a href="#/labs" class="btn btn-sm btn-primary">打开全部实验台 →</a>
+          </div>
+          ${isoTableHtml}
+        </div>
+      </details>
+
+      <div class="card" id="homePlaybookCard">
+        ${renderHomePlaybookInner()}
+      </div>
+
+      <details class="calm-fold">
+        <summary><span>📚 各章复习完成度统计 & 第 6 章功热符号约定</span><span class="tiny muted">展开查看 ▾</span></summary>
+        <div class="calm-fold-body">
+          <div class="tbl-scroll"><table class="tbl striped" style="font-size:12.5px;white-space:nowrap">
+            <thead><tr><th>章节</th><th>重点练习</th><th>母题</th><th>红字掌握</th><th>完成进度</th><th>比例</th><th>实验台</th></tr></thead>
+            <tbody>${chapRows}</tbody>
+          </table></div>
+          <div class="callout callout-warn" style="margin-top:12px">
+            <div class="row space-between" style="gap:8px;flex-wrap:wrap">
+              <div style="flex:1;min-width:260px">
+                <b>⚠️ 第 6 章功热正负号统一约定：</b>${rich('全站第 6 章统一采用**大纲 P138 表 6-1 约定**（耗功为正、吸热为正）：$\\Delta H = Q + W_s$（压缩耗功 $W_s > 0$，透平产功 $W_s < 0$），$W_{\\text{id}} = \\Delta H - T_0 \\Delta S$，$W_L = W_s - W_{\\text{id}} = T_0 \\Delta S_g \\ge 0$。若遇到采用对外做功为正（$\\Delta H = Q - W_s$）的题解，两者轴功与理想功符号互为相反数，而损失功 $W_L$ 始终非负且两口径一致。')}
+              </div>
+              <div class="row" style="gap:6px;flex-shrink:0">
+                <button type="button" class="btn btn-sm btn-primary" data-act="openLabAct" data-ch="6" data-preset="hw6_1">🔬 打开 Ch6 实验台</button>
+                <a href="#/tools" class="btn btn-sm">⚖️ 符号双口径验算</a>
+              </div>
             </div>
           </div>
         </div>
-      </div>`;
+      </details>
+    </div>`;
 document.getElementById('appView').innerHTML = html;
 syncCbUi();
 };
@@ -11347,11 +11385,11 @@ body = `<div class="callout callout-eq" style="margin:0">
         </ul>
       </div>`;
 }
-return `<details class="fold" open style="margin:0;border:none;background:transparent">
-      <summary style="background:transparent;padding:0 0 10px 0;border-bottom:1px solid var(--border);margin-bottom:12px">
-        <span>⚡ 考场套路与高频坑点速查（Playbook）</span>
+return `<details class="fold" style="margin:0;border:none;background:transparent">
+      <summary style="background:transparent;padding:0;margin:0">
+        <span>⚡ 考场套路与高频坑点速查（${traps.length} 坑点 · 120 分钟节奏 · 评分口径）</span>
       </summary>
-      <div style="padding:0">
+      <div style="padding:12px 0 0;margin-top:10px;border-top:1px solid var(--border)">
         <div class="row space-between" style="margin-bottom:12px;gap:8px;flex-wrap:wrap">
           <div class="seg-group">
             <button type="button" class="seg-btn ${homePlaybookTab === 'traps' ? 'active' : ''}" data-act="homePbTab" data-tab="traps">⚠️ 高频失分坑点（${traps.length}）</button>
@@ -11414,46 +11452,52 @@ const shortCount = XXT().filter(q => q.type === 'short').length;
 const famCount = (PB().MOTHER_FAMILIES && PB().MOTHER_FAMILIES.length) || 7;
 let subFilterHtml = '';
 if (xxtFilter.mode === 'all') {
+const hasAdv = xxtFilter.src !== 'all' || xxtFilter.type !== 'all' || xxtFilter.set !== 'all' || (xxtFilter.flag !== 'all' && xxtFilter.flag !== 'wrong' && xxtFilter.flag !== 'fav') || xxtFilter.red === '1';
 subFilterHtml = `
-        <div class="filter-bar" style="margin-top:10px;flex-wrap:wrap;gap:8px;align-items:center">
-          <span class="tiny b">章节：</span>
-          <div class="row" style="gap:5px;flex-wrap:wrap">
-            ${chs.map(c => `<button type="button" class="chip ${xxtFilter.ch === c ? 'active' : ''}" data-act="xxtSetFilter" data-k="ch" data-v="${c}">${c === 'all' ? '全部' : c}</button>`).join('')}
-          </div>
-        </div>
-        <div class="filter-bar" style="margin-top:6px;flex-wrap:wrap;gap:8px;align-items:center">
-          <span class="tiny b">来源：</span>
-          ${(() => {
-            const allN = XXT().length;
-            const yktN = XXT().filter(q => !q.sourceTag).length;
-            const b15N = XXT().filter(q => q.sourceTag === 'b15').length;
-            return [['all', '全部来源 ' + allN], ['ykt', '原21套重点练 ' + yktN], ['b15', '📎 15页习题集补充 ' + b15N]].map(([v, l]) => `<button type="button" class="chip ${xxtFilter.src === v ? 'active' : ''}" data-act="xxtSetFilter" data-k="src" data-v="${v}">${l}</button>`).join('');
-          })()}
-          <span class="tiny b" style="margin-left:6px">题型：</span>
-          ${(() => {
-            const tc = { single: 0, fill: 0, short: 0, calc: 0, draw: 0 };
-            XXT().forEach(q => { tc[q.type] = (tc[q.type] || 0) + 1; });
-            return [['all', '全部'], ['single', '单选 ' + tc.single], ['fill', '填空 ' + tc.fill], ['short', '简答 ' + tc.short], ['calc', '计算 ' + tc.calc], ['draw', '作图 ' + tc.draw]].map(([v, l]) => `<button type="button" class="chip ${xxtFilter.type === v ? 'active' : ''}" data-act="xxtSetFilter" data-k="type" data-v="${v}">${l}</button>`).join('');
-          })()}
-        </div>
-        <div class="filter-bar" style="margin-top:6px;flex-wrap:wrap;gap:8px;align-items:center">
-          <span class="tiny b">优先级：</span>
-          ${[['all', '全部'], ['2', '★红字必会'], ['1', '重点']].map(([v, l]) => `<button type="button" class="chip ${xxtFilter.red === v ? 'active' : ''}" data-act="xxtSetFilter" data-k="red" data-v="${v}">${l}</button>`).join('')}
-          <span class="tiny b" style="margin-left:6px">状态：</span>
-          ${[['all', '全部'], ['undone', '未掌握'], ['wrong', '只看错题'], ['fav', '只看收藏'], ['done', '已掌握']].map(([v, l]) => `<button type="button" class="chip ${xxtFilter.flag === v ? 'active' : ''}" data-act="xxtSetFilter" data-k="flag" data-v="${v}">${l}</button>`).join('')}
-        </div>
-        <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
-          <select class="input" style="max-width:250px" id="xxtSetSel">
-            <option value="all">全部 ${sets.length} 个套题来源（不区分套题）</option>
-            ${sets.map(s => `<option value="${escAttr(s)}" ${xxtFilter.set === s ? 'selected' : ''}>${Core.esc(s)}</option>`).join('')}
+        <div class="calm-toolbar">
+          <select class="input" id="xxtChSel" style="max-width:130px" aria-label="按章节筛选">
+            ${chs.map(c => `<option value="${c}" ${xxtFilter.ch === c ? 'selected' : ''}>${c === 'all' ? '全部章节' : c}</option>`).join('')}
           </select>
-          <input class="input" id="xxtKwInp" placeholder="搜题干 / 关键词 / 题号如 66…" value="${escAttr(xxtFilter.kw)}" style="max-width:280px;flex:1;min-width:180px">
+          <button type="button" class="chip ${xxtFilter.red === 'all' ? 'active' : ''}" data-act="xxtSetFilter" data-k="red" data-v="all">全部</button>
+          <button type="button" class="chip ${xxtFilter.red === '2' ? 'active' : ''}" data-act="xxtSetFilter" data-k="red" data-v="2">★ 红字必会</button>
+          <button type="button" class="chip ${xxtFilter.flag === 'wrong' ? 'active' : ''}" data-act="xxtSetFilter" data-k="flag" data-v="${xxtFilter.flag === 'wrong' ? 'all' : 'wrong'}">错题</button>
+          <button type="button" class="chip ${xxtFilter.flag === 'fav' ? 'active' : ''}" data-act="xxtSetFilter" data-k="flag" data-v="${xxtFilter.flag === 'fav' ? 'all' : 'fav'}">收藏</button>
+          <input class="input" id="xxtKwInp" placeholder="搜题干 / 关键词 / 题号…" value="${escAttr(xxtFilter.kw)}" style="max-width:220px;flex:1;min-width:130px">
           <button type="button" class="btn btn-sm btn-primary" data-act="xxtApplyKw">筛选</button>
-          <button type="button" class="chip ${xxtFilter.fold ? 'active' : ''}" data-act="xxtToggleFold">${xxtFilter.fold ? '📦 已按母题折叠' : '📄 已展开全部'}</button>
-          <button type="button" class="chip ${xxtFilter.prioSort ? 'active' : ''}" data-act="xxtTogglePrio">${xxtFilter.prioSort ? '🔥 重点已置顶' : '🔢 原题序'}</button>
-          <button type="button" class="btn btn-sm" data-act="xxtResetFilter">重置筛选</button>
-          <span class="small muted" id="xxtCountTxt"></span>
-        </div>`;
+          <button type="button" class="btn btn-sm" data-act="xxtResetFilter">重置</button>
+          <span class="small muted" id="xxtCountTxt" style="margin-left:auto"></span>
+        </div>
+        <details class="calm-fold" ${hasAdv ? 'open' : ''}>
+          <summary><span>🎛️ 更多筛选（来源 / 题型 / 状态 / ${sets.length} 套题 / 折叠与排序）${hasAdv ? ' · 已启用' : ''}</span><span class="tiny muted">展开 / 收起 ▾</span></summary>
+          <div class="calm-fold-body">
+            <div class="filter-bar" style="flex-wrap:wrap;gap:6px;align-items:center">
+              <span class="tiny b">来源：</span>
+              ${(() => {
+                const allN = XXT().length;
+                const yktN = XXT().filter(q => !q.sourceTag).length;
+                const b15N = XXT().filter(q => q.sourceTag === 'b15').length;
+                return [['all', '全部 ' + allN], ['ykt', '原21套 ' + yktN], ['b15', '15页补充 ' + b15N]].map(([v, l]) => `<button type="button" class="chip ${xxtFilter.src === v ? 'active' : ''}" data-act="xxtSetFilter" data-k="src" data-v="${v}">${l}</button>`).join('');
+              })()}
+              <span class="tiny b" style="margin-left:6px">题型：</span>
+              ${(() => {
+                const tc = { single: 0, fill: 0, short: 0, calc: 0, draw: 0 };
+                XXT().forEach(q => { tc[q.type] = (tc[q.type] || 0) + 1; });
+                return [['all', '全部'], ['single', '单选 ' + tc.single], ['fill', '填空 ' + tc.fill], ['short', '简答 ' + tc.short], ['calc', '计算 ' + tc.calc], ['draw', '作图 ' + tc.draw]].map(([v, l]) => `<button type="button" class="chip ${xxtFilter.type === v ? 'active' : ''}" data-act="xxtSetFilter" data-k="type" data-v="${v}">${l}</button>`).join('');
+              })()}
+            </div>
+            <div class="filter-bar" style="margin-top:8px;flex-wrap:wrap;gap:6px;align-items:center">
+              <span class="tiny b">状态：</span>
+              ${[['all', '全部'], ['undone', '未掌握'], ['done', '已掌握']].map(([v, l]) => `<button type="button" class="chip ${xxtFilter.flag === v ? 'active' : ''}" data-act="xxtSetFilter" data-k="flag" data-v="${v}">${l}</button>`).join('')}
+              <button type="button" class="chip ${xxtFilter.red === '1' ? 'active' : ''}" data-act="xxtSetFilter" data-k="red" data-v="1">普通重点</button>
+              <select class="input" style="max-width:210px;padding:4px 8px;font-size:12px" id="xxtSetSel">
+                <option value="all">全部 ${sets.length} 个套题来源</option>
+                ${sets.map(s => `<option value="${escAttr(s)}" ${xxtFilter.set === s ? 'selected' : ''}>${Core.esc(s)}</option>`).join('')}
+              </select>
+              <button type="button" class="chip ${xxtFilter.fold ? 'active' : ''}" data-act="xxtToggleFold">${xxtFilter.fold ? '📦 按母题折叠' : '📄 展开全部'}</button>
+              <button type="button" class="chip ${xxtFilter.prioSort ? 'active' : ''}" data-act="xxtTogglePrio">${xxtFilter.prioSort ? '🔥 重点置顶' : '🔢 原题序'}</button>
+            </div>
+          </div>
+        </details>`;
 } else if (xxtFilter.mode === 'families') {
 subFilterHtml = `<div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap;align-items:center">
         <span class="tiny b">按章筛选母题族：</span>
@@ -11468,7 +11512,7 @@ subFilterHtml = `<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap;
         <button type="button" class="btn btn-sm" data-act="xxtToggleShortReveal">${xxtFilter.shortRevealAll ? '🙈 全部收起自测' : '👁 全部展开速背'}</button>
       </div>`;
 }
-const filterHtml = `
+const filterHtml = `<div class="calm-bank">
       <div class="card" style="margin-bottom:14px">
         <div class="row space-between" style="flex-wrap:wrap;gap:10px">
           <div>
@@ -11523,11 +11567,13 @@ return `<div class="topic-banner">
         </div>
       </div>`;
 })() : ''}
-      <div id="xxtListHost"></div>`;
+      <div id="xxtListHost"></div></div>`;
 document.getElementById('appView').innerHTML = filterHtml;
 syncCbUi();
 updateXxtProgressBar();
 if (xxtFilter.mode === 'all') {
+const chSel = document.getElementById('xxtChSel');
+if (chSel) chSel.onchange = () => { xxtFilter.ch = chSel.value; xxtFilter.limit = 40; Routes.xxt({}); };
 const sel = document.getElementById('xxtSetSel');
 if (sel) sel.onchange = () => { xxtFilter.set = sel.value; xxtFilter.limit = 40; renderXxtList(); };
 const kwInp = document.getElementById('xxtKwInp');
@@ -12276,53 +12322,66 @@ mount.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 window.VA.openVariantInline(el, el.getAttribute('data-vk'), '.mother-card');
 }
 };
-const oFilter = { level: 1, ch: 'all' };
+const oFilter = { level: 1, ch: 'all', kw: '', compact: false };
 window.Routes.outline = function (params) {
 params = params || {};
 if (params.level) oFilter.level = parseInt(params.level, 10) || 1;
 if (params.focus) {
 oFilter.ch = 'all';
+oFilter.kw = '';
 const target = getO(params.focus);
 if (target && target.level) oFilter.level = target.level;
 }
+const kwLow = (oFilter.kw || '').trim().toLowerCase();
 const items = OUTLINE().filter(o => {
 if (o.level !== oFilter.level) return false;
 if (oFilter.ch !== 'all' && String(o.ch) !== String(oFilter.ch)) return false;
+if (kwLow) {
+const hay = ((o.topic || '') + ' ' + (o.title || '') + ' ' + (o.quote || '') + ' p' + (o.pages || [o.page]).join(' p')).toLowerCase();
+if (!hay.includes(kwLow)) return false;
+}
 return true;
 });
 const lv1Total = OUTLINE().filter(o => o.level === 1).length;
 const lv2Total = OUTLINE().filter(o => o.level === 2).length;
 const lv3Total = OUTLINE().filter(o => o.level === 3).length;
 const lv1Done = OUTLINE().filter(o => o.level === 1 && Core.state.outlineDone[o.id]).length;
-const html = `
-      <div class="card" style="margin-bottom:14px">
-        <div class="row space-between" style="flex-wrap:wrap;gap:10px">
+const html = `<div class="calm-ol ${oFilter.compact ? 'is-compact' : ''}">
+      <div class="card" style="margin-bottom:18px">
+        <div class="row space-between" style="flex-wrap:wrap;gap:10px;align-items:center">
           <div>
-            <h2 style="margin:0">🚩 复习大纲红字与掌握清单（逐条忠于红框原话）</h2>
-            <div class="small muted" style="margin-top:4px">三级严格区分：红框“要求：掌握”为必会硬指标（${lv1Total} 项）；练习/补充模型归 Level 2（${lv2Total} 项）；原文“理解”项单列 Level 3（${lv3Total} 项）。</div>
+            <h2 style="margin:0">🚩 化工热力学 · 红字复习大纲</h2>
+            <div class="small muted" style="margin-top:4px">忠于红框原话：掌握必会 ${lv1Total} 项（已自测 ${lv1Done}/${lv1Total}）· 练习补充 ${lv2Total} 项 · 理解 ${lv3Total} 项</div>
           </div>
           <div class="row" style="gap:8px;flex-wrap:wrap">
-            <span class="badge badge-red">Level 1 掌握自测：${lv1Done} / ${lv1Total}</span>
-            ${cbBtnHtml('btn-sm', '🔒 关闭闭卷模式', '🔓 开启闭卷默写核对')}
+            ${cbBtnHtml('btn-sm', '🔒 关闭闭卷', '🔓 闭卷默写')}
           </div>
         </div>
-        <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
-          ${[[1, `Level 1 · 红字“掌握”必会（${lv1Total} 项）`], [2, `Level 2 · 练习必会/补充模型（${lv2Total} 项）`], [3, `Level 3 · 原文写“理解”（${lv3Total} 项）`]].map(([lv, l]) =>
+        <div class="calm-toolbar">
+          ${[[1, `🔥 掌握 (${lv1Total})`], [2, `⭐ 补充 (${lv2Total})`], [3, `理解 (${lv3Total})`]].map(([lv, l]) =>
 `<button type="button" class="chip ${oFilter.level === lv ? 'active' : ''}" data-act="oSetLevel" data-v="${lv}">${l}</button>`).join('')}
-        </div>
-        <div class="filter-bar" style="margin-top:8px;flex-wrap:wrap;gap:6px">
-          <span class="tiny b">章节：</span>
-          ${[['all', '全部'], ['2', '第 2 章'], ['3', '第 3 章'], ['4', '第 4 章'], ['5', '第 5 章'], ['6', '第 6 章'], ['7', '第 7 章']].map(([v, l]) => `<button type="button" class="chip ${String(oFilter.ch) === v ? 'active' : ''}" data-act="oSetCh" data-v="${v}">${l}</button>`).join('')}
+          <select class="input" id="oChSel" style="max-width:120px" aria-label="按章节筛选">
+            ${[['all', '全部章节'], ['2', '第 2 章'], ['3', '第 3 章'], ['4', '第 4 章'], ['5', '第 5 章'], ['6', '第 6 章'], ['7', '第 7 章']].map(([v, l]) => `<option value="${v}" ${String(oFilter.ch) === v ? 'selected' : ''}>${l}</option>`).join('')}
+          </select>
+          <input class="input" id="oKwInp" placeholder="搜红字 / 知识点 / 页码如 P66…" value="${escAttr(oFilter.kw || '')}" style="max-width:210px;flex:1;min-width:130px">
+          <button type="button" class="chip ${oFilter.compact ? 'active' : ''}" data-act="oToggleCompact">${oFilter.compact ? '📖 展开详版' : '⚡ 极简速览'}</button>
+          <span class="tiny muted" style="margin-left:auto">${items.length} 条</span>
         </div>
       </div>
-      ${items.map(o => renderOutlineCard(o)).join('')}`;
+      ${items.length ? items.map(o => renderOutlineCard(o)).join('') : '<div class="card muted small" style="text-align:center;padding:30px">没有匹配的大纲条目，请清空搜索词或切换筛选。</div>'}
+    </div>`;
 document.getElementById('appView').innerHTML = html;
+const oChSel = document.getElementById('oChSel');
+if (oChSel) oChSel.onchange = () => { oFilter.ch = oChSel.value; Routes.outline({}); };
+const oKwInp = document.getElementById('oKwInp');
+if (oKwInp) oKwInp.onkeydown = e => { if (e.key === 'Enter') { oFilter.kw = oKwInp.value; Routes.outline({}); } };
 syncCbUi();
 if (params.focus) focusCard('ocard-' + params.focus, 'ocard-' + params.focus);
 };
 window.VA.toggleCbQuick2 = function () { Core.toggleCbMode(); syncCbUi(); };
 window.VA.oSetLevel = function (el) { oFilter.level = parseInt(el.getAttribute('data-v'), 10); Routes.outline({}); };
 window.VA.oSetCh = function (el) { oFilter.ch = el.getAttribute('data-v'); Routes.outline({}); };
+window.VA.oToggleCompact = function () { oFilter.compact = !oFilter.compact; Routes.outline({}); };
 window.VA.oToggleDone = function (el) {
 const id = el.getAttribute('data-id');
 if (Core.state.outlineDone[id]) delete Core.state.outlineDone[id];
@@ -12400,12 +12459,12 @@ return `<div class="card outline-card" id="ocard-${o.id}" style="margin-bottom:1
         <div class="b">${rich(o.topic || o.title || '')}</div>
       </div>
       <div class="quote-orig" style="margin-top:10px"><div class="tagline">原文原话（核对原页红框原文）</div><div class="b" style="color:var(--heat-strong)">${rich(o.quote)}</div></div>
-      ${o.formula ? `<div style="margin-top:8px">${Core.F(o.formula, isGiven)}</div>` : ''}
+      ${o.formula ? `<div class="ol-formula-box" style="margin-top:8px">${Core.F(o.formula, isGiven)}</div>` : ''}
       <details class="fold" style="margin-top:8px"><summary>📖 展开掌握要点与闭卷答题提示</summary><div class="fold-body">
         ${pointsHtml}
         ${o.exam ? `<div class="callout callout-eq" style="margin-top:6px"><div class="b small">✍️ 考场怎么考：</div><div class="small">${rich(o.exam)}</div></div>` : ''}
       </div></details>
-      <div class="row" style="margin-top:10px;gap:7px;flex-wrap:wrap">
+      <div class="row ol-actions-row" style="margin-top:10px;gap:7px;flex-wrap:wrap">
         <button type="button" class="btn btn-sm" data-act="oOpenPages" data-oid="${o.id}" data-pages='${escAttr(JSON.stringify(o.pages || [o.page]))}'>📄 大纲 P${(o.pages || [o.page]).join('、P')} 原图${/^补充重点/.test(o.quote || '') ? '（参考页）' : '（精准红框）'}</button>
         ${lab ? `<button type="button" class="btn btn-sm btn-eq" data-act="openLabAct" data-ch="${escAttr(lab.ch)}" data-preset="${escAttr(lab.preset || '')}">🔬 ${Core.esc(lab.label)}</button>` : ''}
         ${linkedQs.length ? `<button type="button" class="btn btn-sm btn-primary" data-act="gotoXxtTopic" data-kind="oid" data-id="${o.id}">📝 专项刷本知识点（${linkedQs.length} 题）</button>` : ''}
